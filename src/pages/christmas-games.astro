@@ -1,6 +1,7 @@
 ---
 import Layout from '~/layouts/PageLayout.astro';
 import GameGrid from '~/components/widgets/GameGrid.astro';
+import ChristmasRotation from '~/components/widgets/ChristmasRotation.astro';
 import {
   christmasAllGames,
   christmasSantaGames,
@@ -128,6 +129,9 @@ const schema = {
         titles in <a href="/mini-games" class="text-primary hover:underline">Mini Games</a>.
       </p>
     </div>
+
+    <!-- CHRISTMAS ROTATION (Dec 1–12, 2026: today's pick pinned to the top of the hub; same table as the homepage) -->
+    <ChristmasRotation />
 
     <!-- Section quick links -->
     <div class="flex flex-wrap justify-center gap-2 mb-4">

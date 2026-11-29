@@ -345,6 +345,34 @@ const pickGameById = (id: string): Game | undefined => allGamePixGames.find((g) 
 const pickGamesByIds = (ids: string[]): Game[] =>
   ids.map(pickGameById).filter((g): g is Game => Boolean(g));
 
+// 8b. Christmas 12-day rotation (Dec 1–12, 2026): one featured game per day.
+// Curated by GamePix ID (all 12 verified live 200 on minigameshub.org 2026-11-29).
+// Category is the editorial rotation category (Action / Puzzle / Winter Sports),
+// 4 of each, interleaved so no two days in a row share a category.
+// pickGamesByIds drops IDs missing from the feed, so a game only renders while
+// it actually exists in the catalog — no dead links. The rotation component
+// (~/components/widgets/ChristmasRotation.astro) pairs each day with its game
+// by id, so a dropped game leaves that day empty instead of shifting the rest.
+// 12/13–12/25: the winning category's strongest game takes over the homepage
+// spotlight (decided from the Dec 12 Plausible read); that is a separate edit.
+export const christmasRotationSchedule: { id: string; category: 'Action' | 'Puzzle' | 'Winter Sports' }[] = [
+  { id: 'UAE5R', category: 'Action' }, // Dec 1 — Santa Snow Runner
+  { id: 'MIHL1', category: 'Puzzle' }, // Dec 2 — Jewel Christmas Mania
+  { id: '3K1I6', category: 'Winter Sports' }, // Dec 3 — Ski King 2022
+  { id: '6A631', category: 'Action' }, // Dec 4 — Mr Santa Run 2
+  { id: '0H1AO', category: 'Puzzle' }, // Dec 5 — Mahjong At Home - Xmas Edition
+  { id: '2U9A13', category: 'Winter Sports' }, // Dec 6 — Snowball Rush 3D
+  { id: 'FZBGMS', category: 'Action' }, // Dec 7 — Santabalt
+  { id: '373A1B', category: 'Puzzle' }, // Dec 8 — Christmas Brain Teasers
+  { id: '58045', category: 'Winter Sports' }, // Dec 9 — Snowboard King 2024
+  { id: 'LGTLP1', category: 'Action' }, // Dec 10 — Reindeer Escape
+  { id: 'TSA82', category: 'Puzzle' }, // Dec 11 — Jewel Christmas
+  { id: 'IISR2', category: 'Winter Sports' }, // Dec 12 — Slalom Ski Simulator
+];
+export const christmasRotationGames: Game[] = pickGamesByIds(
+  christmasRotationSchedule.map((entry) => entry.id)
+);
+
 export const thanksgivingHarvestGames: Game[] = pickGamesByIds([
   'TDR5Y7', // Turkey Adventure Runner
   'I70S0', // Thanksgiving Squad Style

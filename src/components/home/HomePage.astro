@@ -3,6 +3,7 @@ import Layout from '~/layouts/PageLayout.astro';
 import { Icon } from 'astro-icon/components';
 
 import GameHero from '~/components/widgets/GameHero.astro';
+import ChristmasRotation from '~/components/widgets/ChristmasRotation.astro';
 import GameCard from '~/components/game/GameCard.astro';
 import FAQs from '~/components/widgets/FAQs.astro';
 
@@ -102,6 +103,8 @@ const faqJsonLd = {
   >
     🎄 24 Free Christmas Games — Santa, Puzzles & Winter Sports
   </a>
+  <!-- CHRISTMAS ROTATION (Dec 1–12, 2026: one featured game per day, client-side date switch; hidden outside the window; remove after 2026-12-25, winner takes over Dec 13–25) -->
+  <ChristmasRotation />
   <!-- HERO SECTION -->
   <div
     class="py-8 md:py-12 bg-gradient-to-b from-white via-blue-50/30 to-white dark:from-slate-950 dark:via-slate-900/50 dark:to-slate-950"

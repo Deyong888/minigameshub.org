@@ -1,0 +1,111 @@
+---
+import GameCard from '~/components/game/GameCard.astro';
+import { christmasRotationGames, christmasRotationSchedule } from '~/data/games';
+import type { Game } from '~/types/game';
+
+// 12-day Christmas rotation (Dec 1–12, 2026). The static build bakes all 12
+// daily variants into the HTML; the inline script below shows the one matching
+// the visitor's local date and hides the rest — no daily rebuild needed.
+// - No-JS / crawler default: Day 1 (Dec 1) is visible.
+// - Outside Dec 1–12 the script hides the whole section.
+// - 12/13–12/25 winner takeover: separate step — after the Dec 12 Plausible
+//   read, replace this component's date logic (or pass a `winner` game prop)
+//   so the winning category's strongest game holds the spotlight to Christmas.
+// - If a game drops out of the GamePix feed, its day has no variant; the
+//   script falls back to the nearest available earlier day, then the first one.
+const byId = new Map(christmasRotationGames.map((game) => [game.id, game]));
+const days: { day: number; category: string; game: Game; nextTitle: string | null }[] = christmasRotationSchedule
+  .map((entry, index) => {
+    const game = byId.get(entry.id);
+    return game ? { day: index + 1, category: entry.category, game } : null;
+  })
+  .filter(
+    (entry): entry is { day: number; category: 'Action' | 'Puzzle' | 'Winter Sports'; game: Game } => entry !== null
+  )
+  .map((entry, index, list) => ({ ...entry, nextTitle: list[index + 1]?.game.title ?? null }));
+---
+
+{
+  days.length > 0 && (
+    <section id="christmas-rotation" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6">
+      <div class="rounded-2xl border-2 border-red-200 dark:border-red-900/60 bg-gradient-to-br from-red-50 via-white to-green-50 dark:from-red-950/30 dark:via-slate-900 dark:to-green-950/30 p-5 md:p-6 shadow-sm">
+        <div class="text-center mb-4">
+          <p class="text-sm font-semibold tracking-wide text-red-600 dark:text-red-400 uppercase">
+            🎄 12 Days of Christmas Games
+          </p>
+          <p class="mt-1 text-gray-600 dark:text-slate-400 text-sm">
+            One festive pick a day, Dec 1–12 — free to play, no download.
+          </p>
+        </div>
+        {days.map((entry) => (
+          <div data-rotation-day={entry.day} style={entry.day === 1 ? undefined : 'display: none;'}>
+            <p class="text-center text-sm font-semibold mb-3">
+              Day {entry.day} · December {entry.day}, 2026 · {entry.category}
+            </p>
+            <div class="max-w-xs mx-auto">
+              <GameCard game={entry.game} lazy={entry.day !== 1} />
+            </div>
+            <div class="text-center mt-4">
+              <a
+                href={`/game/${entry.game.id}-${entry.game.slug}`}
+                class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-green-600 hover:bg-green-700 text-white font-semibold text-sm transition-colors"
+              >
+                ▶ Play {entry.game.title} Now
+              </a>
+              {entry.nextTitle ? (
+                <p class="mt-2 text-sm text-gray-500 dark:text-slate-400">Coming tomorrow: {entry.nextTitle}</p>
+              ) : (
+                <p class="mt-2 text-sm text-gray-500 dark:text-slate-400">
+                  That&apos;s a wrap —{' '}
+                  <a href="/christmas-games" class="text-primary hover:underline">
+                    see all 24 Christmas games
+                  </a>
+                </p>
+              )}
+            </div>
+          </div>
+        ))}
+      </div>
+    </section>
+  )
+}
+
+<script is:inline>
+  // Client-side date switch. Runs immediately AND on astro:page-load (the site
+  // uses view transitions, so DOMContentLoaded alone would miss navigations
+  // from collection pages into the homepage).
+  function applyChristmasRotation() {
+    const section = document.getElementById('christmas-rotation');
+    if (!section) return;
+    const now = new Date();
+    // Rotation window: Dec 1-12, 2026, visitor's local date.
+    const day = now.getFullYear() === 2026 && now.getMonth() === 11 ? now.getDate() : 0;
+    if (day < 1 || day > 12) {
+      section.style.display = 'none';
+      return;
+    }
+    section.style.display = '';
+    const variants = section.querySelectorAll('[data-rotation-day]');
+    let shown = false;
+    // Exact day first; fall back to the nearest earlier available day
+    // (covers a game dropping out of the feed mid-rotation).
+    for (let d = day; d >= 1 && !shown; d--) {
+      const el = section.querySelector('[data-rotation-day="' + d + '"]');
+      if (el) {
+        variants.forEach(function (v) {
+          v.style.display = 'none';
+        });
+        el.style.display = '';
+        shown = true;
+      }
+    }
+    if (!shown && variants.length > 0) {
+      variants.forEach(function (v) {
+        v.style.display = 'none';
+      });
+      variants[0].style.display = '';
+    }
+  }
+  applyChristmasRotation();
+  document.addEventListener('astro:page-load', applyChristmasRotation);
+</script>
