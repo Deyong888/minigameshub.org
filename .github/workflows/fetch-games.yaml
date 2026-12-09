@@ -1,0 +1,83 @@
+# Weekly GamePix refresh (MiniGamesHub 2.0 batch 2).
+#
+# Runs scripts/fetch-games.js once a week and commits the refreshed
+# src/data/gamepix.json back to main when it changed. The fetch script
+# itself is hardened: a mid-stream page failure after 3 retries, or a new
+# total smaller than the previous one, exits non-zero WITHOUT writing
+# the file — so a bad fetch can never silently shrink the game library.
+# Two verified GamePix behaviours are NOT treated as failures: HTTP 400
+# "Page number request out of bound" (end of a category's pagination)
+# and a category whose every page 500s (classic/defense/logic — 0 games
+# in the current dataset; skipped with a loud warning, count check still
+# guards). On failure this workflow opens a GitHub issue (no new secret, no
+# external webhook). The Vercel deploy follows automatically from the
+# push to main, as with any other commit.
+#
+# NOTE: this intentionally does NOT run `npm run build` here; the
+# existing build job in actions.yaml already runs on every push to
+# main, including the auto-commit this workflow pushes.
+
+name: Weekly GamePix refresh
+
+on:
+  schedule:
+    # Mondays 02:00 UTC
+    - cron: '0 2 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  issues: write
+
+concurrency:
+  group: fetch-games
+  cancel-in-progress: false
+
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: Use Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Fetch latest games from GamePix
+        run: node scripts/fetch-games.js
+      - name: Commit and push if game data changed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          if git diff --quiet -- src/data/gamepix.json; then
+            echo "No changes in gamepix.json, nothing to commit."
+            exit 0
+          fi
+          git add src/data/gamepix.json
+          git commit -m "chore(data): weekly GamePix refresh $(date -u +%Y-%m-%d)"
+          git push
+
+  notify-on-failure:
+    runs-on: ubuntu-latest
+    needs: fetch
+    if: failure()
+    steps:
+      - name: Open an issue for the failed refresh
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          RUN_URL: https://github.com/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          TODAY="$(date -u +%Y-%m-%d)"
+          TITLE="GamePix weekly refresh failed — ${TODAY}"
+          # Don't spam: skip if an open issue with this title already exists.
+          if gh issue list --state open --search "GamePix weekly refresh failed" --json title --jq '.[].title' | grep -Fxq "${TITLE}"; then
+            echo "An open issue for this failure already exists, skipping."
+            exit 0
+          fi
+          gh issue create --title "${TITLE}" --body "The weekly GamePix refresh failed.
+
+          - Failed run: ${RUN_URL}
+          - Date (UTC): ${TODAY}
+          - Workflow: Weekly GamePix refresh (.github/workflows/fetch-games.yaml)
+
+          The fetch script (scripts/fetch-games.js) exits non-zero without writing src/data/gamepix.json when a feed page fails after 3 retries or when the fetched total is smaller than the previous total, so no data was overwritten. Check the failed run log for the failing step (fetch step or commit step) and re-run the workflow manually once the cause is fixed."
