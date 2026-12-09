@@ -54,6 +54,9 @@ export interface MetaData {
   ignoreTitleTemplate?: boolean;
   // 为 true 时不输出 hreflang(用于 canonical 收敛到他页的页面)
   skipHreflang?: boolean;
+  // 限定 hreflang 输出的语种(默认全部 5 语种);如 ['en'] 则只输出 en + x-default。
+  // 用于 canonical 已收敛的页面:指向 noindex 本地化页的 hreflang 会被 Google 忽略。
+  hreflangLocales?: string[];
 
   canonical?: string;
 

@@ -3,6 +3,8 @@ import Layout from '~/layouts/PageLayout.astro';
 
 const metadata = {
   title: '我的游戏 - 收藏与历史 | MiniGamesHub',
+  // 工具页 noindex:依赖 localStorage 的个人页,爬虫视角为空,不应进索引与 sitemap
+  robots: { index: false, follow: true },
   description: '您在 MiniGamesHub 上收藏和最近玩过的游戏。保存您喜爱的游戏，随时重返战场。',
   ignoreTitleTemplate: true,
 };

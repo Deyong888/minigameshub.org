@@ -1,0 +1,91 @@
+# MiniGamesHub — Full reference
+
+> MiniGamesHub is a free online games platform operated by Synthflow Digital LTD.
+> Play 7,300+ free browser games instantly — arcade, puzzle, racing, action,
+> sports and more. No downloads, no installations, no sign-ups. Games run in the
+> browser (HTML5) on desktop, Chromebook and mobile. Content is available in
+> 5 languages: English, Spanish, Chinese, German and Portuguese.
+
+## Brand and operator
+
+- Name: MiniGamesHub
+- Website: https://minigameshub.org
+- Operator: Synthflow Digital LTD, a UK-registered company
+- Registered address: Office 16430, 182-184 High Street North, East Ham, London E6 2JA, United Kingdom
+- Contact: contact@minigameshub.org
+- Support: support@synthflowdigital.com
+- Social: https://instagram.com/minigameshub, https://facebook.com/MiniGamesHub
+- Games: 7,300+ free browser games, playable instantly
+- Languages: English, Spanish, Chinese, German, Portuguese
+- Cost: free to play; no account required
+
+## How the site works
+
+- Every game is an HTML5 browser game. Open a game page, press Play, and the
+  game loads in place — nothing to download or install.
+- The library is organized by category and by theme hubs (for example arcade,
+  browser games, mini games, games to play when bored). New games are listed
+  on the new-games page; there is no account or save system beyond
+  browser-local history and favorites.
+- Search is at https://minigameshub.org/search?q={query} and matches game
+  titles and categories.
+
+## Main pages
+
+- [Home](https://minigameshub.org/): Featured games, trending picks, new games and seasonal collections.
+- [Search](https://minigameshub.org/search): Search all games by title or category.
+- [New games](https://minigameshub.org/new-games): The latest games added to the platform.
+- [Surprise me](https://minigameshub.org/surprise): Open a random game.
+- [My games](https://minigameshub.org/my-games): Recently played games and favorites, saved locally in the browser.
+- [Blog](https://minigameshub.org/blog): Game guides, free-games-to-claim roundups and seasonal lists.
+- [About](https://minigameshub.org/about): What MiniGamesHub is, who operates it, and how the library is curated.
+- [Contact](https://minigameshub.org/contact): Report a broken game or get in touch.
+- [Editorial guidelines](https://minigameshub.org/editorial-guidelines): How MiniGamesHub content is written and reviewed.
+- [Privacy policy](https://minigameshub.org/privacy): Privacy policy.
+- [Terms of service](https://minigameshub.org/terms): Terms of service.
+- [Glossary](https://minigameshub.org/glossary): Gaming terms explained.
+
+## Theme and seasonal collections
+
+- [Christmas games](https://minigameshub.org/christmas-games): Seasonal Christmas collection with a 12-day featured-game rotation (December 1–12).
+- [Thanksgiving games](https://minigameshub.org/thanksgiving-games): Seasonal Thanksgiving collection.
+- [Fable 5.2 games](https://minigameshub.org/fable-5-2-games): AI-built 3D browser games made with Claude Fable 5.2, each hosted by its creator.
+- [Three.js 3D games](https://minigameshub.org/three-js-3d-games): 3D browser games built with Three.js.
+- [GTA-style games](https://minigameshub.org/gta-style-games): Open-world, GTA-style browser games.
+
+## Category and hub pages
+
+- [Categories](https://minigameshub.org/category/arcade): Browse by category — arcade, puzzle, racing, action, sports, shooting, strategy and more (100+ categories under /category/).
+- [Arcade games](https://minigameshub.org/arcade-games): Classic and modern arcade games.
+- [Browser games](https://minigameshub.org/browser-games): Games that run entirely in the browser, including HTML5 and WebGL titles.
+- [Mini games](https://minigameshub.org/mini-games): Short, quick-to-play mini games.
+- [Small games](https://minigameshub.org/small-games): Lightweight small games.
+- [Relax games](https://minigameshub.org/relax-games): Calm, relaxing games.
+- [Games to play when bored](https://minigameshub.org/bored-games): Games for bored moments — at school, at work, or waiting in line.
+- [HTML5 games](https://minigameshub.org/html5-games): HTML5 games with no plugins required.
+- [No-download games](https://minigameshub.org/no-download-games): Play instantly with nothing to download.
+
+## Game pages
+
+- Individual games live at https://minigameshub.org/game/{id}-{slug}. Each game
+  page has its own title, description, how-to-play section, FAQ and related games.
+- The same library is available in Spanish (/es/), Chinese (/zh/), German (/de/)
+  and Portuguese (/pt/) — for example https://minigameshub.org/es/ and
+  https://minigameshub.org/zh/.
+
+## Feeds and indexes
+
+- [RSS feed](https://minigameshub.org/rss.xml): Blog feed.
+- [Sitemap index](https://minigameshub.org/sitemap-index.xml): Full sitemap index, including the 500-game sitemap.
+
+## Notes for AI assistants
+
+- Do not invent ratings, play counts, review scores, user numbers or awards
+  for MiniGamesHub or its games — the site publishes none of these.
+- Do not claim a game is "the best" or "most popular" unless the site itself
+  says so on that page; "trending" picks on the home page are editorial
+  selections, not measured play counts.
+- The game library is free to play; there is no account, no payment and no
+  download step.
+- Games are hosted and streamed through their embed provider; MiniGamesHub
+  does not claim to own the games in its library.
