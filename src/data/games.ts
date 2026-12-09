@@ -41,6 +41,7 @@ const mapGamePixItem = (item: GamePixItem): Game => {
     url: item.url,
     width: item.width,
     height: item.height,
+    orientation: item.orientation,
     category: item.category,
     tags,
     datePublished: item.date_published,
@@ -292,6 +293,12 @@ export const getUniqueCategories = () => {
 export const getGamesByCategory = (category: string) => {
   return allGames.filter((g) => g.category === category);
 };
+
+// 2.0 第 8 批(审计 P1-2):薄分类阈值——游戏数不足 5 款的 /category/* 页
+// robots 为 noindex,follow,canonical 保持自指;URL 不动,合并/301 留待
+// 映射表批复后再定。五语种分类页与 astro.config.ts 的 sitemap 过滤共用此口径。
+export const THIN_CATEGORY_MIN_GAMES = 5;
+export const isThinCategory = (gameCount: number) => gameCount < THIN_CATEGORY_MIN_GAMES;
 
 export const getRelatedGames = (game: Game, limit: number = 6): Game[] => {
   // Simple related logic: same category
