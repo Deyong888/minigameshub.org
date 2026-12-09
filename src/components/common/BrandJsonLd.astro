@@ -1,0 +1,62 @@
+---
+/**
+ * Brand-entity JSON-LD (MiniGamesHub 2.0 batch 6 — GEO, P2-1).
+ *
+ * Rendered once per page from the global Layout (`src/layouts/Layout.astro`),
+ * so every page — home, game detail, category, shell — carries the same
+ * Organization + WebSite entity. Do not duplicate this per page.
+ *
+ * Facts only: every value below is visible on the site itself (About page,
+ * footer, config). No ratings, review counts, or user numbers are claimed.
+ *
+ * sameAs: only accounts that are (a) linked from the site's own footer
+ * (`src/navigation.ts`) AND (b) returned HTTP 200 on a live check
+ * (2026-12-08). The footer X link (https://x.com/MiniGamesHub) returned
+ * 404 and is deliberately NOT listed — verify the handle with the owner
+ * before adding it back.
+ */
+const SITE_URL = 'https://minigameshub.org';
+
+const organization = {
+  '@context': 'https://schema.org',
+  '@type': 'Organization',
+  '@id': `${SITE_URL}/#organization`,
+  name: 'MiniGamesHub',
+  url: SITE_URL,
+  logo: `${SITE_URL}/navicon.png`,
+  description:
+    'MiniGamesHub is a free online games platform operated by Synthflow Digital LTD. Play 7,300+ free browser games instantly — no downloads, no sign-ups.',
+  parentOrganization: {
+    '@type': 'Organization',
+    name: 'Synthflow Digital LTD',
+    url: 'https://synthflowdigital.com',
+  },
+  sameAs: ['https://instagram.com/minigameshub', 'https://facebook.com/MiniGamesHub'],
+  contactPoint: {
+    '@type': 'ContactPoint',
+    email: 'contact@minigameshub.org',
+    contactType: 'customer support',
+  },
+};
+
+const website = {
+  '@context': 'https://schema.org',
+  '@type': 'WebSite',
+  '@id': `${SITE_URL}/#website`,
+  url: SITE_URL,
+  name: 'MiniGamesHub',
+  publisher: { '@id': `${SITE_URL}/#organization` },
+  inLanguage: ['en', 'es', 'zh', 'de', 'pt'],
+  potentialAction: {
+    '@type': 'SearchAction',
+    target: {
+      '@type': 'EntryPoint',
+      urlTemplate: `${SITE_URL}/search?q={query}`,
+    },
+    'query-input': 'required name=query',
+  },
+};
+---
+
+<script is:inline type="application/ld+json" set:html={JSON.stringify(organization)} />
+<script is:inline type="application/ld+json" set:html={JSON.stringify(website)} />

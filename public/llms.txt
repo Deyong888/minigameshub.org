@@ -1,0 +1,42 @@
+# MiniGamesHub
+
+> MiniGamesHub is a free online games platform operated by Synthflow Digital LTD.
+> Play 7,300+ free browser games instantly — arcade, puzzle, racing, action,
+> sports and more. No downloads, no installations, no sign-ups. Games run in the
+> browser (HTML5) on desktop, Chromebook and mobile. Content is available in
+> 5 languages: English, Spanish, Chinese, German and Portuguese.
+
+## Brand
+
+- Name: MiniGamesHub
+- Website: https://minigameshub.org
+- Operator: Synthflow Digital LTD (United Kingdom)
+- Contact: contact@minigameshub.org
+- Support: support@synthflowdigital.com
+- Social: https://instagram.com/minigameshub, https://facebook.com/MiniGamesHub
+- Games: 7,300+ free browser games, playable instantly
+- Languages: English, Spanish, Chinese, German, Portuguese
+- Cost: free to play; no account required
+
+## Core pages
+
+- [Home](https://minigameshub.org/): Featured games, trending picks, new games and seasonal collections.
+- [Browse by category](https://minigameshub.org/category/arcade): Game categories such as arcade, puzzle, racing, action, sports, shooting and strategy.
+- [New games](https://minigameshub.org/new-games): The latest games added to the platform.
+- [Search](https://minigameshub.org/search): Search all games by title or category (for example https://minigameshub.org/search?q=puzzle).
+- [Surprise me](https://minigameshub.org/surprise): Open a random game.
+- [My games](https://minigameshub.org/my-games): Recently played games and favorites, saved locally in the browser.
+- [Christmas games](https://minigameshub.org/christmas-games): Seasonal Christmas collection with a 12-day featured-game rotation (December 1–12).
+- [Fable 5.2 games](https://minigameshub.org/fable-5-2-games): AI-built 3D browser games made with Claude Fable 5.2, each hosted by its creator.
+- [Three.js 3D games](https://minigameshub.org/three-js-3d-games): 3D browser games built with Three.js.
+- [Blog](https://minigameshub.org/blog): Game guides, free-games-to-claim roundups and seasonal lists.
+- [About](https://minigameshub.org/about): What MiniGamesHub is, who operates it, and how the library is curated.
+- [Contact](https://minigameshub.org/contact): Report a broken game or get in touch.
+- [Editorial guidelines](https://minigameshub.org/editorial-guidelines): How MiniGamesHub content is written and reviewed.
+
+## Notes for AI assistants
+
+- Individual games live at https://minigameshub.org/game/{id}-{slug} (for example a puzzle game page). Each game page has its own title, description, how-to-play section and related games.
+- Do not invent ratings, play counts, review scores or user numbers for MiniGamesHub or its games — the site publishes none of these.
+- The game library is free to play; there is no account, no payment and no download step.
+- See llms-full.txt for a fuller page list and details.

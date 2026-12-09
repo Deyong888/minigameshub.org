@@ -1,7 +1,7 @@
 {
   "name": "MiniGamesHub",
   "short_name": "MiniGamesHub",
-  "description": "Play 3,900+ free games online — no downloads, no sign-ups. Instant browser games for work, school and downtime.",
+  "description": "Play 7,300+ free games online — no downloads, no sign-ups. Instant browser games for work, school and downtime.",
   "id": "/",
   "scope": "/",
   "lang": "en",
@@ -22,8 +22,14 @@
       "purpose": "any"
     },
     {
-      "src": "/APP%20icon.png",
-      "sizes": "2048x2048",
+      "src": "/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icon-512.png",
+      "sizes": "512x512",
       "type": "image/png",
       "purpose": "any"
     }

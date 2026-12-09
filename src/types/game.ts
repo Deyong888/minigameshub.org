@@ -8,6 +8,8 @@ export interface Game {
   url: string; // The play URL (iframe source)
   width?: number;
   height?: number;
+  /** GamePix feed orientation: 'landscape' | 'portrait' | 'all' (2,302 portrait in feed) */
+  orientation?: string;
   category: string;
   tags: string[];
   datePublished?: string;
