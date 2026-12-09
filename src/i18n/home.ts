@@ -42,6 +42,9 @@ export interface HomeCopy {
   nav: { route: string; label: string }[];
   newBanner: { badge: string; title: string; text: string; cta: string };
   newGrid: { eyebrow: string; title: string; subtitle: string; viewAll: string };
+  // 2.0 batch 4: Continue Playing 行 + Browse by Category 直达区
+  continuePlaying: { eyebrow: string; title: string; subtitle: string; viewAll: string };
+  browseCategories: { heading: string; subtitle: string };
   mini: { label: string; title: string; subtitle: string; viewAll: string; subs: SubSection[] };
   small: { label: string; title: string; subtitle: string; viewAll: string; subs: SubSection[] };
   relax: { label: string; title: string; subtitle: string; viewAll: string; subs: SubSection[] };
@@ -65,14 +68,14 @@ export interface HomeCopy {
 export const home: Record<Lang, HomeCopy> = {
   en: {
     metadata: {
-      title: 'Play 3,900+ Free Games',
+      title: 'Play 7,300+ Free Games',
       description:
-        'Play 3,900+ free online games instantly in your browser — arcade, puzzle, racing, sports and more. No downloads, no sign-ups. New games added weekly.',
+        'Play 7,300+ free online games instantly in your browser — arcade, puzzle, racing, sports and more. No downloads, no sign-ups.',
     },
     hero: {
-      badge: '🆕 New Games Added Weekly',
+      badge: '🆕 New Games',
       titleLead: 'Play ',
-      count: '3,900+',
+      count: '7,300+',
       titleTrail: ' Free Games Instantly',
       subtext:
         'Arcade classics, brain-teasing puzzles, relaxing escapes — all playable in your browser. <span class="font-semibold text-gray-800 dark:text-gray-200">No downloads, no sign-ups, just fun.</span>',
@@ -89,15 +92,25 @@ export const home: Record<Lang, HomeCopy> = {
     ],
     newBanner: {
       badge: 'Freshly Added',
-      title: '🆕 New Games Every Week',
-      text: 'We just expanded to <strong>3,900+ free games</strong> — with the newest titles added to the top. Dive into the latest drops, all free and playable instantly in your browser.',
+      title: '🆕 New Games',
+      text: 'Our collection now has <strong>7,300+ free games</strong> — with the newest titles at the top. Dive into the latest drops, all free and playable instantly in your browser.',
       cta: 'Browse New Games',
     },
     newGrid: {
       eyebrow: 'Newly Added',
       title: 'Latest Game Drops',
-      subtitle: 'The freshest free games, updated regularly.',
+      subtitle: 'The newest games in our collection — free and ready to play.',
       viewAll: 'View All New',
+    },
+    continuePlaying: {
+      eyebrow: 'Pick Up Where You Left Off',
+      title: 'Continue Playing',
+      subtitle: 'Jump back into the games you started — right where you left off.',
+      viewAll: 'View all in My Games',
+    },
+    browseCategories: {
+      heading: 'Browse by Category',
+      subtitle: 'Jump straight into your favourite kind of game.',
     },
     mini: {
       label: 'Mini Games',
@@ -158,15 +171,15 @@ export const home: Record<Lang, HomeCopy> = {
       ],
     },
     features: [
-      { value: '3,900+', label: 'Free Games' },
-      { value: '20+', label: 'Categories' },
+      { value: '7,300+', label: 'Free Games' },
+      { value: '140+', label: 'Categories' },
       { value: 'No Download', label: 'Instant Play' },
       { value: 'All Devices', label: 'Desktop & Mobile' },
     ],
     seo: {
       hero: {
         h2: 'Discover the Best Free Mini Games Online',
-        p: 'Welcome to <strong>MiniGamesHub</strong>, your premier destination for <strong>free online mini games</strong> and small games that deliver big fun in small packages. With over 3,900 <strong>HTML5 games</strong> in our collection, you’ll never run out of exciting games to play directly in your browser — no downloads, no installations, and no sign-ups required!',
+        p: 'Welcome to <strong>MiniGamesHub</strong>, your premier destination for <strong>free online mini games</strong> and small games that deliver big fun in small packages. With over 7,300 <strong>HTML5 games</strong> in our collection, you’ll never run out of exciting games to play directly in your browser — no downloads, no installations, and no sign-ups required!',
       },
       why: {
         h3: 'Why Choose Mini Games?',
@@ -235,14 +248,14 @@ export const home: Record<Lang, HomeCopy> = {
 
   es: {
     metadata: {
-      title: 'Juega +3.900 Juegos Gratis en Línea',
+      title: 'Juega +7.300 Juegos Gratis en Línea',
       description:
-        'Juega +3.900 juegos gratis en línea, al instante en tu navegador: arcade, puzles, carreras, deportes y más. Sin descargas, sin registros. ¡Juegos nuevos cada semana!',
+        'Juega +7.300 juegos gratis en línea, al instante en tu navegador: arcade, puzles, carreras, deportes y más. Sin descargas, sin registros.',
     },
     hero: {
-      badge: '🆕 Nuevos Juegos Cada Semana',
+      badge: '🆕 Juegos Nuevos',
       titleLead: 'Juega ',
-      count: '+3.900',
+      count: '+7.300',
       titleTrail: ' Juegos Gratis al Instante',
       subtext:
         'Clásicos arcade, puzzles para el cerebro, escapes relajantes: todo jugable en tu navegador. <strong>Sin descargas, sin registros, solo diversión.</strong>',
@@ -259,15 +272,25 @@ export const home: Record<Lang, HomeCopy> = {
     ],
     newBanner: {
       badge: 'Recién Añadido',
-      title: '🆕 Nuevos Juegos Cada Semana',
-      text: '¡Acabamos de ampliar a <strong>+3.900 juegos gratis</strong>, con los títulos más nuevos arriba! Sumérgete en los últimos lanzamientos, todos gratis y jugables al instante en tu navegador.',
+      title: '🆕 Juegos Nuevos',
+      text: '¡Nuestra colección ya cuenta con <strong>+7.300 juegos gratis</strong>, con los títulos más nuevos arriba! Sumérgete en los últimos lanzamientos, todos gratis y jugables al instante en tu navegador.',
       cta: 'Ver Juegos Nuevos',
     },
     newGrid: {
       eyebrow: 'Recién Añadido',
       title: 'Últimos Lanzamientos',
-      subtitle: 'Los juegos gratis más frescos, actualizados regularmente.',
+      subtitle: 'Los juegos más nuevos de nuestra colección, gratis y listos para jugar.',
       viewAll: 'Ver Todos los Nuevos',
+    },
+    continuePlaying: {
+      eyebrow: 'Continúa donde lo dejaste',
+      title: 'Seguir jugando',
+      subtitle: 'Vuelve a los juegos que empezaste, justo donde los dejaste.',
+      viewAll: 'Ver todos en Mis Juegos',
+    },
+    browseCategories: {
+      heading: 'Explorar por categoría',
+      subtitle: 'Salta directamente a tu tipo de juego favorito.',
     },
     mini: {
       label: 'Minijuegos',
@@ -328,15 +351,15 @@ export const home: Record<Lang, HomeCopy> = {
       ],
     },
     features: [
-      { value: '+3.900', label: 'Juegos Gratis' },
-      { value: '+20', label: 'Categorías' },
+      { value: '+7.300', label: 'Juegos Gratis' },
+      { value: '+140', label: 'Categorías' },
       { value: 'Sin Descarga', label: 'Juego Instantáneo' },
       { value: 'Todos los Dispositivos', label: 'Escritorio y Móvil' },
     ],
     seo: {
       hero: {
         h2: 'Descubre los Mejores Minijuegos Gratis en Línea',
-        p: 'Bienvenido a <strong>MiniGamesHub</strong>, tu destino principal para <strong>minijuegos gratis en línea</strong> y juegos pequeños que ofrecen gran diversión en paquetes pequeños. Con más de +3.900 <strong>juegos HTML5</strong> en nuestra colección, nunca te faltarán juegos emocionantes para jugar directamente en tu navegador: ¡sin descargas, sin instalaciones y sin registros!',
+        p: 'Bienvenido a <strong>MiniGamesHub</strong>, tu destino principal para <strong>minijuegos gratis en línea</strong> y juegos pequeños que ofrecen gran diversión en paquetes pequeños. Con más de +7.300 <strong>juegos HTML5</strong> en nuestra colección, nunca te faltarán juegos emocionantes para jugar directamente en tu navegador: ¡sin descargas, sin instalaciones y sin registros!',
       },
       why: {
         h3: '¿Por qué Elegir Minijuegos?',
@@ -405,14 +428,14 @@ export const home: Record<Lang, HomeCopy> = {
 
   de: {
     metadata: {
-      title: 'Spiele +3.900 Gratis-Spiele online',
+      title: 'Spiele +7.300 Gratis-Spiele online',
       description:
-        'Spiele +3.900 Gratis-Spiele online sofort in deinem Browser – Arcade, Puzzle, Rennspiele, Sport und mehr. Keine Downloads, keine Registrierungen. Jede Woche neue Spiele.',
+        'Spiele +7.300 Gratis-Spiele online sofort in deinem Browser – Arcade, Puzzle, Rennspiele, Sport und mehr. Keine Downloads, keine Registrierungen.',
     },
     hero: {
-      badge: '🆕 Neue Spiele jede Woche',
+      badge: '🆕 Neue Spiele',
       titleLead: 'Spiele ',
-      count: '+3.900',
+      count: '+7.300',
       titleTrail: ' Gratis-Spiele sofort',
       subtext:
         'Arcade-Klassiker, Gehirn-Puzzles, entspannende Auszeiten: alles spielbar in deinem Browser. <strong>Keine Downloads, keine Registrierungen, nur Spaß.</strong>',
@@ -429,15 +452,25 @@ export const home: Record<Lang, HomeCopy> = {
     ],
     newBanner: {
       badge: 'Frisch hinzugefügt',
-      title: '🆕 Neue Spiele jede Woche',
-      text: 'Wir haben auf <strong>+3.900 Gratis-Spiele</strong> erweitert – die neuesten Titel ganz oben! Tauch ein in die frischesten Releases, alle gratis und sofort in deinem Browser spielbar.',
+      title: '🆕 Neue Spiele',
+      text: 'Unsere Sammlung umfasst jetzt <strong>+7.300 Gratis-Spiele</strong> – die neuesten Titel ganz oben! Tauch ein in die frischesten Releases, alle gratis und sofort in deinem Browser spielbar.',
       cta: 'Neue Spiele ansehen',
     },
     newGrid: {
       eyebrow: 'Frisch hinzugefügt',
       title: 'Neueste Releases',
-      subtitle: 'Die frischesten Gratis-Spiele, regelmäßig aktualisiert.',
+      subtitle: 'Die neuesten Spiele unserer Sammlung – gratis und sofort spielbar.',
       viewAll: 'Alle Neuen ansehen',
+    },
+    continuePlaying: {
+      eyebrow: 'Weiter da, wo du aufgehört hast',
+      title: 'Weiterspielen',
+      subtitle: 'Springe zurück in die Spiele, die du begonnen hast.',
+      viewAll: 'Alle in Meine Spiele ansehen',
+    },
+    browseCategories: {
+      heading: 'Nach Kategorie stöbern',
+      subtitle: 'Spring direkt zu deiner Lieblingskategorie.',
     },
     mini: {
       label: 'Minispiele',
@@ -498,15 +531,15 @@ export const home: Record<Lang, HomeCopy> = {
       ],
     },
     features: [
-      { value: '+3.900', label: 'Gratis-Spiele' },
-      { value: '+20', label: 'Kategorien' },
+      { value: '+7.300', label: 'Gratis-Spiele' },
+      { value: '+140', label: 'Kategorien' },
       { value: 'Kein Download', label: 'Instant-Spiel' },
       { value: 'Alle Geräte', label: 'Desktop & Mobil' },
     ],
     seo: {
       hero: {
         h2: 'Entdecke die besten gratis Minispiele online',
-        p: 'Willkommen bei <strong>MiniGamesHub</strong>, deinem Top-Ziel für <strong>gratis Online-Minispiele</strong> und kleine Spiele, die großen Spaß in kleinen Paketen liefern. Mit über +3.900 <strong>HTML5-Spielen</strong> in unserer Sammlung gehen dir die spannenden Spiele für direkt in deinem Browser nie aus: keine Downloads, keine Installationen, keine Registrierungen!',
+        p: 'Willkommen bei <strong>MiniGamesHub</strong>, deinem Top-Ziel für <strong>gratis Online-Minispiele</strong> und kleine Spiele, die großen Spaß in kleinen Paketen liefern. Mit über +7.300 <strong>HTML5-Spielen</strong> in unserer Sammlung gehen dir die spannenden Spiele für direkt in deinem Browser nie aus: keine Downloads, keine Installationen, keine Registrierungen!',
       },
       why: {
         h3: 'Warum Minispiele wählen?',
@@ -575,14 +608,14 @@ export const home: Record<Lang, HomeCopy> = {
 
   pt: {
     metadata: {
-      title: 'Jogue +3.900 Jogos Grátis Online',
+      title: 'Jogue +7.300 Jogos Grátis Online',
       description:
-        'Jogue +3.900 jogos grátis online, na hora no seu navegador: arcade, quebra-cabeças, corrida, esportes e mais. Sem downloads, sem cadastro. Jogos novos toda semana!',
+        'Jogue +7.300 jogos grátis online, na hora no seu navegador: arcade, quebra-cabeças, corrida, esportes e mais. Sem downloads, sem cadastro.',
     },
     hero: {
-      badge: '🆕 Jogos Novos Toda Semana',
+      badge: '🆕 Jogos Novos',
       titleLead: 'Jogue ',
-      count: '+3.900',
+      count: '+7.300',
       titleTrail: ' Jogos Grátis na Hora',
       subtext:
         'Clássicos arcade, quebra-cabeças para o cérebro, escapes relaxantes: tudo jogável no seu navegador. <strong>Sem downloads, sem cadastro, só diversão.</strong>',
@@ -599,15 +632,25 @@ export const home: Record<Lang, HomeCopy> = {
     ],
     newBanner: {
       badge: 'Adicionados Recentemente',
-      title: '🆕 Jogos Novos Toda Semana',
-      text: 'Acabamos de expandir para <strong>+3.900 jogos grátis</strong>, com os títulos mais novos no topo! Mergulhe nos lançamentos mais recentes, todos grátis e jogáveis na hora no seu navegador.',
+      title: '🆕 Jogos Novos',
+      text: 'Nossa coleção já tem <strong>+7.300 jogos grátis</strong>, com os títulos mais novos no topo! Mergulhe nos lançamentos mais recentes, todos grátis e jogáveis na hora no seu navegador.',
       cta: 'Ver Jogos Novos',
     },
     newGrid: {
       eyebrow: 'Adicionados Recentemente',
       title: 'Últimos Lançamentos',
-      subtitle: 'Os jogos grátis mais fresquinhos, atualizados regularmente.',
+      subtitle: 'Os jogos mais novos da nossa coleção, grátis e prontos para jogar.',
       viewAll: 'Ver Todos os Novos',
+    },
+    continuePlaying: {
+      eyebrow: 'Continue de onde parou',
+      title: 'Continuar jogando',
+      subtitle: 'Volte aos jogos que você começou, exatamente onde parou.',
+      viewAll: 'Ver todos em Meus Jogos',
+    },
+    browseCategories: {
+      heading: 'Explorar por categoria',
+      subtitle: 'Vá direto ao seu tipo de jogo favorito.',
     },
     mini: {
       label: 'Minijogos',
@@ -668,15 +711,15 @@ export const home: Record<Lang, HomeCopy> = {
       ],
     },
     features: [
-      { value: '+3.900', label: 'Jogos Grátis' },
-      { value: '+20', label: 'Categorias' },
+      { value: '+7.300', label: 'Jogos Grátis' },
+      { value: '+140', label: 'Categorias' },
       { value: 'Sem Download', label: 'Jogo Instantâneo' },
       { value: 'Todos os Dispositivos', label: 'PC e Celular' },
     ],
     seo: {
       hero: {
         h2: 'Descubra os Melhores Minijogos Grátis Online',
-        p: 'Bem-vindo à <strong>MiniGamesHub</strong>, seu destino principal para <strong>minijogos grátis online</strong> e jogos pequenos que entregam diversão grande em pacotes pequenos. Com mais de +3.900 <strong>jogos HTML5</strong> na nossa coleção, você nunca vai ficar sem jogos emocionantes para jogar direto no seu navegador: sem downloads, sem instalações e sem cadastro!',
+        p: 'Bem-vindo à <strong>MiniGamesHub</strong>, seu destino principal para <strong>minijogos grátis online</strong> e jogos pequenos que entregam diversão grande em pacotes pequenos. Com mais de +7.300 <strong>jogos HTML5</strong> na nossa coleção, você nunca vai ficar sem jogos emocionantes para jogar direto no seu navegador: sem downloads, sem instalações e sem cadastro!',
       },
       why: {
         h3: 'Por Que Escolher Minijogos?',
@@ -745,14 +788,14 @@ export const home: Record<Lang, HomeCopy> = {
 
   zh: {
     metadata: {
-      title: '畅玩 3,900+ 免费游戏',
+      title: '畅玩 7,300+ 免费游戏',
       description:
-        '在线畅玩 3,900+ 款免费游戏：街机、益智、竞速、体育等一应俱全。浏览器即开即玩，无需下载、无需注册，每周上新！',
+        '在线畅玩 7,300+ 款免费游戏：街机、益智、竞速、体育等一应俱全。浏览器即开即玩，无需下载、无需注册。',
     },
     hero: {
-      badge: '🆕 每周上新游戏',
+      badge: '🆕 新游戏',
       titleLead: '立即畅玩 ',
-      count: '3,900+',
+      count: '7,300+',
       titleTrail: ' 免费游戏',
       subtext:
         '街机经典、烧脑解谜、放松解压——全部可在浏览器中畅玩。<strong>无需下载，无需注册，畅玩即乐趣。</strong>',
@@ -769,15 +812,25 @@ export const home: Record<Lang, HomeCopy> = {
     ],
     newBanner: {
       badge: '最新添加',
-      title: '🆕 每周上新游戏',
-      text: '我们刚刚扩充至 <strong>3,900+ 款免费游戏</strong>——最新作品已置顶。立即畅玩最新上架，全部免费、浏览器即开即玩。',
+      title: '🆕 新游戏',
+      text: '我们的合集现有 <strong>7,300+ 款免费游戏</strong>——最新作品已置顶。立即畅玩最新上架，全部免费、浏览器即开即玩。',
       cta: '浏览新游戏',
     },
     newGrid: {
       eyebrow: '最新添加',
       title: '最新上架游戏',
-      subtitle: '最新鲜的免费游戏，定期更新。',
+      subtitle: '合集里最新的游戏，免费即玩。',
       viewAll: '查看全部新游戏',
+    },
+    continuePlaying: {
+      eyebrow: '从上次中断的地方继续',
+      title: '继续玩',
+      subtitle: '回到你玩过的游戏，从中断的地方继续。',
+      viewAll: '在「我的游戏」中查看全部',
+    },
+    browseCategories: {
+      heading: '按分类浏览',
+      subtitle: '直接进入你最喜欢的游戏类型。',
     },
     mini: {
       label: '迷你游戏',
@@ -838,15 +891,15 @@ export const home: Record<Lang, HomeCopy> = {
       ],
     },
     features: [
-      { value: '3,900+', label: '免费游戏' },
-      { value: '20+', label: '个分类' },
+      { value: '7,300+', label: '免费游戏' },
+      { value: '140+', label: '个分类' },
       { value: '无需下载', label: '即点即玩' },
       { value: '全平台', label: '桌面与移动端' },
     ],
     seo: {
       hero: {
         h2: '发现最佳免费在线迷你游戏',
-        p: '欢迎来到 <strong>MiniGamesHub</strong>，您畅玩<strong>免费在线迷你游戏</strong>与小游戏的首选之地，小体积也能带来大乐趣。我们的合集拥有 3,900+ 款 <strong>HTML5 游戏</strong>，您永远不缺可在浏览器中直接畅玩的精彩游戏——无需下载、无需安装、无需注册！',
+        p: '欢迎来到 <strong>MiniGamesHub</strong>，您畅玩<strong>免费在线迷你游戏</strong>与小游戏的首选之地，小体积也能带来大乐趣。我们的合集拥有 7,300+ 款 <strong>HTML5 游戏</strong>，您永远不缺可在浏览器中直接畅玩的精彩游戏——无需下载、无需安装、无需注册！',
       },
       why: {
         h3: '为什么要选择迷你游戏？',
