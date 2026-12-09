@@ -16,6 +16,35 @@ import astrowind from './vendor/integration';
 
 import gameSitemap from './src/integrations/game-sitemap';
 
+// 2.0 第 8 批(审计 P1-2):薄分类 slug 集合——游戏数不足 5 款的分类(与
+// src/data/games.ts 的 isThinCategory / THIN_CATEGORY_MIN_GAMES 同口径,
+// 数据源同为 gamepix.json + 2026-10-21 增量批次,按 id 去重保留基础版本)。
+// 供下方 sitemap filter 排除 noindex 的薄分类页(仅 /category/*,不扩大范围)。
+import gamepixData from './src/data/gamepix.json';
+import gamepixBatchData from './src/data/gamepix-batch-2026-10-21.json';
+
+const THIN_CATEGORY_MIN_GAMES = 5;
+const THIN_CATEGORY_SLUGS: ReadonlySet<string> = (() => {
+  const baseItems = (gamepixData as { items?: { id: string; category: string }[] }).items ?? [];
+  const seenIds = new Set(baseItems.map((item) => item.id));
+  const batchItems = ((gamepixBatchData as { items?: { id: string; category: string }[] }).items ?? []).filter(
+    (item) => {
+      if (seenIds.has(item.id)) return false;
+      seenIds.add(item.id);
+      return true;
+    }
+  );
+  const counts = new Map<string, number>();
+  for (const item of [...baseItems, ...batchItems]) {
+    counts.set(item.category, (counts.get(item.category) ?? 0) + 1);
+  }
+  return new Set(
+    [...counts.entries()]
+      .filter(([, n]) => n < THIN_CATEGORY_MIN_GAMES)
+      .map(([category]) => category.toLowerCase().replace(/\s+/g, '-'))
+  );
+})();
+
 import { readingTimeRemarkPlugin, responsiveTablesRehypePlugin, lazyImagesRehypePlugin } from './src/utils/frontmatter';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
@@ -86,6 +115,10 @@ export default defineConfig({
       applyBaseStyles: false,
     }),
     sitemap({
+      // 2026-12-08(2.0 第 5 批):@astrojs/sitemap 只有设置 lastmod 选项才输出
+      // <lastmod>(未设置时整个 sitemap-0.xml 无 lastmod,见审计 P1-8)。
+      // 动态路由无单文件可取 mtime,统一用构建时间(静态产物在构建时重新生成)。
+      lastmod: new Date(),
       // 游戏页全部排除:可索引的 500 条英文游戏页只进 sitemap-games.xml
       // (game-sitemap integration 生成),不再与 sitemap-0.xml 重复;
       // noindex 游戏页同样排除(与 2026-11-16 之前的行为一致)。
@@ -101,6 +134,24 @@ export default defineConfig({
         }
         if (pathname === '/play') {
           return false;
+        }
+        // 2026-12-08(2.0 第 1 批):低价值工具页 noindex,移出 sitemap-0 —
+        // /search 是客户端 JS 搜索页(爬虫视角近乎空页),/my-games 依赖
+        // localStorage(爬虫视角为空),/surprise 是随机跳转工具页。
+        // 语种前缀已在上方剥离,故一条规则覆盖全部 5 语种版本。
+        if (pathname === '/search' || pathname === '/my-games' || pathname === '/surprise') {
+          return false;
+        }
+        // 2026-12-08(2.0 第 8 批):薄分类页 noindex,移出 sitemap-0 —
+        // /category/<slug> 在五语种下共 36 个薄分类 × 5 = 180 页(游戏数 <5,
+        // 与分类页 robots 共用同一数据源与阈值)。只排除薄分类页;≥5 款的
+        // 分类页与 /tag/*、各 hub 页(/arcade-games、/mini-games/* 等)的
+        // index 状态本批不动,故不在此过滤。
+        if (pathname.startsWith('/category/')) {
+          const slug = pathname.slice('/category/'.length).replace(/\/$/, '');
+          if (THIN_CATEGORY_SLUGS.has(slug)) {
+            return false;
+          }
         }
         // 2026-11-25: cross-canonical (noindex) blog posts must not be
         // listed in sitemap-0.xml — a sitemap should only contain canonical
