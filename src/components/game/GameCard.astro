@@ -1,6 +1,7 @@
 ---
 import type { Game } from '~/types/game';
 import { getLangFromUrl } from '~/utils/i18n';
+import { gamepixOptimizer } from '~/utils/images-optimization';
 
 interface Props {
     game: Game;
@@ -11,9 +12,26 @@ interface Props {
 const { game, variant = 'default', lazy = true } = Astro.props;
 const lang = getLangFromUrl(Astro.url);
 
+// 2.0 batch 7: GameCard 接入图片优化链。GamePix CDN 经 curl 实测忽略
+// ?format=webp(始终返回 JPEG),故不传 format、不上 WebP;只用优化链的
+// gamepixOptimizer 生成 ?w= 1x/2x srcset。刻意不用 getImagesOptimized:
+// 它会注入 max-width 等内联样式,与卡片的 w-full/h-full 布局冲突;
+// 这里只要 srcset 字符串。
+const imgWidth = variant === 'compact' ? 200 : 300;
+const imgHeight = variant === 'compact' ? 150 : 225;
+const srcsetEntries =
+  typeof game.thumbnail === 'string' && game.thumbnail.includes('img.gamepix.com')
+    ? await gamepixOptimizer(game.thumbnail, [imgWidth, imgWidth * 2])
+    : [];
+const srcset = srcsetEntries.length
+  ? srcsetEntries.map((entry) => `${entry.src} ${entry.width}w`).join(', ')
+  : undefined;
+
 // Use slug from game data if available, otherwise generate from title
 const slug = game.slug || game.title.toLowerCase().replace(/[^a-z0-9]+/g, '-');
-const gameUrl = lang === 'es' ? `/es/game/${game.id}-${slug}` : lang === 'zh' ? `/zh/game/${game.id}-${slug}` : `/game/${game.id}-${slug}`;
+// 2.0 batch 9 (P2-6): de/pt 卡片之前链向英文 /game/...;按语种分支补本地化前缀,与 es/zh 同模式。
+const localePrefix = lang === 'es' ? '/es' : lang === 'zh' ? '/zh' : lang === 'de' ? '/de' : lang === 'pt' ? '/pt' : '';
+const gameUrl = `${localePrefix}/game/${game.id}-${slug}`;
 
 // Alt text: keep it to the game title — the surrounding heading and link
 // already provide context, avoiding template-repeated keyword phrases.
@@ -27,8 +45,10 @@ const altText = `${game.title}`;
             <img
                 src={game.thumbnail}
                 alt={altText}
-                width={variant === 'compact' ? 200 : 300}
-                height={variant === 'compact' ? 150 : 225}
+                width={imgWidth}
+                height={imgHeight}
+                srcset={srcset}
+                sizes="(max-width: 767px) 92vw, (max-width: 1023px) 30vw, 190px"
                 loading={lazy ? 'lazy' : 'eager'}
                 decoding="async"
                 class="w-full h-full object-cover transition-transform group-hover:scale-110"

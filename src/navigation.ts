@@ -36,6 +36,11 @@ export const getHeaderData = (lang = 'en') => {
           { text: t('nav.boredGames'), href: getLink('/bored-games', lang) },
         ],
       },
+      // 2.0 batch 4: My Games 入口(页面本身 noindex,见 my-games.astro;入口只加链接,不改 robots)
+      {
+        text: t('nav.myGames'),
+        href: getLink('/my-games', lang),
+      },
       {
         text: t('nav.blog'),
         href: getLink('/blog', lang),
@@ -60,6 +65,8 @@ export const getFooterData = (lang = 'en') => {
           { text: t('nav.html5Games'), href: getLink('/html5-games', lang) },
           { text: t('nav.noDownloadGames'), href: getLink('/no-download-games', lang) },
           { text: t('nav.newGames'), href: getLink('/new-games', lang) },
+          // 2.0 batch 4: My Games 页脚入口(页面本身 noindex,入口只加链接,不改 robots)
+          { text: t('nav.myGames'), href: getLink('/my-games', lang) },
         ],
       },
       {

@@ -6,7 +6,8 @@ const title = "Me surpreenda!";
 const pool = allGames.sort(() => 0.5 - Math.random()).slice(0, 30);
 ---
 
-<Layout metadata={{ title }}>
+{/* 工具页 noindex:随机跳转工具页,不应进索引与 sitemap */}
+<Layout metadata={{ title, robots: { index: false, follow: true } }}>
   <Fragment slot="header"></Fragment>
   <Fragment slot="footer"></Fragment>
   <Fragment slot="announcement"></Fragment>

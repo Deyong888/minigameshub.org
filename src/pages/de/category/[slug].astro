@@ -1,7 +1,7 @@
 ---
 import Layout from '~/layouts/PageLayout.astro';
 import GameGrid from '~/components/widgets/GameGrid.astro';
-import { getUniqueCategories, getGamesByCategory } from '~/data/games';
+import { getUniqueCategories, getGamesByCategory, isThinCategory } from '~/data/games';
 import { getLangFromUrl, useTranslations, translateDynamic } from '~/utils/i18n';
 
 export async function getStaticPaths() {
@@ -35,6 +35,8 @@ const translatedCategory = getTranslatedCategory(category);
 const metadata = {
   title: `${translatedCategory}-Spiele - Gratis online spielen`,
   description: `Spiele die besten ${translatedCategory}-Spiele gratis auf MiniGamesHub.org. Keine Downloads. Instant-Browser-Spiele.`,
+  // 2.0 第 8 批:薄分类(<5 款)noindex,follow;canonical 保持自指(Metadata 默认)。
+  robots: { index: !isThinCategory(games.length), follow: true },
 };
 
 const jsonLd = [
@@ -71,7 +73,9 @@ const jsonLd = [
     inLanguage: 'de',
     mainEntity: {
       '@type': 'ItemList',
-      itemListElement: games.slice(0, 20).map((game, index) => ({
+      // 2.0 第 5 批:numberOfItems 与 ListItem 数均取 games.length(当页全部游戏,整表直出;数据源 getGamesByCategory)。
+      numberOfItems: games.length,
+      itemListElement: games.map((game, index) => ({
         '@type': 'ListItem',
         position: index + 1,
         url: `https://minigameshub.org/de/game/${game.id}-${game.slug}`,

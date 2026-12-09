@@ -18,6 +18,7 @@ const {
   title,
   ignoreTitleTemplate = false,
   skipHreflang = false,
+  hreflangLocales,
   canonical = String(getCanonical(String(Astro.url.pathname))),
   robots = {},
   description,
@@ -49,7 +50,7 @@ const getAlternates = () => {
         return basePath === '/' ? prefix : `${prefix}${basePath}`;
     };
 
-    for (const locale of locales) {
+    for (const locale of hreflangLocales ?? locales) {
         alternates.push({ href: String(getCanonical(getLocalePath(locale))), hreflang: locale });
     }
     // x-default points to the canonical (English) version
