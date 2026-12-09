@@ -5,7 +5,7 @@ import GameGrid from '~/components/widgets/GameGrid.astro';
 import GamePlayer from '~/components/game/GamePlayer.astro';
 import FaqSection from '~/components/common/FaqSection.astro';
 import { getGameStaticPaths, getRelatedGames } from '~/data/games';
-import { getHowToPlay, getTips, getGameDetails, getGameFaq } from '~/utils/gameContent';
+import { getHowToPlay, getTips, getGameDetails, getGameFaq, articleFor } from '~/utils/gameContent';
 import { isGameIndexable } from '~/utils/gameSeo';
 
 // 外壳方案(2026-11-16):只预渲染 isGameIndexable 的游戏(每语种 500 款,
@@ -38,9 +38,12 @@ const metadata = {
   title: `${game.title} - Play Free Online | No Download | MiniGamesHub`,
   // 标题已自带品牌后缀,跳过全局 titleTemplate,避免 "…| MiniGamesHub — MiniGamesHub" 双品牌超长
   ignoreTitleTemplate: true,
-  description: `Play ${game.title} free in your browser — no download, no sign-up. A ${gameCategory} game on MiniGamesHub, playable instantly on desktop, Chromebook, and mobile.`,
+  description: `Play ${game.title} free in your browser — no download, no sign-up. ${articleFor(gameCategory, true)} ${gameCategory} game on MiniGamesHub, playable instantly on desktop, Chromebook, and mobile.`,
   // AdSense 合规:thin-content 游戏页 noindex(服务端经 Layout→Metadata→AstroSeo 渲染进 head)
   robots: { index: isGameIndexable(game), follow: true },
+  // 2.0 第 5 批(方案 A):hreflang 簇只保留 en + x-default;es/zh/de/pt 游戏页已 noindex,
+  // 不再作为 hreflang 候选(指向 noindex 页的 hreflang 会被 Google 忽略)。
+  hreflangLocales: ['en'],
   openGraph: {
     type: 'video.other',
     images: [
@@ -250,11 +253,22 @@ const metadata = {
           
           updateBtn();
 
-          // Add to history
+          // 2.0 batch 4: history records a *played* game, not a viewed page —
+          // only record when the user presses Play in GamePlayer (poster /
+          // retry / reload), never on page view (the old 5s timer did).
           if (slug) {
-             setTimeout(() => {
-                 addToHistory(slug);
-             }, 5000);
+            const playerEl = document.querySelector('.game-player');
+            const gameId = playerEl?.getAttribute('data-game-id') || '';
+            const recordPlay = () => addToHistory(slug);
+            const poster = gameId ? document.getElementById(`poster-${gameId}`) : null;
+            const retry = gameId ? document.getElementById(`retry-${gameId}`) : null;
+            const reload = document.getElementById('reload-btn');
+            [poster, retry, reload].forEach((el) => {
+              if (el && !(el as HTMLElement).dataset.historyWired) {
+                (el as HTMLElement).dataset.historyWired = '1';
+                el.addEventListener('click', recordPlay);
+              }
+            });
           }
       }
   

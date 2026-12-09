@@ -33,6 +33,15 @@ const categoryGroup = (category?: string, title?: string): CatGroup => {
   return 'general';
 };
 
+/**
+ * 冠词适配(2026-12-08,2.0 第 1 批):元音开头的分类用 an("A arcade game"→"An arcade game"),
+ * 其余用 a。游戏页 meta 描述与 FAQ 共用。
+ */
+export const articleFor = (word: string, capitalize = false): string => {
+  const a = /^[aeiou]/i.test((word ?? '').trim()) ? 'an' : 'a';
+  return capitalize ? a[0].toUpperCase() + a.slice(1) : a;
+};
+
 const controlsFor = (group: CatGroup): string => {
   // 质量审计 2026-10-11:操作方式为按分类的推测(未经逐款实测),措辞必须 hedging,
   // 不得写成对该游戏的确定性断言。
@@ -79,6 +88,9 @@ export const getHowToPlay = (game: Game): string => {
         return `In puzzle games like this one, you usually click and drag the pieces to solve the puzzle. Think a few moves ahead and plan your line to beat your best score in ${game.title}.`;
       return `Puzzle games in this style are usually played with mouse or touch: click and interact with the pieces. Study the board, then make deliberate moves to clear each level faster.`;
     case 'action':
+      // 摆荡类(如 Stickman Hook,描述含 swing):不套用射击/敌人模板,按真实玩法写
+      if (desc.includes('swing'))
+        return `In swinging games like this one, you usually tap or click at the right moment to attach your hook and swing through each level. Timing is everything — release at the peak of your swing to fly further in ${game.title}.`;
       if (desc.includes('aim') || desc.includes('mouse'))
         return `In action games like this one, you typically aim with the mouse and click to shoot, move with WASD or the arrow keys, and dodge incoming fire to survive as long as you can in ${game.title}.`;
       return `Most action games in this style use the arrow keys or WASD to move, spacebar to jump, and the mouse to aim or shoot. Grab power-ups and take down enemies to push forward.`;
@@ -190,6 +202,9 @@ export const getHowToPlayZh = (game: Game): string => {
     case 'puzzle':
       return `这类解谜游戏通常用鼠标或触屏操作：点击、拖拽方块来解开谜题。先观察整个盘面，再有计划地落子，更快通关。`;
     case 'action':
+      // 摆荡类(如 Stickman Hook):不套用射击模板,按真实玩法写
+      if ((game.description ?? '').toLowerCase().includes('swing'))
+        return `这类摆荡游戏一般在恰当时机点击或轻触挂上钩子、荡过每一关。时机是关键——在摆荡最高点松手，才能飞得更远。`;
       return `这类动作游戏一般用鼠标瞄准并点击射击，用 WASD 或方向键移动，躲避攻击并尽可能存活更久。`;
     case 'racing':
       return `这类竞速游戏一般用方向键控制车辆：上加速、下刹车、左右转向。收集加速道具，率先冲过终点。`;
@@ -303,7 +318,7 @@ export const getGameFaq = (game: Game): FaqItem[] => {
     },
     {
       q: `What kind of game is ${game.title} and what are the controls?`,
-      a: `${game.title} is a ${cat} game. ${getHowToPlay(game)} Controls: ${controlsFor(group)}.`,
+      a: `${game.title} is ${articleFor(cat)} ${cat} game. ${getHowToPlay(game)} Controls: ${controlsFor(group)}.`,
     },
   ];
 };
