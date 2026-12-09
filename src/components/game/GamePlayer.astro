@@ -12,6 +12,9 @@ interface Props {
     fullscreen: string;
     bossKeyHint: string;
     returnToGame: string;
+    reload: string;
+    retry: string;
+    loadFailed: string;
   };
 }
 
@@ -26,6 +29,9 @@ const {
     fullscreen: 'Fullscreen',
     bossKeyHint: 'Press ESC for Boss Key',
     returnToGame: 'Press ESC to return to game...',
+    reload: 'Reload',
+    retry: 'Try Again',
+    loadFailed: 'The game failed to load. Check your connection and try again.',
   },
 } = Astro.props;
 // game.url 已经包含必需的 SID（形如 .../embed?sid=GM8A7），不要再拼接 &sid=
@@ -33,11 +39,21 @@ const {
 const embedUrl = game.url.includes('sid=')
   ? game.url
   : `${game.url}${game.url.includes('?') ? '&' : '?'}sid=GM8A7`;
+// 2.0 batch 3: portrait games (feed orientation, 2,302) get a portrait frame.
+const isPortrait =
+  game.orientation === 'portrait' ||
+  (typeof game.width === 'number' && typeof game.height === 'number' && game.height > game.width);
 ---
 
-<div class="game-player" data-game-id={game.id}>
+<div
+  class="game-player"
+  data-game-id={game.id}
+  data-game-slug={game.slug}
+  data-game-title={game.title}
+  data-labels={JSON.stringify(labels)}
+>
   <!-- Game iframe container (lazy-loaded: poster + click-to-play) -->
-  <div class="game-frame-wrapper relative">
+  <div class={`game-frame-wrapper relative${isPortrait ? ' game-frame-wrapper--portrait' : ''}`}>
     <iframe
       id={`game-frame-${game.id}`}
       data-src={embedUrl}
@@ -80,6 +96,19 @@ const embedUrl = game.url.includes('sid=')
         <p class="mt-4 text-white">{labels.loading} {game.title}...</p>
       </div>
     </div>
+
+    <!-- Load-failure state (15s timeout) + retry -->
+    <div class="error-overlay absolute inset-0 hidden flex-col items-center justify-center gap-3 bg-gray-900 rounded-lg px-6 text-center">
+      <p class="text-4xl" aria-hidden="true">😕</p>
+      <p class="text-white font-semibold">{labels.loadFailed}</p>
+      <button
+        type="button"
+        id={`retry-${game.id}`}
+        class="min-h-[var(--aw-touch-target)] px-5 py-2.5 bg-primary text-white font-bold rounded-lg hover:opacity-90 transition-opacity"
+      >
+        ↻ {labels.retry}
+      </button>
+    </div>
   </div>
 
   {
@@ -88,7 +117,7 @@ const embedUrl = game.url.includes('sid=')
         <div class="flex gap-2">
           <button
             id="boss-key-btn"
-            class="boss-key-btn bg-red-600 hover:bg-red-700 text-white px-4 py-2 rounded flex items-center gap-2 transition-colors"
+            class="boss-key-btn bg-red-600 hover:bg-red-700 text-white min-h-[var(--aw-touch-target)] px-4 py-2 rounded flex items-center gap-2 transition-colors"
             title={labels.bossKeyHint}
           >
             <span>🚨</span>
@@ -97,7 +126,7 @@ const embedUrl = game.url.includes('sid=')
 
           <button
             id="mute-btn"
-            class="mute-btn bg-gray-600 hover:bg-gray-700 text-white px-4 py-2 rounded flex items-center gap-2 transition-colors"
+            class="mute-btn bg-gray-600 hover:bg-gray-700 text-white min-h-[var(--aw-touch-target)] px-4 py-2 rounded flex items-center gap-2 transition-colors"
             title="Mute (M)"
           >
             <span id="mute-icon">🔊</span>
@@ -106,11 +135,20 @@ const embedUrl = game.url.includes('sid=')
 
           <button
             id="fullscreen-btn"
-            class="fullscreen-btn bg-gray-600 hover:bg-gray-700 text-white px-4 py-2 rounded flex items-center gap-2 transition-colors"
+            class="fullscreen-btn bg-gray-600 hover:bg-gray-700 text-white min-h-[var(--aw-touch-target)] px-4 py-2 rounded flex items-center gap-2 transition-colors"
             title="Fullscreen (F)"
           >
             <span>⛶</span>
             <span>{labels.fullscreen}</span>
+          </button>
+
+          <button
+            id="reload-btn"
+            class="reload-btn bg-slate-600 hover:bg-slate-500 text-white min-h-[var(--aw-touch-target)] px-4 py-2 rounded flex items-center gap-2 transition-colors"
+            title={labels.reload}
+          >
+            <span>↻</span>
+            <span>{labels.reload}</span>
           </button>
         </div>
 
@@ -169,26 +207,107 @@ const embedUrl = game.url.includes('sid=')
   </div>
 </div>
 
-<script is:inline define:vars={{ gameId: game.id, gameTitle: game.title, labels }}>
-  // 老板键功能
-  let isBossMode = false;
-  let started = false;
+<script is:inline>
+  // GamePlayer client logic (click-to-play + 15s load timeout + retry + reload).
+  // IIFE + dataset guard + immediate init + astro:page-load listener. Labels
+  // come from data-labels on .game-player, not define:vars (whose top-level
+  // const would throw "already declared" when view transitions re-execute).
+  (function () {
+    const LOAD_TIMEOUT_MS = 15000;
+
+    // 2.0 batch 9: postMessage 只发给 GamePix embed 的明确 origin,不再用 '*'
+    // (embed 地址见 game.url: https://play.gamepix.com/{slug}/embed?sid=GM8A7)。
+    const GAMEPIX_ORIGIN = 'https://play.gamepix.com';
+
+    function initGamePlayer() {
+      const playerRoot = document.querySelector('.game-player');
+      if (!playerRoot || playerRoot.dataset.playerInit) return;
+      playerRoot.dataset.playerInit = '1';
+
+      const gameId = playerRoot.dataset.gameId || '';
+      const gameTitle = playerRoot.dataset.gameTitle || '';
+      const defaultLabels = {
+        loading: 'Loading',
+        bossKey: 'Boss Key',
+        mute: 'Mute',
+        unmute: 'Unmute',
+        fullscreen: 'Fullscreen',
+        bossKeyHint: 'Press ESC for Boss Key',
+        returnToGame: 'Press ESC to return to game...',
+        reload: 'Reload',
+        retry: 'Try Again',
+        loadFailed: 'The game failed to load. Check your connection and try again.',
+      };
+      let labels = defaultLabels;
+      try {
+        labels = Object.assign({}, defaultLabels, JSON.parse(playerRoot.dataset.labels || '{}'));
+      } catch {
+        /* keep defaults */
+      }
+
+      // 老板键功能
+      let isBossMode = false;
+      let started = false;
+      let loadTimer;
+      let pendingLoad = false;
+      let loadSeq = 0;
   const bossOverlay = document.getElementById('boss-overlay');
   const bossBtn = document.getElementById('boss-key-btn');
   const poster = document.getElementById(`poster-${gameId}`);
   const gameFrame = document.getElementById(`game-frame-${gameId}`);
 
+  const showOverlay = (el, show) => {
+    if (!el) return;
+    el.classList.toggle('hidden', !show);
+    el.classList.toggle('flex', show);
+  };
+
+  const clearLoadTimer = () => {
+    if (loadTimer !== undefined) {
+      window.clearTimeout(loadTimer);
+      loadTimer = undefined;
+    }
+  };
+
+  // Force a real reload even for the same URL (about:blank step; its load
+  // event is ignored via pendingLoad).
+  function setFrameSrc(url) {
+    if (!gameFrame) return;
+    loadSeq += 1;
+    const seq = loadSeq;
+    pendingLoad = false;
+    gameFrame.src = 'about:blank';
+    window.setTimeout(() => {
+      if (seq !== loadSeq) return;
+      pendingLoad = true;
+      gameFrame.src = url;
+    }, 60);
+  }
+
   // Click-to-play: defer the heavy GamePix iframe until the user wants it (Core Web Vitals)
-  function startGame() {
-    if (started) return;
+  function startGame(force) {
+    if (started && !force) return;
     started = true;
     const loading = document.querySelector('.loading-overlay');
+    const error = document.querySelector('.error-overlay');
+    if (error) showOverlay(error, false);
     if (loading) loading.classList.remove('hidden');
     if (gameFrame && gameFrame.dataset.src) {
-      gameFrame.src = gameFrame.dataset.src;
+      setFrameSrc(gameFrame.dataset.src);
     }
+    clearLoadTimer();
+    loadTimer = window.setTimeout(() => {
+      if (!pendingLoad) return;
+      pendingLoad = false;
+      if (loading) loading.classList.add('hidden');
+      if (error) showOverlay(error, true);
+    }, LOAD_TIMEOUT_MS);
   }
-  poster?.addEventListener('click', startGame);
+  const retryBtn = document.getElementById(`retry-${gameId}`);
+  const reloadBtn = document.getElementById('reload-btn');
+  poster?.addEventListener('click', () => startGame(false));
+  retryBtn?.addEventListener('click', () => startGame(true));
+  reloadBtn?.addEventListener('click', () => startGame(true));
 
   function toggleBossMode() {
     isBossMode = !isBossMode;
@@ -200,7 +319,7 @@ const embedUrl = game.url.includes('sid=')
 
       // 尝试静音游戏（通过postMessage）
       try {
-        gameFrame.contentWindow?.postMessage({ type: 'mute', value: true }, '*');
+        gameFrame.contentWindow?.postMessage({ type: 'mute', value: true }, GAMEPIX_ORIGIN);
       } catch {
         // Cross-origin iframe
       }
@@ -218,7 +337,7 @@ const embedUrl = game.url.includes('sid=')
       document.title = `${gameTitle} - Play Online Free | MiniGamesHub`;
 
       try {
-        gameFrame.contentWindow?.postMessage({ type: 'mute', value: false }, '*');
+        gameFrame.contentWindow?.postMessage({ type: 'mute', value: false }, GAMEPIX_ORIGIN);
       } catch {
         // Cross-origin iframe
       }
@@ -230,7 +349,11 @@ const embedUrl = game.url.includes('sid=')
   }
 
   // 键盘监听
-  document.addEventListener('keydown', (e) => {
+  // 2.0 batch 9: document 级监听在视图过渡下会跨页残留(脚本每导航重执行,
+  // 旧监听的闭包仍指向已卸载的旧播放器,会继续改 document.title)。先移除
+  // 上一页注册的监听再注册本页的;切页前(astro:before-swap)也移除,去往
+  // 无播放器页面时不留残留。监听本身的行为不变。
+  const onPlayerKeyDown = (e) => {
     if (e.key === 'Escape' || e.key === '`') {
       e.preventDefault();
       toggleBossMode();
@@ -242,7 +365,21 @@ const embedUrl = game.url.includes('sid=')
     if (e.key === 'f' || e.key === 'F') {
       toggleFullscreen();
     }
-  });
+  };
+  if (window.__mghGamePlayerKeydown) {
+    document.removeEventListener('keydown', window.__mghGamePlayerKeydown);
+  }
+  window.__mghGamePlayerKeydown = onPlayerKeyDown;
+  document.addEventListener('keydown', onPlayerKeyDown);
+  if (!window.__mghGamePlayerKeydownCleanup) {
+    window.__mghGamePlayerKeydownCleanup = () => {
+      if (window.__mghGamePlayerKeydown) {
+        document.removeEventListener('keydown', window.__mghGamePlayerKeydown);
+        window.__mghGamePlayerKeydown = undefined;
+      }
+    };
+    document.addEventListener('astro:before-swap', window.__mghGamePlayerKeydownCleanup);
+  }
 
   bossBtn?.addEventListener('click', toggleBossMode);
 
@@ -263,7 +400,7 @@ const embedUrl = game.url.includes('sid=')
           type: 'audio',
           action: isMuted ? 'mute' : 'unmute',
         },
-        '*'
+        GAMEPIX_ORIGIN
       );
     } catch {
       // Cross-origin iframe
@@ -291,11 +428,21 @@ const embedUrl = game.url.includes('sid=')
 
   // iframe加载完成后：隐藏loading与海报，显示真实游戏画面
   gameFrame?.addEventListener('load', () => {
+    if (!pendingLoad) return;
+    pendingLoad = false;
+    clearLoadTimer();
     const loading = document.querySelector('.loading-overlay');
+    const error = document.querySelector('.error-overlay');
     if (loading) loading.classList.add('hidden');
-    gameFrame.classList.remove('opacity-0');
+    if (error) showOverlay(error, false);
+    gameFrame?.classList.remove('opacity-0');
     poster?.classList.add('hidden');
   });
+  }
+
+  initGamePlayer();
+  document.addEventListener('astro:page-load', initGamePlayer);
+})();
 </script>
 
 <script>
@@ -312,22 +459,44 @@ const embedUrl = game.url.includes('sid=')
     localStorage.setItem('bg_history', JSON.stringify(history));
   }
 
-  // 页面加载时记录
-  if (GAME_ID) addToHistory(GAME_ID);
+  // 2.0 batch 4:历史记录"玩过"而非"看过"——只在用户实际点 Play(海报/
+  // 重试/重载按钮,即 GamePlayer 开始加载 embed)时才记,打开详情页浏览不记。
+  // 注意:本段只改触发时机,不动第一段 is:inline 脚本的播放逻辑。
+  const recordPlay = () => {
+    if (GAME_ID) addToHistory(GAME_ID);
+  };
+  const posterBtn = GAME_ID ? document.getElementById(`poster-${GAME_ID}`) : null;
+  const retryBtn = GAME_ID ? document.getElementById(`retry-${GAME_ID}`) : null;
+  const reloadBtn = document.getElementById('reload-btn');
+  [posterBtn, retryBtn, reloadBtn].forEach((el) => {
+    if (el && !(el as HTMLElement).dataset.historyWired) {
+      (el as HTMLElement).dataset.historyWired = '1';
+      el.addEventListener('click', recordPlay);
+    }
+  });
 
   // 收藏功能逻辑（配合UI按钮）
+  // 2.0 batch 9: bg_favorites 统一用游戏 id 做键。旧数据里可能存着 slug 键
+  // (GameShell 之前写 slug),读时 id 与 slug 都认,写时只存 id 并顺手清掉
+  // 同游戏的旧 slug 键——已存收藏不丢,同一游戏不再重复收藏。
   // @ts-expect-error toggleFavorite is attached to window for inline onclick handlers
   window.toggleFavorite = function (id: string) {
-    const favs = JSON.parse(localStorage.getItem('bg_favorites') || '[]');
-    const index = favs.indexOf(id);
-    if (index > -1) {
-      favs.splice(index, 1);
-      return false; // 已取消
-    } else {
-      favs.push(id);
-      localStorage.setItem('bg_favorites', JSON.stringify(favs));
-      return true; // 已收藏
+    const slug = playerEl?.dataset?.gameSlug || '';
+    let favs: string[] = [];
+    try {
+      favs = JSON.parse(localStorage.getItem('bg_favorites') || '[]');
+    } catch {
+      favs = [];
     }
+    const had = favs.indexOf(id) > -1 || (slug !== '' && favs.indexOf(slug) > -1);
+    const next = favs.filter((v: string) => v !== id && v !== slug);
+    if (!had) next.push(id);
+    try {
+      localStorage.setItem('bg_favorites', JSON.stringify(next));
+    } catch {
+      /* private mode */
+    }
+    return !had; // true = 已收藏,false = 已取消
   };
 </script>
 
@@ -336,6 +505,23 @@ const embedUrl = game.url.includes('sid=')
     position: relative;
     aspect-ratio: 16/9;
     max-height: 600px;
+    border-radius: var(--aw-radius-lg);
+    overflow: hidden;
+  }
+
+  /* 2.0 batch 3: portrait games (feed orientation, 2,302) get a portrait frame */
+  .game-frame-wrapper.game-frame-wrapper--portrait {
+    aspect-ratio: 3 / 4;
+    max-height: 720px;
+    max-width: 540px;
+    margin-inline: auto;
+  }
+
+  /* Touch devices: no hover, no ESC — hide the Boss Key button */
+  @media (hover: none) and (pointer: coarse) {
+    .boss-key-btn {
+      display: none;
+    }
   }
 
   .game-frame-wrapper iframe {

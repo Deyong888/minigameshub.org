@@ -25,10 +25,21 @@ const {
 
 const games = featuredGames.slice(0, 8);
 const gameLinkPrefix = lang === 'es' ? '/es/game/' : '/game/';
+
+// 2.0 batch 3: portrait games get a portrait frame (feed orientation, 2,302 portrait).
+// Fall back to width/height when orientation is missing.
+const isPortraitGame = (game?: Game) =>
+  game?.orientation === 'portrait' ||
+  (typeof game?.width === 'number' && typeof game?.height === 'number' && game.height > game.width);
+const initialIsPortrait = isPortraitGame(initialGame);
 ---
 
 <WidgetWrapper id={id} isDark={isDark} containerClass={`max-w-7xl mx-auto ${classes?.container ?? ''}`} bg={bg}>
-  <div class="relative w-full aspect-video bg-gray-900 rounded-lg overflow-hidden shadow-2xl">
+  <div
+    id="heroFrameBox"
+    class={`hero-frame relative w-full aspect-video rounded-lg overflow-hidden ${initialIsPortrait ? 'hero-frame--portrait' : ''}`}
+    style="background: var(--aw-color-immersive-bg); box-shadow: var(--aw-shadow-game);"
+  >
     <!-- Mystery Box Trigger -->
     <div class="absolute top-4 right-4 z-20">
       <a
@@ -46,63 +57,151 @@ const gameLinkPrefix = lang === 'es' ? '/es/game/' : '/game/';
       id="heroGameContainer"
       data-game-link-prefix={gameLinkPrefix}
       data-now-playing-text={t('hero.nowPlaying')}
+      data-play-text={t('hero.play')}
       data-initial-slug={initialGame?.slug}
       data-initial-id={initialGame?.id}
     >
-      <iframe
-        id="heroFrame"
-        src={initialGame?.url || 'https://play.gamepix.com/moto-x3m-spooky-land/embed?sid=GM8A7'}
-        title={initialGame?.title || 'Game'}
-        class="w-full flex-grow border-none"
-        allowfullscreen
-        sandbox="allow-scripts allow-same-origin allow-popups"></iframe>
+      <!-- Game stage: iframe is click-to-play (no direct src on first paint) -->
+      <div class="relative flex-1 min-h-0" id="heroStage">
+        <iframe
+          id="heroFrame"
+          data-src={initialGame?.url || 'https://play.gamepix.com/moto-x3m-spooky-land/embed?sid=GM8A7'}
+          title={initialGame?.title || 'Game'}
+          class="absolute inset-0 w-full h-full border-none opacity-0 transition-opacity duration-200"
+          allowfullscreen
+          sandbox="allow-scripts allow-same-origin allow-popups"></iframe>
+
+        <!-- Poster + click-to-play (defers the heavy GamePix iframe) -->
+        <button
+          type="button"
+          id="heroPoster"
+          class="absolute inset-0 z-10 flex items-center justify-center border-0 p-0 cursor-pointer overflow-hidden"
+          aria-label={`${t('hero.play')} ${initialGame?.title || ''}`}
+        >
+          <img
+            id="heroPosterImg"
+            src={initialGame?.thumbnail}
+            alt={`${initialGame?.title || 'Game'} — game cover`}
+            width="960"
+            height="540"
+            fetchpriority="high"
+            decoding="async"
+            class="absolute inset-0 w-full h-full object-cover"
+          />
+          <span class="absolute inset-0 bg-black/30"></span>
+          <span class="relative z-10 flex flex-col items-center gap-3 px-4">
+            <span class="flex items-center justify-center w-20 h-20 rounded-full bg-white/90 text-primary shadow-xl">
+              <svg viewBox="0 0 24 24" class="w-9 h-9 ml-1" fill="currentColor" aria-hidden="true"
+                ><path d="M8 5v14l11-7z"></path></svg
+              >
+            </span>
+            <span id="heroPosterLabel" class="text-white font-bold text-sm sm:text-base drop-shadow-md">
+              {t('hero.play')}
+              {initialGame?.title || ''}
+            </span>
+          </span>
+        </button>
+
+        <!-- Loading state (shown only after the user starts the game) -->
+        <div
+          id="heroLoading"
+          class="absolute inset-0 z-10 hidden items-center justify-center"
+          style="background: var(--aw-color-immersive-bg);"
+        >
+          <div class="text-center">
+            <div class="animate-spin rounded-full h-12 w-12 border-b-2 border-white mx-auto"></div>
+            <p id="heroLoadingText" class="mt-4 text-white">{initialGame?.title || ''}…</p>
+          </div>
+        </div>
+
+        <!-- Load-failure state (timeout or error) + retry -->
+        <div
+          id="heroError"
+          class="absolute inset-0 z-10 hidden flex-col items-center justify-center gap-3 px-6 text-center"
+          style="background: var(--aw-color-immersive-bg);"
+        >
+          <p class="text-4xl" aria-hidden="true">😕</p>
+          <p class="font-semibold" style="color: var(--aw-color-immersive-text);">{t('hero.loadFailed')}</p>
+          <button
+            id="heroRetryBtn"
+            type="button"
+            class="min-h-[var(--aw-touch-target)] px-5 py-2.5 bg-primary text-white font-bold rounded-lg hover:opacity-90 transition-opacity"
+          >
+            ↻ {t('hero.retry')}
+          </button>
+        </div>
+      </div>
 
       <!-- Controls Bar -->
-      <div class="bg-gray-800 p-3 flex justify-between items-center text-white z-20 relative">
+      <div
+        class="p-3 flex justify-between items-center text-white z-20 relative"
+        style="background: var(--aw-color-immersive-surface-2);"
+      >
         <span id="currentGameTitle" class="font-bold ml-2 truncate max-w-[50%]"
           >{t('hero.nowPlaying')} {initialGame?.title || 'Loading...'}</span
         >
         <div class="flex gap-2 shrink-0">
           <button
             id="heroFavoriteBtn"
-            class="px-3 py-1 bg-pink-600 rounded hover:bg-pink-700 text-sm"
+            class="min-h-[var(--aw-touch-target)] px-3 py-2 bg-pink-600 rounded hover:bg-pink-700 text-sm inline-flex items-center"
             title="Add to Favorites">❤️</button
           >
           <a
             id="gameDetailsLink"
             href={`${gameLinkPrefix}${initialGame ? `${initialGame.id}-${initialGame.slug}` : '#'}`}
-            class="px-3 py-1 bg-green-600 rounded hover:bg-green-700 text-sm hidden sm:inline-block no-underline text-white"
+            class="min-h-[var(--aw-touch-target)] px-3 py-2 bg-green-600 rounded hover:bg-green-700 text-sm inline-flex items-center no-underline text-white"
             title="Game Details">ℹ️ {t('hero.details')}</a
           >
-          <button id="bossKey" class="px-3 py-1 bg-red-600 rounded hover:bg-red-700 text-sm" title="Boss Key (ESC)"
-            >🚨 {t('hero.bossKey')} (ESC)</button
+          <button
+            id="heroReloadBtn"
+            class="min-h-[var(--aw-touch-target)] px-3 py-2 bg-slate-600 rounded hover:bg-slate-500 text-sm inline-flex items-center"
+            title={t('hero.reload')}>↻ {t('hero.reload')}</button
           >
-          <button id="fullscreenBtn" class="px-3 py-1 bg-blue-600 rounded hover:bg-blue-700 text-sm" title="Fullscreen"
-            >⛶ {t('hero.fullscreen')}</button
+          <button
+            id="bossKey"
+            class="hero-boss-key min-h-[var(--aw-touch-target)] px-3 py-2 bg-red-600 rounded hover:bg-red-700 text-sm inline-flex items-center"
+            title="Boss Key (ESC)">🚨 {t('hero.bossKey')} (ESC)</button
+          >
+          <button
+            id="fullscreenBtn"
+            class="min-h-[var(--aw-touch-target)] px-3 py-2 bg-blue-600 rounded hover:bg-blue-700 text-sm inline-flex items-center"
+            title="Fullscreen">⛶ {t('hero.fullscreen')}</button
           >
         </div>
       </div>
     </div>
   </div>
 
-  <!-- Quick Play Bar -->
-  <div class="mt-4 overflow-x-auto p-4 bg-gray-900 rounded-lg scrollbar-hide">
+  <!-- Quick Play Bar: horizontal scroll-snap cards, titles always visible -->
+  <div class="mt-4 p-4 rounded-lg" style="background: var(--aw-color-immersive-surface);">
     <h3 class="text-white text-sm mb-2 font-bold">{t('hero.trending')}</h3>
-    <div class="flex gap-2 pb-2 justify-between">
+    <div id="heroQuickPlay" class="hero-quick-play flex gap-3 overflow-x-auto pb-2 snap-x snap-mandatory">
       {
         games.map((game) => (
           <div
-            class="flex-1 h-20 bg-gray-700 rounded cursor-pointer hover:opacity-80 transition relative overflow-hidden group game-thumb"
+            class={`game-thumb group w-[128px] min-w-[128px] sm:w-[144px] sm:min-w-[144px] snap-start shrink-0 rounded-lg cursor-pointer overflow-hidden transition hover:opacity-90 ${game.id === initialGame?.id ? 'is-selected' : ''}`}
+            style="background: var(--aw-color-immersive-surface-2);"
             data-url={game.url}
             data-title={game.title}
             data-slug={game.slug}
             data-id={game.id}
+            data-orientation={game.orientation ?? ''}
+            data-width={game.width ?? ''}
+            data-height={game.height ?? ''}
+            role="button"
+            tabindex="0"
+            aria-label={`${t('hero.play')} ${game.title}`}
           >
-            <img src={game.thumbnail} alt={game.title} class="w-full h-full object-cover" loading="lazy" />
-            <div class="absolute inset-0 bg-black bg-opacity-0 group-hover:bg-opacity-30 transition flex items-center justify-center">
-              <span class="text-white opacity-0 group-hover:opacity-100 font-bold text-xs px-1 text-center shadow-black drop-shadow-md">
-                {game.title}
+            <div class="relative h-20 overflow-hidden">
+              <img src={game.thumbnail} alt={game.title} class="w-full h-full object-cover" loading="lazy" />
+              <span class="absolute inset-0 hidden sm:flex items-center justify-center bg-black bg-opacity-0 group-hover:bg-opacity-30 transition">
+                <span class="text-white opacity-0 group-hover:opacity-100 font-bold text-xs px-1 text-center drop-shadow-md">
+                  ▶
+                </span>
               </span>
+            </div>
+            <div class="px-2 py-2 text-xs font-semibold text-white truncate" title={game.title}>
+              {game.title}
             </div>
           </div>
         ))
@@ -111,13 +210,59 @@ const gameLinkPrefix = lang === 'es' ? '/es/game/' : '/game/';
   </div>
 </WidgetWrapper>
 
+<style>
+  /* Portrait frame: 3/4 instead of 16/9 (double class wins over .aspect-video) */
+  .hero-frame.hero-frame--portrait {
+    aspect-ratio: 3 / 4;
+    max-width: 540px;
+    margin-inline: auto;
+  }
+
+  /* Selected quick-play card */
+  .game-thumb.is-selected {
+    outline: 2px solid var(--aw-color-primary);
+    outline-offset: 2px;
+  }
+
+  /* Touch devices: no hover, no ESC — hide the Boss Key button */
+  @media (hover: none) and (pointer: coarse) {
+    .hero-boss-key {
+      display: none;
+    }
+  }
+
+  /* Hide the quick-play scrollbar, keep swipe scrolling */
+  .hero-quick-play {
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+
+  .hero-quick-play::-webkit-scrollbar {
+    display: none;
+  }
+</style>
+
 <script>
   import { toggleFavorite, isFavorite, addToHistory } from '~/stores/gameState';
+
+  const LOAD_TIMEOUT_MS = 15000;
 
   const initGameHero = () => {
     // Elements
     const heroGameContainer = document.getElementById('heroGameContainer');
+    if (!heroGameContainer || (heroGameContainer as HTMLElement).dataset.heroInit) return;
+    (heroGameContainer as HTMLElement).dataset.heroInit = '1';
+
+    const heroFrameBox = document.getElementById('heroFrameBox');
     const heroFrame = document.getElementById('heroFrame') as HTMLIFrameElement | null;
+    const heroPoster = document.getElementById('heroPoster');
+    const heroPosterImg = document.getElementById('heroPosterImg') as HTMLImageElement | null;
+    const heroPosterLabel = document.getElementById('heroPosterLabel');
+    const heroLoading = document.getElementById('heroLoading');
+    const heroLoadingText = document.getElementById('heroLoadingText');
+    const heroError = document.getElementById('heroError');
+    const heroRetryBtn = document.getElementById('heroRetryBtn');
+    const heroReloadBtn = document.getElementById('heroReloadBtn');
     const fullscreenBtn = document.getElementById('fullscreenBtn');
     const heroFavoriteBtn = document.getElementById('heroFavoriteBtn');
     const bossKeyBtn = document.getElementById('bossKey');
@@ -125,23 +270,126 @@ const gameLinkPrefix = lang === 'es' ? '/es/game/' : '/game/';
     const gameTitle = document.getElementById('currentGameTitle');
     const detailsLink = document.getElementById('gameDetailsLink') as HTMLAnchorElement | null;
 
-    if (!heroGameContainer) return;
+    if (!heroFrame) return;
 
-    const { gameLinkPrefix, nowPlayingText, initialSlug } = (heroGameContainer as HTMLElement).dataset;
+    const { gameLinkPrefix, nowPlayingText, playText, initialSlug } = (heroGameContainer as HTMLElement).dataset;
+    const playLabel = playText ?? 'Play';
 
     // State
     let currentSlug = initialSlug || document.querySelector('.game-thumb')?.getAttribute('data-slug') || 'slither-io';
+    let currentUrl = heroFrame.dataset.src || '';
+    let currentTitle = gameTitle?.textContent?.replace(`${nowPlayingText} `, '') || '';
+    let loadTimer: number | undefined;
+    let pendingLoad = false;
+    let loadSeq = 0;
+
+    const showOverlay = (el: HTMLElement | null, show: boolean, flex = true) => {
+      if (!el) return;
+      el.classList.toggle('hidden', !show);
+      el.classList.toggle('flex', show && flex);
+    };
+
+    const clearLoadTimer = () => {
+      if (loadTimer !== undefined) {
+        window.clearTimeout(loadTimer);
+        loadTimer = undefined;
+      }
+    };
+
+    const showPosterState = () => {
+      clearLoadTimer();
+      pendingLoad = false;
+      showOverlay(heroLoading, false);
+      showOverlay(heroError, false);
+      showOverlay(heroPoster, true);
+      heroFrame.classList.add('opacity-0');
+    };
+
+    // Set the iframe src, forcing a real reload even for the same URL
+    // (about:blank step; its load event is ignored via pendingLoad).
+    const setFrameSrc = (url: string) => {
+      loadSeq += 1;
+      const seq = loadSeq;
+      pendingLoad = false;
+      heroFrame.src = 'about:blank';
+      window.setTimeout(() => {
+        if (seq !== loadSeq) return;
+        pendingLoad = true;
+        heroFrame.src = url;
+      }, 60);
+    };
+
+    const loadGame = (url: string) => {
+      // 2.0 batch 4: history records a *played* game — only when the user
+      // presses Play (poster / retry / reload), not when merely switching
+      // the quick-play thumbnail (that only changes the poster).
+      addToHistory(currentSlug);
+      clearLoadTimer();
+      showOverlay(heroPoster, false);
+      showOverlay(heroError, false);
+      showOverlay(heroLoading, true);
+      if (heroLoadingText) heroLoadingText.textContent = `${currentTitle}…`;
+      setFrameSrc(url);
+      loadTimer = window.setTimeout(() => {
+        if (!pendingLoad) return;
+        pendingLoad = false;
+        showOverlay(heroLoading, false);
+        showOverlay(heroError, true);
+      }, LOAD_TIMEOUT_MS);
+    };
+
+    const onFrameLoad = () => {
+      if (!pendingLoad) return;
+      pendingLoad = false;
+      clearLoadTimer();
+      showOverlay(heroLoading, false);
+      showOverlay(heroError, false);
+      showOverlay(heroPoster, false);
+      heroFrame.classList.remove('opacity-0');
+    };
+    heroFrame.addEventListener('load', onFrameLoad);
+
+    const applyOrientation = (thumb: Element | null) => {
+      if (!heroFrameBox || !thumb) return;
+      const orientation = thumb.getAttribute('data-orientation');
+      const w = Number(thumb.getAttribute('data-width'));
+      const h = Number(thumb.getAttribute('data-height'));
+      const portrait = orientation === 'portrait' || (!orientation && w > 0 && h > 0 && h > w);
+      heroFrameBox.classList.toggle('hero-frame--portrait', portrait);
+    };
 
     // Boss Key
     const activateBossKey = () => {
       window.location.href = 'https://google.com';
     };
 
-    document.onkeydown = (e) => {
-      if (e.key === 'Escape') {
-        activateBossKey();
-      }
+    // Boss Key
+    // 2.0 batch 9: document.onkeydown 直接赋值会覆盖其他监听,且视图过渡下
+    // 跨页残留(切到游戏页后按 ESC 仍会跳走);改 addEventListener + 切页清理。
+    // 全屏时 ESC 先由浏览器退出全屏,不跳走。
+    const onHeroKeyDown = (e: KeyboardEvent) => {
+      if (e.key !== 'Escape') return;
+      if (document.fullscreenElement) return;
+      activateBossKey();
     };
+    const heroWin = window as unknown as {
+      __mghHeroKeydown?: (e: KeyboardEvent) => void;
+      __mghHeroKeydownCleanup?: () => void;
+    };
+    if (heroWin.__mghHeroKeydown) {
+      document.removeEventListener('keydown', heroWin.__mghHeroKeydown);
+    }
+    heroWin.__mghHeroKeydown = onHeroKeyDown;
+    document.addEventListener('keydown', onHeroKeyDown);
+    if (!heroWin.__mghHeroKeydownCleanup) {
+      heroWin.__mghHeroKeydownCleanup = () => {
+        if (heroWin.__mghHeroKeydown) {
+          document.removeEventListener('keydown', heroWin.__mghHeroKeydown);
+          heroWin.__mghHeroKeydown = undefined;
+        }
+      };
+      document.addEventListener('astro:before-swap', heroWin.__mghHeroKeydownCleanup);
+    }
 
     if (bossKeyBtn) {
       bossKeyBtn.onclick = activateBossKey;
@@ -153,6 +401,27 @@ const gameLinkPrefix = lang === 'es' ? '/es/game/' : '/game/';
         if (heroFrame.requestFullscreen) {
           heroFrame.requestFullscreen();
         }
+      };
+    }
+
+    // Reload: start the game if it never started, otherwise reload the iframe
+    if (heroReloadBtn) {
+      heroReloadBtn.onclick = () => {
+        if (currentUrl) loadGame(currentUrl);
+      };
+    }
+
+    // Retry after a failed / timed-out load
+    if (heroRetryBtn) {
+      heroRetryBtn.onclick = () => {
+        if (currentUrl) loadGame(currentUrl);
+      };
+    }
+
+    // Click-to-play poster
+    if (heroPoster) {
+      heroPoster.onclick = () => {
+        if (currentUrl) loadGame(currentUrl);
       };
     }
 
@@ -171,24 +440,44 @@ const gameLinkPrefix = lang === 'es' ? '/es/game/' : '/game/';
       };
     }
 
-    // Quick Play
+    // Quick Play: switch game -> show its poster (no auto-load), keep selection
+    const selectThumb = (thumb: Element) => {
+      const url = thumb.getAttribute('data-url');
+      const title = thumb.getAttribute('data-title');
+      const slug = thumb.getAttribute('data-slug');
+      const id = thumb.getAttribute('data-id');
+      if (!url || !slug || !title) return;
+
+      currentUrl = url;
+      currentSlug = slug;
+      currentTitle = title;
+      heroFrame.dataset.src = url;
+      if (gameTitle) gameTitle.textContent = `${nowPlayingText} ${title}`;
+      if (detailsLink) detailsLink.href = `${gameLinkPrefix}${id}-${slug}`;
+      if (heroPosterImg) {
+        const img = thumb.querySelector('img');
+        if (img) heroPosterImg.src = img.src;
+        heroPosterImg.alt = `${title} — game cover`;
+      }
+      if (heroPosterLabel) heroPosterLabel.textContent = `${playLabel} ${title}`;
+      if (heroPoster) heroPoster.setAttribute('aria-label', `${playLabel} ${title}`);
+      applyOrientation(thumb);
+
+      gameThumbs.forEach((other) => other.classList.remove('is-selected'));
+      thumb.classList.add('is-selected');
+
+      showPosterState();
+      updateFavoriteBtn();
+    };
+
     gameThumbs.forEach((thumb) => {
-      (thumb as HTMLElement).onclick = () => {
-        const url = thumb.getAttribute('data-url');
-        const title = thumb.getAttribute('data-title');
-        const slug = thumb.getAttribute('data-slug');
-        const id = thumb.getAttribute('data-id');
-
-        if (heroFrame && url && slug) {
-          heroFrame.src = url;
-          currentSlug = slug;
-          if (gameTitle) gameTitle.textContent = `${nowPlayingText} ${title}`;
-          if (detailsLink) detailsLink.href = `${gameLinkPrefix}${id}-${slug}`;
-
-          addToHistory(slug);
-          updateFavoriteBtn();
+      (thumb as HTMLElement).onclick = () => selectThumb(thumb);
+      (thumb as HTMLElement).addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          selectThumb(thumb);
         }
-      };
+      });
     });
 
     // Initial Check
@@ -196,5 +485,6 @@ const gameLinkPrefix = lang === 'es' ? '/es/game/' : '/game/';
   };
 
   // Run on initial load and view transitions
+  initGameHero();
   document.addEventListener('astro:page-load', initGameHero);
 </script>
