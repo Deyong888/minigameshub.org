@@ -30,6 +30,8 @@ import {
   html5MobileGames,
   // New Games
   newGames,
+  // 2.0 batch 4: category counts for the /category/ entry links
+  getGamesByCategory,
 } from '~/data/games';
 
 import { home, type Lang } from '~/i18n/home';
@@ -76,6 +78,29 @@ const FEATURE_ICONS = ['tabler:device-gamepad-2', 'tabler:tags', 'tabler:browser
 
 const sectionLinkClass =
   'inline-flex items-center gap-2 text-primary hover:text-primary/80 font-semibold text-sm transition-colors';
+
+// 2.0 batch 4: canonical /category/ entry links — top categories by catalog
+// size. Deliberately NOT the duplicate hub entries (/arcade-games,
+// /mini-games/arcade, ...); /category/* is the single canonical entry.
+const CATEGORY_LINK_SLUGS = [
+  'arcade',
+  'puzzle',
+  'casual',
+  'adventure',
+  'animal',
+  'action',
+  'shooter',
+  'sports',
+  'match-3',
+  'ball',
+  'monster',
+  'board',
+];
+const categoryLinks = CATEGORY_LINK_SLUGS.map((slug) => ({
+  slug,
+  label: slug.charAt(0).toUpperCase() + slug.slice(1),
+  count: getGamesByCategory(slug).length,
+}));
 const sectionBg = {
   default: '',
   muted: 'bg-gray-50 dark:bg-slate-900/10',
@@ -133,7 +158,7 @@ const faqJsonLd = {
           <input
             name="q"
             type="search"
-            placeholder="Search 3,900+ free games…"
+            placeholder="Search 7,300+ free games…"
             autocomplete="off"
             aria-label="Search games"
             class="flex-1 min-w-0 bg-transparent px-4 py-2 text-base text-gray-900 dark:text-white placeholder-gray-400 focus:outline-none"
@@ -151,6 +176,33 @@ const faqJsonLd = {
       <GameHero />
     </div>
   </div>
+
+  <!-- CONTINUE PLAYING (2.0 batch 4: client-rendered from the same history store My Games reads — localStorage `boredgames:state`; stays hidden until at least one played game resolves, never an empty shell) -->
+  <section
+    id="continue-playing"
+    data-continue-playing
+    data-lang={lang}
+    class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 md:pt-8 hidden"
+  >
+    <div class="flex items-end justify-between mb-6">
+      <div>
+        <div class="flex items-center gap-3 mb-2">
+          <div class="w-8 h-8 rounded-lg bg-primary/10 flex items-center justify-center">
+            <Icon name="tabler:history" class="w-5 h-5 text-primary" />
+          </div>
+          <span class="text-sm font-semibold tracking-wide text-primary uppercase">{copy.continuePlaying.eyebrow}</span>
+        </div>
+        <h2 class="text-3xl md:text-4xl font-bold tracking-tighter font-heading">
+          <a href={`${prefix}/my-games`} class="hover:text-primary transition-colors">{copy.continuePlaying.title}</a>
+        </h2>
+        <p class="mt-1 text-gray-600 dark:text-slate-400">{copy.continuePlaying.subtitle}</p>
+      </div>
+      <a href={`${prefix}/my-games`} class={sectionLinkClass}>
+        {copy.continuePlaying.viewAll} <Icon name="tabler:arrow-right" class="w-4 h-4" />
+      </a>
+    </div>
+    <div id="continue-playing-grid" class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4 md:gap-6"></div>
+  </section>
 
   <!-- CATEGORY QUICK NAV -->
   <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 md:py-10">
@@ -495,6 +547,27 @@ const faqJsonLd = {
     </div>
   </section>
 
+  <!-- BROWSE BY CATEGORY (2.0 batch 4: canonical /category/ entry links — the audit found 0 on the homepage; hub/duplicate entries like /arcade-games are deliberately not used here) -->
+  <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 lg:py-14">
+    <div class="text-center mb-8">
+      <h2 class="text-3xl md:text-4xl font-bold tracking-tighter font-heading">{copy.browseCategories.heading}</h2>
+      <p class="mt-2 text-gray-600 dark:text-slate-400">{copy.browseCategories.subtitle}</p>
+    </div>
+    <div class="flex flex-wrap justify-center gap-2 md:gap-3">
+      {
+        categoryLinks.map((cat) => (
+          <a
+            href={href(`category/${cat.slug}`)}
+            class="group inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-white dark:bg-slate-800 border border-gray-200 dark:border-slate-700 text-gray-700 dark:text-gray-300 text-sm font-medium hover:border-primary/30 hover:bg-primary/5 dark:hover:bg-primary/10 transition-all duration-300 hover:-translate-y-0.5 hover:shadow-md"
+          >
+            <span>{cat.label}</span>
+            <span class="text-xs px-2 py-0.5 rounded-full bg-primary/10 text-primary font-semibold">{cat.count}</span>
+          </a>
+        ))
+      }
+    </div>
+  </section>
+
   <!-- FEATURES BANNER -->
   <section
     class="bg-gradient-to-r from-primary via-purple-600 to-primary dark:from-primary/90 dark:via-purple-700 dark:to-primary/90 py-14 md:py-16"
@@ -547,4 +620,118 @@ const faqJsonLd = {
 
   <!-- JSON-LD: FAQPage (derived from the same copy.faq.items) -->
   <script is:inline type="application/ld+json" set:html={JSON.stringify(faqJsonLd)} />
+
+  <script>
+    // 2.0 batch 4 — Continue Playing: render the most recently *played* games
+    // from the same history store My Games reads (localStorage `boredgames:state`,
+    // slug list, capped at 20 by the writers). The section stays hidden until
+    // at least one history game resolves, so first-time visitors never see an
+    // empty shell. View-transition safe: immediate init + astro:page-load +
+    // dataset guard. Cards reuse the GameCard markup/classes (article.game-card,
+    // aspect-[4/3] thumb, Play Now hover overlay); game URLs follow the same
+    // locale rule as GameCard (es/zh localized, de/pt fall back to /game/...).
+    interface ContinueGame {
+      id: string;
+      slug: string;
+      title: string;
+      thumbnail: string;
+      category: string;
+    }
+
+    function createContinueCard(game: ContinueGame, lang: string) {
+      const article = document.createElement('article');
+      article.className = 'game-card group';
+      article.setAttribute('data-game-id', game.id);
+      article.setAttribute('data-category', game.category || '');
+      const url =
+        lang === 'es'
+          ? `/es/game/${game.id}-${game.slug}`
+          : lang === 'zh'
+            ? `/zh/game/${game.id}-${game.slug}`
+            : `/game/${game.id}-${game.slug}`;
+      const link = document.createElement('a');
+      link.href = url;
+      link.className = 'block relative overflow-hidden rounded-xl bg-gray-800 transition-transform hover:scale-105';
+      const thumbWrap = document.createElement('div');
+      thumbWrap.className = 'aspect-[4/3] relative overflow-hidden';
+      const img = document.createElement('img');
+      img.src = game.thumbnail || '';
+      img.alt = game.title || '';
+      img.width = 300;
+      img.height = 225;
+      img.loading = 'lazy';
+      img.decoding = 'async';
+      img.className = 'w-full h-full object-cover transition-transform group-hover:scale-110';
+      thumbWrap.appendChild(img);
+      const overlay = document.createElement('div');
+      overlay.className =
+        'absolute inset-0 bg-black/60 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center';
+      const overlayInner = document.createElement('div');
+      overlayInner.className = 'text-center';
+      const playBadge = document.createElement('div');
+      playBadge.className = 'w-16 h-16 rounded-full bg-green-500 flex items-center justify-center text-2xl mb-2 mx-auto';
+      playBadge.textContent = '▶';
+      const playLabel = document.createElement('span');
+      playLabel.className = 'text-white font-medium';
+      playLabel.textContent = 'Play Now';
+      overlayInner.appendChild(playBadge);
+      overlayInner.appendChild(playLabel);
+      overlay.appendChild(overlayInner);
+      thumbWrap.appendChild(overlay);
+      link.appendChild(thumbWrap);
+      const info = document.createElement('div');
+      info.className = 'p-3';
+      const h3 = document.createElement('h3');
+      h3.className = 'text-white font-semibold truncate group-hover:text-green-400 transition-colors';
+      h3.textContent = game.title || '';
+      info.appendChild(h3);
+      const meta = document.createElement('div');
+      meta.className = 'flex items-center justify-between mt-2 text-sm text-gray-400';
+      const cat = document.createElement('span');
+      cat.className = 'capitalize';
+      cat.textContent = game.category || '';
+      meta.appendChild(cat);
+      info.appendChild(meta);
+      link.appendChild(info);
+      article.appendChild(link);
+      return article;
+    }
+
+    function initContinuePlaying() {
+      const section = document.querySelector('[data-continue-playing]') as HTMLElement | null;
+      if (!section || section.dataset.cpInit) return;
+      section.dataset.cpInit = '1';
+      const grid = document.getElementById('continue-playing-grid');
+      if (!grid) return;
+      let slugs: string[] = [];
+      try {
+        const state = JSON.parse(localStorage.getItem('boredgames:state') || '{}');
+        slugs = Array.isArray(state.history) ? state.history : [];
+      } catch {
+        slugs = [];
+      }
+      if (!slugs.length) return;
+      const lang = section.dataset.lang || 'en';
+      fetch('/api/games.json')
+        .then((res) => (res.ok ? res.json() : []))
+        .then((all: ContinueGame[]) => {
+          const bySlug = new Map(all.map((g) => [g.slug, g]));
+          const games = slugs
+            .slice(0, 6)
+            .map((s) => bySlug.get(s))
+            .filter((g): g is ContinueGame => Boolean(g));
+          if (!games.length) return;
+          const frag = document.createDocumentFragment();
+          games.forEach((game) => frag.appendChild(createContinueCard(game, lang)));
+          grid.appendChild(frag);
+          section.classList.remove('hidden');
+        })
+        .catch(() => {
+          /* index unreachable — stay hidden, never an empty shell */
+        });
+    }
+
+    initContinuePlaying();
+    document.addEventListener('astro:page-load', initContinuePlaying);
+  </script>
 </Layout>
