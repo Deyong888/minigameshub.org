@@ -4,9 +4,11 @@ import GameGrid from '~/components/widgets/GameGrid.astro';
 import { featuredGames, allGames, getUniqueCategories } from '~/data/games';
 
 const metadata = {
-  title: 'Search Games — MiniGamesHub',
+  title: 'Search Games',
   description:
-    'Search 3,900+ free games on MiniGamesHub. Find arcade, puzzle, racing, sports and more — play instantly in your browser, no download, no sign-up.',
+    'Search 7,300+ free games on MiniGamesHub. Find arcade, puzzle, racing, sports and more — play instantly in your browser, no download, no sign-up.',
+  // 工具页 noindex:客户端 JS 搜索页,爬虫视角近乎空页,不应进索引与 sitemap
+  robots: { index: false, follow: true },
 };
 
 const popularGames = (() => {
@@ -29,7 +31,7 @@ const categorySlug = (c: string) => c.toLowerCase().replace(/\s+/g, '-');
   <section class="px-4 py-16 sm:px-6 mx-auto lg:px-8 lg:py-20 max-w-7xl">
     <div class="text-center mb-10 max-w-2xl mx-auto">
       <h1 class="font-bold font-heading text-4xl md:text-5xl leading-tighter tracking-tighter mb-4">Search Games</h1>
-      <p class="text-xl text-muted">Search 3,900+ free games — instant play, no download, no sign-up.</p>
+      <p class="text-xl text-muted">Search 7,300+ free games — instant play, no download, no sign-up.</p>
     </div>
 
     <form id="search-form" action="/search" method="get" class="max-w-xl mx-auto mb-8" role="search">
@@ -38,7 +40,7 @@ const categorySlug = (c: string) => c.toLowerCase().replace(/\s+/g, '-');
           id="search-input"
           name="q"
           type="search"
-          placeholder="Search 3,900+ free games…"
+          placeholder="Search 7,300+ free games…"
           autocomplete="off"
           autofocus
           class="flex-1 min-w-0 bg-transparent px-4 py-2 text-base text-gray-900 dark:text-white placeholder-gray-400 focus:outline-none"
@@ -116,7 +118,10 @@ const categorySlug = (c: string) => c.toLowerCase().replace(/\s+/g, '-');
     function loadIndex() {
       if (indexCache) return Promise.resolve(indexCache);
       if (!indexPromise) {
-        indexPromise = fetch('/game-index.json')
+        // 2.0 batch 7: search only needs id/slug/title/category/thumbnail,
+        // all present in the light index — no longer downloads the 3.57MB
+        // full index (its description/orientation fields are shell-only).
+        indexPromise = fetch('/api/games.json')
           .then(function (res) {
             if (!res.ok) throw new Error('Failed to load game index');
             return res.json();
@@ -147,6 +152,21 @@ const categorySlug = (c: string) => c.toLowerCase().replace(/\s+/g, '-');
       thumbWrap.className = 'aspect-[4/3] relative overflow-hidden';
       var img = document.createElement('img');
       img.src = game.thumbnail || '';
+      // 2.0 batch 7: GamePix ignores ?format=webp (curl-verified: always
+      // returns JPEG), so no WebP here; use the CDN's working ?w= widths
+      // for a 1x/2x srcset instead (same chain as GameCard).
+      if (game.thumbnail && game.thumbnail.indexOf('img.gamepix.com') !== -1) {
+        try {
+          const u1 = new URL(game.thumbnail);
+          u1.searchParams.set('w', '300');
+          const u2 = new URL(game.thumbnail);
+          u2.searchParams.set('w', '600');
+          img.srcset = u1.toString() + ' 300w, ' + u2.toString() + ' 600w';
+          img.sizes = '(max-width: 767px) 92vw, (max-width: 1023px) 30vw, 190px';
+        } catch {
+          /* keep plain src */
+        }
+      }
       img.alt = game.title || '';
       img.width = 300;
       img.height = 225;

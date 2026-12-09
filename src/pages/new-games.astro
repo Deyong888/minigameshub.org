@@ -6,6 +6,22 @@ import { newGames } from '~/data/games';
 const PAGE_SIZE = 96;
 const games = newGames.slice(0, PAGE_SIZE);
 const totalNew = newGames.length;
+// 2.0 batch 4: Load more — embed the next newest games as a JSON island
+// (same mechanism as the category pages) and append 96 per click.
+// Capped at 960 shown: 966 games were published within the last 365 days,
+// so 960 covers ~1 year of "new" games; older titles stay reachable via
+// search and categories. Embedding all 7,285 would bloat the HTML by ~1MB.
+const LOAD_MORE_TOTAL = 960;
+const remainingGames = newGames.slice(PAGE_SIZE, LOAD_MORE_TOTAL);
+const remainingDataJson = JSON.stringify(
+  remainingGames.map((g) => ({
+    id: g.id,
+    slug: g.slug,
+    title: g.title,
+    category: g.category,
+    thumbnail: g.thumbnail,
+  }))
+).replace(/</g, '\\u003c');
 
 const metadata = {
   title: 'New Games - Freshly Added Free Online Games',
@@ -86,14 +102,150 @@ const schema = {
       </p>
     </div>
 
-    <p class="text-center text-sm text-gray-500 dark:text-gray-400 mb-8">
+    <p id="new-games-count" data-total={totalNew} class="text-center text-sm text-gray-500 dark:text-gray-400 mb-8">
       Showing the {games.length} newest of {totalNew} recently added games.
     </p>
 
-    <GameGrid
-      title="Latest Arrivals"
-      subtitle="The most recently published games on MiniGamesHub"
-      games={games}
-    />
+    <div id="new-games-grid-wrap">
+      <GameGrid
+        title="Latest Arrivals"
+        subtitle="The most recently published games on MiniGamesHub"
+        games={games}
+      />
+    </div>
+
+    {
+      remainingGames.length > 0 && (
+        <>
+          <script type="application/json" id="new-games-data" set:html={remainingDataJson} />
+          <div class="text-center mt-8">
+            <button
+              id="load-more-new-games"
+              type="button"
+              class="rounded-full bg-primary hover:bg-primary/90 text-white font-semibold px-8 py-3 transition-colors"
+            >
+              Load more games ({remainingGames.length} more)
+            </button>
+          </div>
+        </>
+      )
+    }
   </section>
+
+  <script is:inline>
+    // 2.0 batch 4: Load more for /new-games (same mechanism as the category
+    // pages: JSON island + append 96 per click). Immediate init +
+    // astro:page-load listener + dataset guard (view-transition safe).
+    (function () {
+      function initNewGamesLoadMore() {
+        const btn = document.getElementById('load-more-new-games');
+        const dataEl = document.getElementById('new-games-data');
+        const countEl = document.getElementById('new-games-count');
+        if (!btn || !dataEl || btn.dataset.loadMoreInit) return;
+        btn.dataset.loadMoreInit = '1';
+        let remaining = [];
+        try {
+          remaining = JSON.parse(dataEl.textContent || '[]');
+        } catch {
+          return;
+        }
+        if (!remaining.length) {
+          btn.style.display = 'none';
+          return;
+        }
+        function findGrid() {
+          const wrap = document.getElementById('new-games-grid-wrap');
+          const scope = wrap || document;
+          const divs = scope.querySelectorAll('div');
+          for (let i = 0; i < divs.length; i++) {
+            const cls = divs[i].className || '';
+            if (typeof cls === 'string' && cls.indexOf('grid') !== -1 && cls.indexOf('lg:grid-cols-6') !== -1) {
+              return divs[i];
+            }
+          }
+          return scope.querySelector('div.grid');
+        }
+        function createCard(game) {
+          const article = document.createElement('article');
+          article.className = 'game-card group';
+          article.setAttribute('data-game-id', String(game.id));
+          article.setAttribute('data-category', String(game.category || ''));
+          const link = document.createElement('a');
+          link.href = '/game/' + game.id + '-' + game.slug;
+          link.className = 'block relative overflow-hidden rounded-xl bg-gray-800 transition-transform hover:scale-105';
+          const thumbWrap = document.createElement('div');
+          thumbWrap.className = 'aspect-[4/3] relative overflow-hidden';
+          const img = document.createElement('img');
+          img.src = game.thumbnail || '';
+          img.alt = game.title || '';
+          img.width = 300;
+          img.height = 225;
+          img.loading = 'lazy';
+          img.decoding = 'async';
+          img.className = 'w-full h-full object-cover transition-transform group-hover:scale-110';
+          thumbWrap.appendChild(img);
+          const overlay = document.createElement('div');
+          overlay.className =
+            'absolute inset-0 bg-black/60 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center';
+          const overlayInner = document.createElement('div');
+          overlayInner.className = 'text-center';
+          const badge = document.createElement('div');
+          badge.className =
+            'w-16 h-16 rounded-full bg-green-500 flex items-center justify-center text-2xl mb-2 mx-auto';
+          badge.textContent = '▶';
+          const label = document.createElement('span');
+          label.className = 'text-white font-medium';
+          label.textContent = 'Play Now';
+          overlayInner.appendChild(badge);
+          overlayInner.appendChild(label);
+          overlay.appendChild(overlayInner);
+          thumbWrap.appendChild(overlay);
+          link.appendChild(thumbWrap);
+          const info = document.createElement('div');
+          info.className = 'p-3';
+          const h3 = document.createElement('h3');
+          h3.className = 'text-white font-semibold truncate group-hover:text-green-400 transition-colors';
+          h3.textContent = game.title || '';
+          info.appendChild(h3);
+          const meta = document.createElement('div');
+          meta.className = 'flex items-center justify-between mt-2 text-sm text-gray-400';
+          const cat = document.createElement('span');
+          cat.className = 'capitalize';
+          cat.textContent = game.category || '';
+          meta.appendChild(cat);
+          info.appendChild(meta);
+          link.appendChild(info);
+          article.appendChild(link);
+          return article;
+        }
+        let shown = 96;
+        const total = countEl && countEl.dataset.total ? Number(countEl.dataset.total) : shown + remaining.length;
+        const BATCH = 96;
+        let offset = 0;
+        function loadMore() {
+          const grid = findGrid();
+          if (!grid) return;
+          const batch = remaining.slice(offset, offset + BATCH);
+          offset += batch.length;
+          shown += batch.length;
+          const frag = document.createDocumentFragment();
+          batch.forEach(function (g) {
+            frag.appendChild(createCard(g));
+          });
+          grid.appendChild(frag);
+          if (countEl) {
+            countEl.textContent = 'Showing the ' + shown + ' newest of ' + total + ' recently added games.';
+          }
+          if (offset >= remaining.length) {
+            btn.style.display = 'none';
+          } else {
+            btn.textContent = 'Load more games (' + (remaining.length - offset) + ' more)';
+          }
+        }
+        btn.addEventListener('click', loadMore);
+      }
+      initNewGamesLoadMore();
+      document.addEventListener('astro:page-load', initNewGamesLoadMore);
+    })();
+  </script>
 </Layout>

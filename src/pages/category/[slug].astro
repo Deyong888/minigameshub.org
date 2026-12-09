@@ -2,7 +2,7 @@
 import Layout from '~/layouts/PageLayout.astro';
 import GameGrid from '~/components/widgets/GameGrid.astro';
 import FaqSection from '~/components/common/FaqSection.astro';
-import { getUniqueCategories, getGamesByCategory } from '~/data/games';
+import { getUniqueCategories, getGamesByCategory, isThinCategory } from '~/data/games';
 import { getCategoryFaq } from '~/utils/gameContent';
 
 export async function getStaticPaths() {
@@ -41,6 +41,9 @@ const description = `Play the best free ${category} games instantly in your brow
 const metadata = {
   title: title,
   description: description,
+  // 2.0 第 8 批:薄分类(<5 款)noindex,follow;canonical 保持自指(Metadata 默认);
+  // ≥5 款的分类页不动,仍为 index,follow。
+  robots: { index: !isThinCategory(games.length), follow: true },
 };
 
 const jsonLd = [
@@ -72,7 +75,10 @@ const jsonLd = [
     "url": Astro.url.href,
     "mainEntity": {
       "@type": "ItemList",
-      "itemListElement": games.slice(0, 20).map((game, index) => ({
+      // 2.0 第 5 批:numberOfItems 与 ListItem 数均取 games.length(当页全部游戏:
+      // 英文页首屏 48 张 + Load more 数据 + A–Z 全列表,本地化页整表直出;数据源 getGamesByCategory)。
+      "numberOfItems": games.length,
+      "itemListElement": games.map((game, index) => ({
         "@type": "ListItem",
         "position": index + 1,
         "url": `https://minigameshub.org/game/${game.id}-${game.slug}`,
