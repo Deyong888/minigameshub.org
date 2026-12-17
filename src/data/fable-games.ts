@@ -81,6 +81,37 @@ export const fableGames: FableGame[] = [
     gradient: 'slate',
   },
   {
+    name: 'Uno com Escada',
+    slug: 'uno-com-escada',
+    author: 'ViktorKav',
+    handle: '@ViktorKav',
+    genre: '3D Racing Game',
+    tool: 'Claude Fable 5.2',
+    toolKey: 'fable52',
+    section: 'fable',
+    url: 'https://viktorkav.com.br/apoio/uno-com-escada/fable/',
+    embeddable: false,
+    externalReason:
+      "The creator's site blocks embedding, so the game opens on viktorkav.com.br in a new tab.",
+    description:
+      "Drive Brazil's favorite meme car — a 1996 Fiat Uno Mille with a ladder strapped to the roof — around a 3D circuit in your browser. One 603 KB HTML file: car, forest, sky, and engine sound all generated in code.",
+    howToPlay:
+      'Press Começar (Start), then drive with the arrow keys and use Space to brake. The goal is simple: lap the circuit in the ladder-topped Uno and keep it shiny side up. The game interface is in Portuguese, but the driving needs no translation.',
+    about: [
+      "In Brazil, the Uno com escada — a Fiat Uno with a ladder on the roof — is a running joke about the fastest car on the road: nothing outruns a workman's Uno with a ladder strapped on top. ViktorKav turned the meme into a playable 3D racing game, putting you behind the wheel of a 1996 Uno Mille EP, ladder included, on a forest circuit.",
+      'The whole game is a single 603 KB HTML file with no game engine, no 3D library, and no textures. The car, the trees, the sky, and even the engine sound are generated in code, which makes it one of the purest examples of what Claude Fable 5.2 could build in one file.',
+      "ViktorKav shared Uno com Escada on X on November 18, 2026, where it picked up about 9,194 likes and became one of the most-shared Fable 5.2 games. It plays on the creator's own site — the button above opens it in a new tab.",
+    ],
+    howItWasMade: {
+      text: [
+        'Uno com Escada was made with Claude Fable 5.2 as a single self-contained HTML file of about 603 KB. There is no engine, no 3D library, and no texture assets: the Uno, the circuit, the forest, the sky, and the engine audio are all produced by code at runtime.',
+        'The game was shared on X on November 18, 2026 and went viral in Brazil, where the ladder-topped Uno is a beloved meme — proof that the Fable 5.2 wave was not just about graphics, but about jokes landing perfectly.',
+      ],
+    },
+    icon: 'ladder',
+    gradient: 'emerald',
+  },
+  {
     name: 'Tidewright',
     slug: 'tidewright',
     author: 'Felix Rieseberg',
