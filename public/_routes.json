@@ -1,0 +1,15 @@
+{
+  "version": 1,
+  "include": [
+    "/game/*",
+    "/es/game/*",
+    "/zh/game/*",
+    "/de/game/*",
+    "/pt/game/*",
+    "/es/zh",
+    "/es/zh/*",
+    "/zh/es",
+    "/zh/es/*"
+  ],
+  "exclude": []
+}

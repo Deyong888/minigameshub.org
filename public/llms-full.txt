@@ -50,6 +50,7 @@
 - [Christmas games](https://minigameshub.org/christmas-games): Seasonal Christmas collection with a 12-day featured-game rotation (December 1–12).
 - [Thanksgiving games](https://minigameshub.org/thanksgiving-games): Seasonal Thanksgiving collection.
 - [Fable 5.2 games](https://minigameshub.org/fable-5-2-games): AI-built 3D browser games made with Claude Fable 5.2, each hosted by its creator.
+- [Astra games](https://minigameshub.org/astra-games): AI-built browser games made with GPT-6.3 Astra, each hosted by its creator.
 - [Three.js 3D games](https://minigameshub.org/three-js-3d-games): 3D browser games built with Three.js.
 - [GTA-style games](https://minigameshub.org/gta-style-games): Open-world, GTA-style browser games.
 

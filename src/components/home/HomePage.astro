@@ -259,6 +259,58 @@ const faqJsonLd = {
     </div>
   </section>
 
+  <!-- ASTRA AI-BUILT GAMES BANNER (English homepage only — the hub is English-only) -->
+  {
+    lang === 'en' && (
+      <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 -mt-2 mb-2">
+        <div class="relative overflow-hidden rounded-3xl bg-gradient-to-r from-amber-600 via-orange-600 to-red-600 px-6 py-10 md:px-12 md:py-12 shadow-xl shadow-orange-500/20">
+          <div class="absolute -top-16 -right-10 w-64 h-64 bg-white/10 rounded-full blur-2xl" />
+          <div class="relative flex flex-col md:flex-row md:items-center md:justify-between gap-6">
+            <div class="max-w-xl">
+              <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/20 text-white text-xs font-semibold mb-3">
+                <Icon name="tabler:sparkles" class="w-4 h-4" /> New · AI-Built Games
+              </div>
+              <h2 class="text-3xl md:text-4xl font-bold tracking-tighter text-white font-heading">
+                Astra Games – Made with GPT-6.3 Astra
+              </h2>
+              <p class="mt-2 text-white/90 text-base md:text-lg">
+                24 browser games made with OpenAI&apos;s GPT-6.3 Astra — the underwater adventure Slopwater, the
+                robot arena shooter Foundry Shift, the bell-filled open world Bellmore, and more. Play free, no
+                download.
+              </p>
+              <div class="mt-4 flex flex-wrap gap-2">
+                <a
+                  href="/astra-games/slopwater"
+                  class="text-xs font-semibold px-3 py-1.5 rounded-full bg-white/15 text-white hover:bg-white/25 transition"
+                >
+                  Slopwater
+                </a>
+                <a
+                  href="/astra-games/foundry-shift"
+                  class="text-xs font-semibold px-3 py-1.5 rounded-full bg-white/15 text-white hover:bg-white/25 transition"
+                >
+                  Foundry Shift
+                </a>
+                <a
+                  href="/astra-games/bellmore"
+                  class="text-xs font-semibold px-3 py-1.5 rounded-full bg-white/15 text-white hover:bg-white/25 transition"
+                >
+                  Bellmore
+                </a>
+              </div>
+            </div>
+            <a
+              href="/astra-games"
+              class="inline-flex items-center justify-center gap-2 px-7 py-4 rounded-full bg-white text-orange-700 font-bold text-base shadow-lg hover:shadow-xl hover:-translate-y-0.5 transition-all duration-300 whitespace-nowrap"
+            >
+              Play all 24 games <Icon name="tabler:arrow-right" class="w-5 h-5" />
+            </a>
+          </div>
+        </div>
+      </section>
+    )
+  }
+
   <!-- FABLE 5.2 AI-BUILT GAMES BANNER (English homepage only — the hub is English-only) -->
   {
     lang === 'en' && (
