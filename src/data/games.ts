@@ -3,6 +3,14 @@ import gamepixData from './gamepix.json';
 import gamepixBatchData from './gamepix-batch-2026-10-21.json';
 import { withRichContentOverride } from '~/utils/richContentOverrides';
 import { isGameIndexable } from '~/utils/gameSeo';
+import taxonomyRedirects from './taxonomy-redirects.json';
+
+// 分类法合并映射层(D4-A,2026-12-17 老板批准,映射表 §2):34 个薄分类改挂
+// 父分类。只在映射层改写 category,feed 数据文件不改,每周拉新刷新不丢;
+// coco/gdevelop 无父分类,不在表中,保持原分类(noindex)。薄分类旧 URL 的
+// 301 见 public/_redirects(scripts/generate-redirects.mjs 生成)。
+const THIN_CATEGORY_PARENTS: Record<string, string> = taxonomyRedirects.thinCategoryParents;
+const mapCategory = (category: string): string => THIN_CATEGORY_PARENTS[category] ?? category;
 
 interface GamePixItem {
   id: string;
@@ -26,7 +34,8 @@ const NEW_GAME_WINDOW_DAYS = 120;
 
 // Helper to map GamePix item to our Game interface
 const mapGamePixItem = (item: GamePixItem): Game => {
-  const tags = [item.category, item.orientation].filter((tag): tag is string => Boolean(tag));
+  const category = mapCategory(item.category);
+  const tags = [category, item.orientation].filter((tag): tag is string => Boolean(tag));
   const published = item.date_published ? new Date(item.date_published).getTime() : NaN;
   const isNew = !isNaN(published) && published > Date.now() - NEW_GAME_WINDOW_DAYS * 86400000;
   if (isNew && !tags.includes('new')) tags.push('new');
@@ -42,7 +51,7 @@ const mapGamePixItem = (item: GamePixItem): Game => {
     width: item.width,
     height: item.height,
     orientation: item.orientation,
-    category: item.category,
+    category,
     tags,
     datePublished: item.date_published,
   };
@@ -295,8 +304,10 @@ export const getGamesByCategory = (category: string) => {
 };
 
 // 2.0 第 8 批(审计 P1-2):薄分类阈值——游戏数不足 5 款的 /category/* 页
-// robots 为 noindex,follow,canonical 保持自指;URL 不动,合并/301 留待
-// 映射表批复后再定。五语种分类页与 astro.config.ts 的 sitemap 过滤共用此口径。
+// robots 为 noindex,follow,canonical 保持自指。2026-12-17 分类法合并后
+// 34 个薄分类已改挂父分类(见文件头映射层),仍走此口径的只剩无父分类的
+// coco/gdevelop 等 feed 中新出现的薄分类。五语种分类页与 astro.config.ts
+// 的 sitemap 过滤共用此口径。
 export const THIN_CATEGORY_MIN_GAMES = 5;
 export const isThinCategory = (gameCount: number) => gameCount < THIN_CATEGORY_MIN_GAMES;
 

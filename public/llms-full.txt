@@ -57,14 +57,14 @@
 ## Category and hub pages
 
 - [Categories](https://minigameshub.org/category/arcade): Browse by category — arcade, puzzle, racing, action, sports, shooting, strategy and more (100+ categories under /category/).
-- [Arcade games](https://minigameshub.org/arcade-games): Classic and modern arcade games.
+- [Arcade games](https://minigameshub.org/category/arcade/): Classic and modern arcade games.
 - [Browser games](https://minigameshub.org/browser-games): Games that run entirely in the browser, including HTML5 and WebGL titles.
 - [Mini games](https://minigameshub.org/mini-games): Short, quick-to-play mini games.
-- [Small games](https://minigameshub.org/small-games): Lightweight small games.
+- [Small games](https://minigameshub.org/category/casual/): Lightweight small games.
 - [Relax games](https://minigameshub.org/relax-games): Calm, relaxing games.
 - [Games to play when bored](https://minigameshub.org/bored-games): Games for bored moments — at school, at work, or waiting in line.
 - [HTML5 games](https://minigameshub.org/html5-games): HTML5 games with no plugins required.
-- [No-download games](https://minigameshub.org/no-download-games): Play instantly with nothing to download.
+- [No-download games](https://minigameshub.org/browser-games/): Play instantly with nothing to download.
 
 ## Game pages
 

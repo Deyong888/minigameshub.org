@@ -82,10 +82,10 @@ export const home: Record<Lang, HomeCopy> = {
     },
     nav: [
       { route: 'mini-games', label: 'Mini Games' },
-      { route: 'small-games', label: 'Small Games' },
+      { route: 'category/casual', label: 'Small Games' },
       { route: 'relax-games', label: 'Relax Games' },
       { route: 'bored-games', label: 'Bored Games' },
-      { route: 'arcade-games', label: 'Arcade' },
+      { route: 'category/arcade', label: 'Arcade' },
       { route: 'browser-games', label: 'Browser' },
       { route: 'html5-games', label: 'HTML5' },
       { route: 'new-games', label: '🆕 New Games' },
@@ -160,9 +160,9 @@ export const home: Record<Lang, HomeCopy> = {
       heading: 'Explore More Categories',
       subtitle: 'Thousands of games organized just for you.',
       cards: [
-        { route: 'arcade-games', title: 'Arcade Games', desc: 'Classic & modern arcade action' },
+        { route: 'category/arcade', title: 'Arcade Games', desc: 'Classic & modern arcade action' },
         { route: 'browser-games', title: 'Browser Games', desc: 'Play in Chrome, Firefox, Safari' },
-        { route: 'no-download-games', title: 'No Download Games', desc: 'Instant play, zero waiting' },
+        { route: 'browser-games', title: 'No Download Games', desc: 'Instant play, zero waiting' },
         { route: 'html5-games', title: 'HTML5 Games', desc: 'Modern tech, smooth gameplay' },
       ],
       featured: [
@@ -262,10 +262,10 @@ export const home: Record<Lang, HomeCopy> = {
     },
     nav: [
       { route: 'mini-games', label: 'Minijuegos' },
-      { route: 'small-games', label: 'Juegos Pequeños' },
+      { route: 'category/casual', label: 'Juegos Pequeños' },
       { route: 'relax-games', label: 'Juegos de Relax' },
       { route: 'bored-games', label: 'Juegos para Aburridos' },
-      { route: 'arcade-games', label: 'Arcade' },
+      { route: 'category/arcade', label: 'Arcade' },
       { route: 'browser-games', label: 'Navegador' },
       { route: 'html5-games', label: 'HTML5' },
       { route: 'new-games', label: '🆕 Juegos Nuevos' },
@@ -340,9 +340,9 @@ export const home: Record<Lang, HomeCopy> = {
       heading: 'Explora Más Categorías',
       subtitle: 'Miles de juegos organizados solo para ti.',
       cards: [
-        { route: 'arcade-games', title: 'Juegos Arcade', desc: 'Acción arcade clásica y moderna' },
+        { route: 'category/arcade', title: 'Juegos Arcade', desc: 'Acción arcade clásica y moderna' },
         { route: 'browser-games', title: 'Juegos de Navegador', desc: 'Juega en Chrome, Firefox, Safari' },
-        { route: 'no-download-games', title: 'Juegos Sin Descarga', desc: 'Juego instantáneo, cero espera' },
+        { route: 'browser-games', title: 'Juegos Sin Descarga', desc: 'Juego instantáneo, cero espera' },
         { route: 'html5-games', title: 'Juegos HTML5', desc: 'Tecnología moderna, jugabilidad fluida' },
       ],
       featured: [
@@ -442,10 +442,10 @@ export const home: Record<Lang, HomeCopy> = {
     },
     nav: [
       { route: 'mini-games', label: 'Minispiele' },
-      { route: 'small-games', label: 'Kleine Spiele' },
+      { route: 'category/casual', label: 'Kleine Spiele' },
       { route: 'relax-games', label: 'Entspannungsspiele' },
       { route: 'bored-games', label: 'Spiele gegen Langeweile' },
-      { route: 'arcade-games', label: 'Arcade' },
+      { route: 'category/arcade', label: 'Arcade' },
       { route: 'browser-games', label: 'Browser' },
       { route: 'html5-games', label: 'HTML5' },
       { route: 'new-games', label: '🆕 Neue Spiele' },
@@ -520,9 +520,9 @@ export const home: Record<Lang, HomeCopy> = {
       heading: 'Entdecke mehr Kategorien',
       subtitle: 'Tausende Spiele, nur für dich sortiert.',
       cards: [
-        { route: 'arcade-games', title: 'Arcade-Spiele', desc: 'Klassische und moderne Arcade-Action' },
+        { route: 'category/arcade', title: 'Arcade-Spiele', desc: 'Klassische und moderne Arcade-Action' },
         { route: 'browser-games', title: 'Browser-Spiele', desc: 'Spiel in Chrome, Firefox, Safari' },
-        { route: 'no-download-games', title: 'Spiele ohne Download', desc: 'Instant-Spiel, null Wartezeit' },
+        { route: 'browser-games', title: 'Spiele ohne Download', desc: 'Instant-Spiel, null Wartezeit' },
         { route: 'html5-games', title: 'HTML5-Spiele', desc: 'Moderne Technik, flüssiges Gameplay' },
       ],
       featured: [
@@ -622,10 +622,10 @@ export const home: Record<Lang, HomeCopy> = {
     },
     nav: [
       { route: 'mini-games', label: 'Minijogos' },
-      { route: 'small-games', label: 'Jogos Pequenos' },
+      { route: 'category/casual', label: 'Jogos Pequenos' },
       { route: 'relax-games', label: 'Jogos Relaxantes' },
       { route: 'bored-games', label: 'Jogos contra o Tédio' },
-      { route: 'arcade-games', label: 'Arcade' },
+      { route: 'category/arcade', label: 'Arcade' },
       { route: 'browser-games', label: 'Navegador' },
       { route: 'html5-games', label: 'HTML5' },
       { route: 'new-games', label: '🆕 Jogos Novos' },
@@ -700,9 +700,9 @@ export const home: Record<Lang, HomeCopy> = {
       heading: 'Explore Mais Categorias',
       subtitle: 'Milhares de jogos organizados só para você.',
       cards: [
-        { route: 'arcade-games', title: 'Jogos Arcade', desc: 'Ação arcade clássica e moderna' },
+        { route: 'category/arcade', title: 'Jogos Arcade', desc: 'Ação arcade clássica e moderna' },
         { route: 'browser-games', title: 'Jogos de Navegador', desc: 'Jogue no Chrome, Firefox, Safari' },
-        { route: 'no-download-games', title: 'Jogos sem Download', desc: 'Jogo instantâneo, zero espera' },
+        { route: 'browser-games', title: 'Jogos sem Download', desc: 'Jogo instantâneo, zero espera' },
         { route: 'html5-games', title: 'Jogos HTML5', desc: 'Tecnologia moderna, jogabilidade fluida' },
       ],
       featured: [
@@ -802,10 +802,10 @@ export const home: Record<Lang, HomeCopy> = {
     },
     nav: [
       { route: 'mini-games', label: '迷你游戏' },
-      { route: 'small-games', label: '小游戏' },
+      { route: 'category/casual', label: '小游戏' },
       { route: 'relax-games', label: '放松游戏' },
       { route: 'bored-games', label: '无聊必备' },
-      { route: 'arcade-games', label: '街机' },
+      { route: 'category/arcade', label: '街机' },
       { route: 'browser-games', label: '网页游戏' },
       { route: 'html5-games', label: 'HTML5' },
       { route: 'new-games', label: '🆕 新游戏' },
@@ -880,9 +880,9 @@ export const home: Record<Lang, HomeCopy> = {
       heading: '探索更多分类',
       subtitle: '数千款游戏，为你精心整理。',
       cards: [
-        { route: 'arcade-games', title: '街机游戏', desc: '经典与现代街机动作' },
+        { route: 'category/arcade', title: '街机游戏', desc: '经典与现代街机动作' },
         { route: 'browser-games', title: '网页游戏', desc: '在 Chrome、Firefox、Safari 中畅玩' },
-        { route: 'no-download-games', title: '无需下载游戏', desc: '即点即玩，零等待' },
+        { route: 'browser-games', title: '无需下载游戏', desc: '即点即玩，零等待' },
         { route: 'html5-games', title: 'HTML5 游戏', desc: '现代技术，流畅操作' },
       ],
       featured: [

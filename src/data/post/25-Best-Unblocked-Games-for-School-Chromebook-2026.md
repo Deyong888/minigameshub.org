@@ -275,4 +275,4 @@ Master classic strategy with Checkers Legend! Play against a clever AI opponent,
 
 That's our pick of 25 games you can enjoy without downloading a thing. Every title above is a real game from MiniGamesHub's catalog — bookmark this page and come back whenever you need a quick break.
 
-👉 [Browse more Bored at School Games →](/bored-games/bored-at-school)
+👉 [Browse more Bored at School Games →](/category/arcade)

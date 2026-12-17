@@ -22,6 +22,11 @@ import gameSitemap from './src/integrations/game-sitemap';
 // 供下方 sitemap filter 排除 noindex 的薄分类页(仅 /category/*,不扩大范围)。
 import gamepixData from './src/data/gamepix.json';
 import gamepixBatchData from './src/data/gamepix-batch-2026-10-21.json';
+// 2026-12-17 分类法合并:被 301 的 hub 页源路径(语种无关),sitemap 排除用;
+// 与 public/_redirects 共用同一映射表,避免两处漂移。
+import taxonomyRedirects from './src/data/taxonomy-redirects.json';
+
+const REDIRECTED_HUB_PATHS: ReadonlySet<string> = new Set(taxonomyRedirects.hubRedirects.map(([source]) => source));
 
 const THIN_CATEGORY_MIN_GAMES = 5;
 const THIN_CATEGORY_SLUGS: ReadonlySet<string> = (() => {
@@ -68,12 +73,12 @@ export default defineConfig({
   redirects: {
     '/sitemap.xml': '/sitemap-index.xml',
     '/games-to-play-when-bored': '/bored-games',
-    '/bored-at-work': '/bored-games/bored-at-work',
-    '/bored-at-school': '/bored-games/bored-at-school',
-    '/waiting-in-line': '/bored-games/waiting-in-line',
-    '/es/bored-at-school': '/es/bored-games/bored-at-school',
-    '/es/bored-at-work': '/es/bored-games/bored-at-work',
-    '/es/waiting-in-line': '/es/bored-games/waiting-in-line',
+    '/bored-at-work': '/category/puzzle',
+    '/bored-at-school': '/category/arcade',
+    '/waiting-in-line': '/category/casual',
+    '/es/bored-at-school': '/es/category/arcade',
+    '/es/bored-at-work': '/es/category/puzzle',
+    '/es/waiting-in-line': '/es/category/casual',
     // 2026-10-01: consolidate near-duplicate listicles (drafted) into canonical posts (301)
     // -> /25-best-unblocked-games-for-school-chromebook-2026
     '/25-best-games-to-play-when-bored-at-school-unblocked-for-chromebook-in-2026': '/25-best-unblocked-games-for-school-chromebook-2026',
@@ -140,6 +145,12 @@ export default defineConfig({
         // localStorage(爬虫视角为空),/surprise 是随机跳转工具页。
         // 语种前缀已在上方剥离,故一条规则覆盖全部 5 语种版本。
         if (pathname === '/search' || pathname === '/my-games' || pathname === '/surprise') {
+          return false;
+        }
+        // 2026-12-17 分类法合并:hub 子页/切片页/no-download-games 已 301 到
+        // /category/* 或保留着陆页(public/_redirects),被重定向的 URL 不进
+        // sitemap。pathname 已剥语种前缀,尾斜杠归一后与映射表源路径比对。
+        if (REDIRECTED_HUB_PATHS.has(pathname.replace(/\/$/, ''))) {
           return false;
         }
         // 2026-12-08(2.0 第 8 批):薄分类页 noindex,移出 sitemap-0 —

@@ -225,4 +225,4 @@ Test your precision and timing in Grimace Penalty, a thrilling soccer challenge.
 
 That's our pick of 20 games you can enjoy without downloading a thing. Every title above is a real game from MiniGamesHub's catalog — bookmark this page and come back whenever you need a quick break.
 
-👉 [Browse more Bored at School Games →](/bored-games/bored-at-school)
+👉 [Browse more Bored at School Games →](/category/arcade)

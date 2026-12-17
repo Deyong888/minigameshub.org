@@ -59,18 +59,17 @@ const featuredArrays = [browserHtml5Games, html5MobileGames];
 // Icons are language-independent; map by route / position.
 const NAV_ICONS: Record<string, string> = {
   'mini-games': 'tabler:device-gamepad-2',
-  'small-games': 'tabler:target-arrow',
+  'category/casual': 'tabler:target-arrow',
   'relax-games': 'tabler:mood-heart',
   'bored-games': 'tabler:dice-5',
-  'arcade-games': 'tabler:device-gamepad-2',
+  'category/arcade': 'tabler:device-gamepad-2',
   'browser-games': 'tabler:browser',
   'html5-games': 'tabler:code',
   'new-games': 'tabler:sparkles',
 };
 const SHOWCASE_ICONS: Record<string, string> = {
-  'arcade-games': 'tabler:device-gamepad-2',
+  'category/arcade': 'tabler:device-gamepad-2',
   'browser-games': 'tabler:browser',
-  'no-download-games': 'tabler:download-off',
   'html5-games': 'tabler:code',
 };
 const BORED_ICONS = ['tabler:briefcase', 'tabler:backpack', 'tabler:clock-hour-4'];
@@ -446,11 +445,11 @@ const faqJsonLd = {
             <span class="text-sm font-semibold tracking-wide text-primary uppercase">{copy.small.label}</span>
           </div>
           <h2 class="text-3xl md:text-4xl font-bold tracking-tighter font-heading">
-            <a href={href('small-games')} class="hover:text-primary transition-colors">{copy.small.title}</a>
+            <a href={href('category/casual')} class="hover:text-primary transition-colors">{copy.small.title}</a>
           </h2>
           <p class="mt-1 text-gray-600 dark:text-slate-400">{copy.small.subtitle}</p>
         </div>
-        <a href={href('small-games')} class={sectionLinkClass}>
+        <a href={href('category/casual')} class={sectionLinkClass}>
           {copy.small.viewAll} <Icon name="tabler:arrow-right" class="w-4 h-4" />
         </a>
       </div>

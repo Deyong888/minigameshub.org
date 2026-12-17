@@ -120,4 +120,4 @@ Embark on an intense fishing journey with Mr. D, trapped in a time loop. In Fish
 
 That's our pick of 10 games you can enjoy without downloading a thing. Every title above is a real game from MiniGamesHub's catalog — bookmark this page and come back whenever you need a quick break.
 
-👉 [Browse more Bored at Work Games →](/bored-games/bored-at-work)
+👉 [Browse more Bored at Work Games →](/category/puzzle)
