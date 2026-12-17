@@ -62,4 +62,6 @@ Not in the mood for launchers and 50 GB downloads? These run instantly in your b
 - 🚗 **[Games Like GTA 6](https://minigameshub.org/gta-style-games)** — open-world driving and chaos, free in your browser while the wait for GTA 6 goes on.
 - 🖤 **[8 Free Browser Games for Black Friday Weekend 2026](https://minigameshub.org/8-free-browser-games-for-black-friday-weekend-2026)** — our Black Friday picks, for when the sales end and the gaming begins.
 
+- 🎄 **[Christmas games category](/category/christmas)** — go straight to a festive pick such as [Santa Snow Runner](/game/UAE5R-santa-snow-runner) or the calmer [Jewel Christmas Mania](/game/MIHL1-jewel-christmas-mania).
+
 We'll publish a fresh "free games to claim" roundup every week through the holiday season — check back next Wednesday for the November 19 – 25 lineup.

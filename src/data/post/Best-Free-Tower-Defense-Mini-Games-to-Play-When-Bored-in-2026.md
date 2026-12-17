@@ -64,7 +64,7 @@ A mouse-click placement game works perfectly at a desk. Touch-friendly versions 
 - No forced purchases, no installers, no account needed to start.
 - Progression rewards patience: upgrades and smarter builds clearly beat brute force, so each run feels different.
 
-You can jump straight into the game here: [Doomline Defense](https://minigameshub.org/game/480DM0-doomline-defense). For more options in the same family, browse the full catalog at [minigameshub.org](https://minigameshub.org).
+For current tower-defense picks in the same family, browse the [strategy games category](/category/strategy) or the full catalog at [minigameshub.org](https://minigameshub.org).
 
 ## More Free Tower Defense and Mini Games Worth Trying in 2026
 
@@ -128,10 +128,10 @@ They are standard browser games with no installers, so they are as safe as visit
 Most wave-based sessions between three and ten minutes. You can chain them if you want a longer stretch, but each wave is a natural stopping point.
 
 **Where can I find more games like Doomline Defense?**
-Head to [minigameshub.org](https://minigameshub.org) to browse a growing library of mini games, small games, and HTML5 titles grouped by mood and session length.
+Head to [minigameshub.org](https://minigameshub.org) to browse a growing library of mini games, small games, and HTML5 titles grouped by mood and session length. For the closest matches, start with the [strategy games category](/category/strategy), then compare the shorter picks in [mini games](/mini-games) and the break-friendly [bored games collection](/bored-games).
 
 ## Final Thoughts and Next Steps
 
 Tower defense mini games remain one of the most reliable categories when you need a genuine, quick escape from boredom. They are strategic enough to engage you, short enough to respect your time, and light enough to run anywhere. **Doomline Defense** is a great starting point: open the page, place your first tower, and see how far you can hold the line.
 
-Ready to keep exploring? Visit [minigameshub.org](https://minigameshub.org) for more free browser games no download, and do not forget to check out the full [Doomline Defense page](https://minigameshub.org/game/480DM0-doomline-defense) for tips, strategy guides, and related titles. Your next boredom break is one click away.
+Ready to keep exploring? Visit [minigameshub.org](https://minigameshub.org) for more free browser games no download, and browse the [strategy games category](/category/strategy) for related tower-defense titles. Your next boredom break is one click away.

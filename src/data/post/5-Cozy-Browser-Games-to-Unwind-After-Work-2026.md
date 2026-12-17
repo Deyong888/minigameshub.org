@@ -48,6 +48,6 @@ Something about lining up a pool shot just slows your breathing down. Take on re
 
 ## Why Browser Games Are the Perfect Unwind
 
-The whole point is zero friction. There's nothing to install, nothing to update, and nothing asking for your email. Every game above is part of MiniGamesHub's library of 3,900+ free browser games — if none of these five clicks, the [Relax Games](https://minigameshub.org/relax-games) collection has plenty more waiting.
+The whole point is zero friction. There's nothing to install, nothing to update, and nothing asking for your email. Every game above is part of MiniGamesHub's library of 7,300+ free browser games — if none of these five clicks, the [Relax Games](https://minigameshub.org/relax-games) collection has plenty more waiting.
 
 Close the work tabs. Open one game tab. That's the whole evening plan.

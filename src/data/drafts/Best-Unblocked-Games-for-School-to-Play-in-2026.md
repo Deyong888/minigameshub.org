@@ -18,7 +18,7 @@ Let's be honest about why you're here. You have ten minutes between classes, a s
 
 That's exactly what this guide covers. Every game below is a lightweight browser game that runs on minimal hardware, opens in a single tab, and starts playing within seconds. No installs, no launchers, no endless loading screens. Just quick, satisfying sessions you can pause the moment a teacher walks past.
 
-If you want the full library, browse the [MiniGamesHub collection](https://minigameshub.org) of 3,900+ free browser games — everything is playable in your browser with zero downloads.
+If you want the full library, browse the [MiniGamesHub collection](https://minigameshub.org) of 7,300+ free browser games — everything is playable in your browser with zero downloads.
 
 ## What Makes a Game Actually "Unblocked" Friendly
 
@@ -131,7 +131,7 @@ It depends on the game. Retro Bowl, Tiny Fishing and Bloons Tower Defense all sa
 
 The **best unblocked games for school** aren't the most complicated ones — they're the ones that load in three seconds, run smoothly on a school laptop, and end with a clean stopping point when the bell rings. Slope for adrenaline, Bloons Tower Defense for strategy, Tiny Fishing for calm, and 1v1.LOL for something competitive with friends.
 
-Want more? Head to [MiniGamesHub](https://minigameshub.org) and use the search bar to look up any game name on this list — you'll find it alongside 3,900+ other free browser games, all playable instantly with no downloads. Then browse by category to discover new favourites for your next break.
+Want more? Head to [MiniGamesHub](https://minigameshub.org) and use the search bar to look up any game name on this list — you'll find it alongside 7,300+ other free browser games, all playable instantly with no downloads. Then browse by category to discover new favourites for your next break.
 
 Game on, and keep it quick.
 

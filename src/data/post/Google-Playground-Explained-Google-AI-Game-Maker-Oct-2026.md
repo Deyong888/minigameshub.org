@@ -49,9 +49,11 @@ Google isn't alone. Unity has announced **Unity Spark**, a similar natural-langu
 
 Here's the interesting part. AI game makers won't kill curated game sites — they'll probably make them more valuable. A flood of AI-generated games makes the old problem worse: *finding the good ones*. Human-curated collections of genuinely playable, no-download games become the filter everyone needs.
 
-That future is still arriving. But right now, today, there's a catalog of 3,900+ hand-picked free games that run instantly in your browser — no AI prompt, no waitlist, no 18+ gate.
+That future is still arriving. But right now, today, there's a catalog of 7,300+ hand-picked free games that run instantly in your browser — no AI prompt, no waitlist, no 18+ gate.
 
-- <a href="https://minigameshub.org/">Play 3,900+ free browser games instantly on MiniGamesHub</a> — no downloads, no sign-ups, Chromebook-ready.
+- <a href="https://minigameshub.org/">Play 7,300+ free browser games instantly on MiniGamesHub</a> — no downloads, no sign-ups, Chromebook-ready.
+- Browse the wider [browser games collection](/browser-games) if you want a quick game without waiting for an AI prompt to generate one.
+- Curious what AI-made games already look like? Start with our [GPT-6.3 Astra games](/astra-games) and [Claude Fable 5.2 games](/fable-5-2-games) collections.
 - <a href="https://minigameshub.org/12-scary-halloween-browser-games-2026-play-free-no-download">12 free scary Halloween browser games</a> — horror season is here, and these run in one click.
 
 ## Bottom Line

@@ -14,7 +14,7 @@ metadata:
   description: "8 relaxing browser games that actually calm you down — Paint Sponges, GreenBal, Animals Merge, Frozen Sam and more. Free, gentle, and playable in minutes."
 ---
 
-When you've got a few minutes to spare, MiniGamesHub has you covered with 3,900+ free HTML5 games that load instantly in your browser. Below are 8 real games from our catalog — every one embeds the actual playable title with its official cover art, so you can try it right here or open the full game page.
+When you've got a few minutes to spare, MiniGamesHub has you covered with 7,300+ free HTML5 games that load instantly in your browser. Below are 8 real games from our catalog — every one embeds the actual playable title with its official cover art, so you can try it right here or open the full game page.
 
 ## 1. Paint Sponges Puzzle
 

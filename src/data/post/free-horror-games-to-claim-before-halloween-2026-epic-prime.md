@@ -40,7 +40,7 @@ Once claimed, the games stay in your library even if you cancel Prime later.
 
 ## No gaming PC? Play scary games in your browser right now
 
-If downloads and installs aren't your thing, skip the storefronts entirely — these 12 free horror browser games run instantly in Chrome and on Chromebooks, no account needed: <a href="/12-scary-halloween-browser-games-2026-play-free-no-download">12 Scary Browser Games to Play Free This Halloween (2026)</a>. Jump-scares, zombie sieges, haunted escape rooms — your Halloween warm-up starts in one click.
+If downloads and installs aren't your thing, skip the storefronts entirely — these 12 free horror browser games run instantly in Chrome and on Chromebooks, no account needed: <a href="/12-scary-halloween-browser-games-2026-play-free-no-download">12 Scary Browser Games to Play Free This Halloween (2026)</a>. Jump-scares, zombie sieges, haunted escape rooms — your Halloween warm-up starts in one click. You can also browse the full [horror games category](/category/horror), dig into [zombie games](/category/zombie), or start with [Halloween Horror Massacre](/game/R628C-halloween-horror-massacre).
 
 **Don't sleep on the deadline:** Bad Cheese and Agent A leave Epic's free rotation at 8:00 AM PT / 11:00 PM Beijing on October 22. Claim takes about two minutes — verify the store page shows $0 before checkout, as regional availability can differ.
 

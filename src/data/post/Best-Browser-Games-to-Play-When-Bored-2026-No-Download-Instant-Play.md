@@ -19,7 +19,7 @@ metadata:
   canonical: https://minigameshub.org/50-games-to-play-when-bored-2026-free-mini-browser-games
 ---
 
-When you've got a few minutes to spare, MiniGamesHub has you covered with 3,900+ free HTML5 games that load instantly in your browser. Below are 10 real games from our catalog — every one embeds the actual playable title with its official cover art, so you can try it right here or open the full game page.
+When you've got a few minutes to spare, MiniGamesHub has you covered with 7,300+ free HTML5 games that load instantly in your browser. Below are 10 real games from our catalog — every one embeds the actual playable title with its official cover art, so you can try it right here or open the full game page.
 
 ## 1. Waterpark Slide Race
 

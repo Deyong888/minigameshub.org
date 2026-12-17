@@ -14,7 +14,7 @@ metadata:
   description: "50 unblocked games for school Chromebooks, from Cut the Rope and Flappy Pumpkin to Zombotron Re-Boot and Hook. Free, no install, playable between classes."
 ---
 
-When you've got a few minutes to spare, MiniGamesHub has you covered with 3,900+ free HTML5 games that load instantly in your browser. Below are 50 real games from our catalog — every one embeds the actual playable title with its official cover art, so you can try it right here or open the full game page.
+When you've got a few minutes to spare, MiniGamesHub has you covered with 7,300+ free HTML5 games that load instantly in your browser. Below are 50 real games from our catalog — every one embeds the actual playable title with its official cover art, so you can try it right here or open the full game page.
 
 ## 1. Cut The Rope
 

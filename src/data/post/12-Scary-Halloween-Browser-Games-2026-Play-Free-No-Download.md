@@ -90,7 +90,7 @@ Arcade survival: you're a jack-o'-lantern, your candle shoots on its own, and th
 
 ## Still hungry for scares?
 
-That's our 2026 Halloween shortlist — 15 free scary games, zero downloads, playable on Chromebook and anything with a browser. We'll keep adding spooky titles all through October, so bookmark this page. Want more? Browse the full library: 3,900+ free HTML5 games, no sign-up, new games added weekly.
+That's our 2026 Halloween shortlist — 15 free scary games, zero downloads, playable on Chromebook and anything with a browser. We'll keep adding spooky titles all through October, so bookmark this page. Want more? Browse the full library: 7,300+ free HTML5 games, no sign-up, new games added weekly.
 
 **Not into scary?** If jump-scares aren't your thing, try our <a href="https://minigameshub.org/relax-games">relaxing browser games</a> instead — cozy puzzles and chill escapes, still free and instant.
 

@@ -172,7 +172,7 @@ export const home: Record<Lang, HomeCopy> = {
     },
     features: [
       { value: '7,300+', label: 'Free Games' },
-      { value: '140+', label: 'Categories' },
+      { value: '100+', label: 'Categories' },
       { value: 'No Download', label: 'Instant Play' },
       { value: 'All Devices', label: 'Desktop & Mobile' },
     ],
@@ -892,7 +892,7 @@ export const home: Record<Lang, HomeCopy> = {
     },
     features: [
       { value: '7,300+', label: '免费游戏' },
-      { value: '140+', label: '个分类' },
+      { value: '100+', label: '个分类' },
       { value: '无需下载', label: '即点即玩' },
       { value: '全平台', label: '桌面与移动端' },
     ],

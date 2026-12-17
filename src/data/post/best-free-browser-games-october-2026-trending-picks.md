@@ -52,9 +52,9 @@ You are a brave little popsicle on a cooling adventure: swing past traps, grab i
 
 ## Sports & Multiplayer
 
-### 8. Penalty Kick Wiz
+### 8. Penalty Kick
 
-Every penalty is a duel of nerves — pick your corner, read the keeper, and decide the match in seconds. The ideal game for a 2-minute break that still feels like a full match. <a href="https://minigameshub.org/game/65666-penalty-kick-wiz">Play Penalty Kick Wiz free →</a>
+Every penalty is a duel of nerves — pick your corner, read the keeper, and decide the match in seconds. The ideal game for a 2-minute break that still feels like a full match. <a href="/game/1L8EP-penalty-challenge-multiplayer">Play Penalty Kick free →</a>
 
 ### 9. Basketball Stars
 

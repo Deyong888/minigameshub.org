@@ -56,7 +56,7 @@ Players searching for Diablo on a phone are usually offered three very different
 | What you need to own | D2R on Switch, incl. Reign of the Warlock | D2R on PC (and your PC on, for Steam Link) | Nothing — free to play |
 | The game itself | The exact Switch build of D2R | The exact PC build of D2R | A different game, with its own systems |
 
-If what you want is *your* Diablo II — your characters, the real loot rules, no connection required — the native route is the only one that delivers it. If you want zero setup, streaming works, and Immortal is a fine game in its own right; they're just not this game. And if you'd rather play something Diablo-flavored *right now* with no installs at all, there are <a href="https://minigameshub.org/category/rpg">free action RPG games that run right in your browser</a> while you decide.
+If what you want is *your* Diablo II — your characters, the real loot rules, no connection required — the native route is the only one that delivers it. If you want zero setup, streaming works, and Immortal is a fine game in its own right; they're just not this game. And if you'd rather play something Diablo-flavored *right now* with no installs at all, there are <a href="https://minigameshub.org/category/adventure">free action RPG games that run right in your browser</a> while you decide.
 
 ## What You Need Before You Start
 
@@ -257,6 +257,6 @@ The same native-play idea, generalized beyond Diablo: [Switch Games Natively on 
 
 For years, "Diablo 2 on your phone" meant a video stream of a game running somewhere else. D2R Mobile is the first time it means the actual game — your Switch copy, running natively in your pocket, offline, at 60 fps, with touch controls that were clearly designed by someone who plays. The price of admission is real: you need the Switch version with the expansion, a recent phone, and an evening's worth of setup patience. If you've got all three, there is currently nothing else like it.
 
-While your shaders compile — or if your phone is a generation too old — the dungeon itch can still be scratched in seconds: try our <a href="https://minigameshub.org/">free browser games</a>, including <a href="https://minigameshub.org/category/rpg">Diablo-like browser games</a> that run instantly with no downloads, no sign-ups and nothing to sign, re-sign or recompile.
+While your shaders compile — or if your phone is a generation too old — the dungeon itch can still be scratched in seconds: try our <a href="https://minigameshub.org/">free browser games</a>, including <a href="https://minigameshub.org/category/adventure">Diablo-like browser games</a> such as [Dungeon Master - Cult & Craft](/game/ECF7O7-dungeon-master-cult-craft) and [Deathly Dungeons](/game/111T68-deathly-dungeons), all running instantly with no downloads, no sign-ups and nothing to sign, re-sign or recompile.
 
 *MiniGamesHub is an unofficial fan site and is not affiliated with Blizzard Entertainment or Nintendo. Diablo and Diablo II: Resurrected are trademarks of Blizzard Entertainment, Inc. D2R Mobile is an independent open-source project; this guide is provided for players who own a legitimate copy of the game.*
