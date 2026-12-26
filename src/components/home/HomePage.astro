@@ -45,7 +45,7 @@ const copy = home[lang];
 // The new-games page has no localized variant, so it always points to /new-games.
 const prefix = lang === 'en' ? '' : `/${lang}`;
 function href(route: string): string {
-  return route === 'new-games' ? '/new-games' : `${prefix}/${route}`;
+  return route === 'new-games' || route === 'astra-games' ? `/${route}` : `${prefix}/${route}`;
 }
 
 // Map the data arrays in the same visual order they appear per section.
@@ -70,6 +70,7 @@ const SHOWCASE_ICONS: Record<string, string> = {
   'category/arcade': 'tabler:device-gamepad-2',
   'browser-games': 'tabler:browser',
   'html5-games': 'tabler:code',
+  'astra-games': 'tabler:sparkles',
 };
 const BORED_ICONS = ['tabler:briefcase', 'tabler:backpack', 'tabler:clock-hour-4'];
 const FEATURE_ICONS = ['tabler:device-gamepad-2', 'tabler:tags', 'tabler:browser', 'tabler:device-mobile'];

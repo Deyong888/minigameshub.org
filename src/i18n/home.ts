@@ -162,7 +162,7 @@ export const home: Record<Lang, HomeCopy> = {
       cards: [
         { route: 'category/arcade', title: 'Arcade Games', desc: 'Classic & modern arcade action' },
         { route: 'browser-games', title: 'Browser Games', desc: 'Play in Chrome, Firefox, Safari' },
-        { route: 'browser-games', title: 'No Download Games', desc: 'Instant play, zero waiting' },
+        { route: 'astra-games', title: 'Astra Games', desc: '24 games made with GPT-6.3 Astra' },
         { route: 'html5-games', title: 'HTML5 Games', desc: 'Modern tech, smooth gameplay' },
       ],
       featured: [
@@ -342,7 +342,7 @@ export const home: Record<Lang, HomeCopy> = {
       cards: [
         { route: 'category/arcade', title: 'Juegos Arcade', desc: 'Acción arcade clásica y moderna' },
         { route: 'browser-games', title: 'Juegos de Navegador', desc: 'Juega en Chrome, Firefox, Safari' },
-        { route: 'browser-games', title: 'Juegos Sin Descarga', desc: 'Juego instantáneo, cero espera' },
+        { route: 'astra-games', title: 'Astra Games', desc: '24 juegos creados con GPT-6.3 Astra' },
         { route: 'html5-games', title: 'Juegos HTML5', desc: 'Tecnología moderna, jugabilidad fluida' },
       ],
       featured: [
@@ -522,7 +522,7 @@ export const home: Record<Lang, HomeCopy> = {
       cards: [
         { route: 'category/arcade', title: 'Arcade-Spiele', desc: 'Klassische und moderne Arcade-Action' },
         { route: 'browser-games', title: 'Browser-Spiele', desc: 'Spiel in Chrome, Firefox, Safari' },
-        { route: 'browser-games', title: 'Spiele ohne Download', desc: 'Instant-Spiel, null Wartezeit' },
+        { route: 'astra-games', title: 'Astra Games', desc: '24 Spiele, erstellt mit GPT-6.3 Astra' },
         { route: 'html5-games', title: 'HTML5-Spiele', desc: 'Moderne Technik, flüssiges Gameplay' },
       ],
       featured: [
@@ -702,7 +702,7 @@ export const home: Record<Lang, HomeCopy> = {
       cards: [
         { route: 'category/arcade', title: 'Jogos Arcade', desc: 'Ação arcade clássica e moderna' },
         { route: 'browser-games', title: 'Jogos de Navegador', desc: 'Jogue no Chrome, Firefox, Safari' },
-        { route: 'browser-games', title: 'Jogos sem Download', desc: 'Jogo instantâneo, zero espera' },
+        { route: 'astra-games', title: 'Astra Games', desc: '24 jogos criados com GPT-6.3 Astra' },
         { route: 'html5-games', title: 'Jogos HTML5', desc: 'Tecnologia moderna, jogabilidade fluida' },
       ],
       featured: [
@@ -882,7 +882,7 @@ export const home: Record<Lang, HomeCopy> = {
       cards: [
         { route: 'category/arcade', title: '街机游戏', desc: '经典与现代街机动作' },
         { route: 'browser-games', title: '网页游戏', desc: '在 Chrome、Firefox、Safari 中畅玩' },
-        { route: 'browser-games', title: '无需下载游戏', desc: '即点即玩，零等待' },
+        { route: 'astra-games', title: 'Astra Games', desc: '24 款 GPT-6.3 Astra 制作的游戏' },
         { route: 'html5-games', title: 'HTML5 游戏', desc: '现代技术，流畅操作' },
       ],
       featured: [
