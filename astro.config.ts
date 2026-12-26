@@ -139,9 +139,14 @@ export default defineConfig({
       // Page format: /game/{id}-{slug} (slug = namespace || id), plus
       // /{es|zh|de|pt}/game/{id}-{slug} for localized game pages.
       filter: (page: string) => {
-        const pathname = page
-          .replace(/^https?:\/\/[^/]+/, '')
-          .replace(/^\/(es|zh|de|pt)(?=\/)/, '');
+        const rawPathname = page.replace(/^https?:\/\/[^/]+/, '');
+        // 2026-12-26 老板拍板收紧:本地化分类页全量 noindex(四语种分类页
+        // robots 已改),sitemap-0 同步移除——按语种前缀判定,不依赖 slug
+        // 清单,分类增减不漂移。英文分类页与本地化非分类页不受影响。
+        if (/^\/(es|zh|de|pt)\/category\//.test(rawPathname)) {
+          return false;
+        }
+        const pathname = rawPathname.replace(/^\/(es|zh|de|pt)(?=\/)/, '');
         if (pathname.startsWith('/game/')) {
           return false;
         }

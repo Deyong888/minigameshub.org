@@ -42,6 +42,8 @@ const metadata = {
   // canonical 自指(Metadata 按 pathname 生成):分页页指向自身 /category/<slug>/<页码>,
   // 不收敛到第 1 页——否则深页游戏失去被索引/发现的路径,分页形同虚设。
   robots: { index: !isThinCategory(totalGames), follow: true },
+  // 2026-12-26:本地化分类页已 noindex,hreflang 簇收窄 en + x-default(方案 A 同口径)。
+  hreflangLocales: ['en'],
 };
 
 const jsonLd = [

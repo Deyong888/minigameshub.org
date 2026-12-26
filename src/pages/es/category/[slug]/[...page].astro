@@ -3,7 +3,6 @@ import type { GetStaticPaths } from 'astro';
 import Layout from '~/layouts/PageLayout.astro';
 import GameGrid from '~/components/widgets/GameGrid.astro';
 import CategoryPagination from '~/components/common/CategoryPagination.astro';
-import { isThinCategory } from '~/data/games';
 import { getLangFromUrl, useTranslations, translateDynamic } from '~/utils/i18n';
 import { categoryPageLabel, getCategoryStaticPaths, type CategoryPageProps } from '~/utils/categoryPagination';
 
@@ -12,7 +11,7 @@ import { categoryPageLabel, getCategoryStaticPaths, type CategoryPageProps } fro
 // 取代原整表直出(大分类单页 400+ 卡)。
 export const getStaticPaths = (({ paginate }) => getCategoryStaticPaths(paginate)) satisfies GetStaticPaths;
 
-const { category, totalGames, page } = Astro.props as CategoryPageProps;
+const { category, page } = Astro.props as CategoryPageProps;
 const games = page.data;
 const currentPage = page.currentPage;
 const lastPage = page.lastPage;
@@ -39,8 +38,12 @@ const translatedCategory = getTranslatedCategory(category);
 const metadata = {
   title: `Juegos de ${translatedCategory} - Juega Gratis Online${pageSuffix}`,
   description: `Juega los mejores juegos de ${translatedCategory} gratis en MiniGamesHub.org. Sin descargas. Juegos de navegador instantáneos.${currentPage === 1 ? '' : ` (${categoryPageLabel('es', currentPage)})`}`,
-  // 2.0 第 8 批:薄分类(<5 款)noindex,follow;canonical 保持自指(Metadata 默认)。
-  robots: { index: !isThinCategory(totalGames), follow: true },
+  // 2026-12-26 老板拍板收紧:本地化分类页全量 noindex,follow(与方案 A
+  // 本地化游戏页同口径;页面保留供语言切换用户,sitemap-0 同步移除);
+  // canonical 保持自指(Metadata 默认)。英文分类页维持薄分类判定不变。
+  robots: { index: false, follow: true },
+  // 2026-12-26:本地化分类页已 noindex,hreflang 簇收窄 en + x-default(方案 A 同口径)。
+  hreflangLocales: ['en'],
 };
 
 const jsonLd = [
