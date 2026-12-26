@@ -1,7 +1,7 @@
 ---
 publishDate: 2026-06-16T00:00:00Z
 title: 25 Best Unblocked Games for School Chromebook 2026 (Instant Play, No Download)
-excerpt: 25 hand-picked games to play when you're bored — all free in your browser, no download and no install, and they run on school Chromebooks or any device.
+excerpt: "Mahjong Street Cafe, Basket Champs and Tic Tac Toe Multiplayer anchor 25 unblocked Chromebook games for school, all instant-play and free with no download."
 image: https://img.gamepix.com/games/street-cafe-mahjong/cover/street-cafe-mahjong.png?w=320
 category: Bored at School
 tags:
@@ -11,7 +11,7 @@ tags:
   - instant play
 metadata:
   title: 25 Best Unblocked Games for School Chromebook 2026 (Instant Play, No Download) | MiniGamesHub
-  description: 25 hand-picked games to play when you're bored — all free in your browser, no download and no install, and they run on school Chromebooks or any device.
+  description: "Instant-play unblocked games for a school Chromebook in 2026: Skeleton Knight, My Parking Lot and Galaxy Bricks Breaker lead 25 free picks, no install."
   # 质量审计 2026-10-11: 近重复 doorway 列表文, noindex 收敛, 权重归集到 canonical 篇
   robots:
     index: false

@@ -1,7 +1,7 @@
 ---
 publishDate: 2026-09-25T00:00:00Z
 title: Best Browser Games to Play When Bored in 2026 (No Download, Instant Fun)
-excerpt: 10 hand-picked games to play when you're bored — all free in your browser, no download and no install, and they run on school Chromebooks or any device.
+excerpt: "Ice Ball Run, Neon Shot and Merge Dragons make this instant-fun browser list for 2026 a mix of runners, shooters and merging, all free with no download."
 image: https://img.gamepix.com/games/ice-ball-run/cover/ice-ball-run.png?w=320
 category: Browser Games
 tags:
@@ -11,7 +11,7 @@ tags:
   - free games
 metadata:
   title: Best Browser Games to Play When Bored in 2026 (No Download, Instant Fun) | MiniGamesHub
-  description: 10 hand-picked games to play when you're bored — all free in your browser, no download and no install, and they run on school Chromebooks or any device.
+  description: "Instant-fun browser games for bored moments in 2026: Skibidi Toilet vs Cameraman, Ninja in Cape and Cute Elements, free to play with nothing to install."
   # 质量审计 2026-10-11: 近重复 doorway 列表文, noindex 收敛, 权重归集到 canonical 篇
   robots:
     index: false

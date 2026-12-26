@@ -1,7 +1,7 @@
 ---
 publishDate: 2026-01-01T00:00:00Z
 title: 30 Best Games to Play When Bored at School (Unblocked, No Download Needed) in 2026
-excerpt: 30 hand-picked games to play when you're bored — all free in your browser, no download and no install, and they run on school Chromebooks or any device.
+excerpt: "Pool, penalties and merging: 8 Ball Pool Multiplayer, Penalty Shooters and Merge Royal headline 30 unblocked school games that need no download at all."
 image: https://img.gamepix.com/games/8-ball-pool-multiplayer/cover/8-ball-pool-multiplayer.png?w=320
 category: Bored at School
 tags:
@@ -11,7 +11,7 @@ tags:
   - free games
 metadata:
   title: 30 Best Games to Play When Bored at School (Unblocked, No Download Needed) in 2026 | MiniGamesHub
-  description: "30 unblocked school games that need no download — 8 Ball Pool, Penalty Shooters, Airplane Pilot Simulator, Merge Royal and more. Chromebook-ready, free."
+  description: "30 unblocked games for bored school days in 2026, including Airplane Pilot Simulator, Bricks Breaker Deluxe and Nut Sort. Free on Chromebook, no install."
   # 质量审计 2026-10-11: 近重复 doorway 列表文, noindex 收敛, 权重归集到 canonical 篇
   robots:
     index: false

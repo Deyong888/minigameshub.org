@@ -1,7 +1,7 @@
 ---
 publishDate: 2026-05-13T00:00:00Z
 title: Best HTML5 Browser Games to Play When Bored in 2026
-excerpt: 10 hand-picked games to play when you're bored — all free in your browser, no download and no install, and they run on school Chromebooks or any device.
+excerpt: "Floppy Pipe, Find the Sprunki and Neon Guitar give this HTML5 browser list for 2026 a playful streak, with free mini games ready the moment boredom sets in."
 image: https://img.gamepix.com/games/floppy-pipe/cover/floppy-pipe.png?w=320
 category: Browser Games
 tags:
@@ -11,7 +11,7 @@ tags:
   - free games
 metadata:
   title: Best HTML5 Browser Games to Play When Bored in 2026 | MiniGamesHub
-  description: 10 hand-picked games to play when you're bored — all free in your browser, no download and no install, and they run on school Chromebooks or any device.
+  description: "Best HTML5 browser games to play when bored in 2026, including Grass Cutting Puzzle, Color Pumpkin Match and Ufo Run. Instant play, no download."
   # 质量审计 2026-10-11: 近重复 doorway 列表文, noindex 收敛, 权重归集到 canonical 篇
   robots:
     index: false

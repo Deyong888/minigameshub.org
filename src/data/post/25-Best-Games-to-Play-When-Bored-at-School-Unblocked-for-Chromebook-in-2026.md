@@ -1,7 +1,7 @@
 ---
 publishDate: 2026-04-10T00:00:00Z
 title: 25 Best Games to Play When Bored at School (Unblocked for Chromebook) in 2026
-excerpt: 25 hand-picked games to play when you're bored — all free in your browser, no download and no install, and they run on school Chromebooks or any device.
+excerpt: "Built for school Chromebooks, this 25-game unblocked list mixes Ludo Game Multiplayer, Head Soccer 2023 and Queens with puzzles you can open between lessons."
 image: https://img.gamepix.com/games/ludo-game-multiplayer/cover/ludo-game-multiplayer.png?w=320
 category: Bored at School
 tags:
@@ -11,7 +11,7 @@ tags:
   - free games
 metadata:
   title: 25 Best Games to Play When Bored at School (Unblocked for Chromebook) in 2026 | MiniGamesHub
-  description: 25 hand-picked games to play when you're bored — all free in your browser, no download and no install, and they run on school Chromebooks or any device.
+  description: "25 unblocked Chromebook games for school in 2026, from Checkers Casual and Gelatino to Mahjong Street Cafe. Free to play, nothing to install."
   # 质量审计 2026-10-11: 近重复 doorway 列表文, noindex 收敛, 权重归集到 canonical 篇
   robots:
     index: false

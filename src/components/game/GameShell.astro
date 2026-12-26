@@ -764,16 +764,30 @@ const metadata = {
       document.title = pageTitle;
 
       const metaDesc = document.querySelector('meta[name="description"]');
+      const pageDesc =
+        'Play ' +
+        game.title +
+        ' free in your browser — no download, no sign-up. A ' +
+        category +
+        ' game on MiniGamesHub, playable instantly on desktop, Chromebook, and mobile.';
       if (metaDesc) {
-        metaDesc.setAttribute(
-          'content',
-          'Play ' +
-            game.title +
-            ' free in your browser — no download, no sign-up. A ' +
-            category +
-            ' game on MiniGamesHub, playable instantly on desktop, Chromebook, and mobile.'
-        );
+        metaDesc.setAttribute('content', pageDesc);
       }
+
+      // 无 JS 时外壳输出通用但准确的 title/OG(不冒充具体游戏);游戏解析成功后
+      // 把 OG/canonical 同步为当前游戏,分享与收藏拿到的是真实游戏信息。
+      const pageUrl = window.location.origin + window.location.pathname;
+      const setMeta = function (selector, value) {
+        const el = document.querySelector(selector);
+        if (el) el.setAttribute('content', value);
+      };
+      setMeta('meta[property="og:title"]', pageTitle);
+      setMeta('meta[property="og:description"]', pageDesc);
+      setMeta('meta[property="og:url"]', pageUrl);
+      setMeta('meta[name="twitter:title"]', pageTitle);
+      setMeta('meta[name="twitter:description"]', pageDesc);
+      const canonical = document.querySelector('link[rel="canonical"]');
+      if (canonical) canonical.setAttribute('href', pageUrl);
 
       const crumbCat = document.getElementById('shell-crumb-category');
       if (crumbCat) {

@@ -1,7 +1,7 @@
 ---
 publishDate: 2026-07-19T00:00:00Z
 title: 25 Best Unblocked Games for School Chromebook 2026 — Play Mini Games Instantly
-excerpt: 25 hand-picked games to play when you're bored — all free in your browser, no download and no install, and they run on school Chromebooks or any device.
+excerpt: "Two-player rounds of 12 MiniBattles sit alongside Nut Sort and Protect My Dog in 25 unblocked mini games made to start instantly on a school Chromebook."
 image: https://img.gamepix.com/games/12-minibattles-two-players/cover/12-minibattles-two-players.png?w=320
 category: Mini Games
 tags:
@@ -11,7 +11,7 @@ tags:
   - school games
 metadata:
   title: 25 Best Unblocked Games for School Chromebook 2026 — Play Mini Games Instantly | MiniGamesHub
-  description: 25 hand-picked games to play when you're bored — all free in your browser, no download and no install, and they run on school Chromebooks or any device.
+  description: "25 unblocked mini games for school Chromebooks in 2026, including Planet Escape, Miner Merge and Candy Match Saga 2. Free, instant and download-free."
   # 质量审计 2026-10-11: 近重复 doorway 列表文, noindex 收敛, 权重归集到 canonical 篇
   robots:
     index: false

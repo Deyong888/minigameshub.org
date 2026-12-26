@@ -1,7 +1,7 @@
 ---
 publishDate: 2026-01-01T00:00:00Z
 title: 15 Best Games to Play When Bored at School in 2026 (Unblocked & Free)
-excerpt: 15 hand-picked games to play when you're bored — all free in your browser, no download and no install, and they run on school Chromebooks or any device.
+excerpt: "Bored between classes? These 15 unblocked school games include Football Panda, Puzzlebot and Epic Duck, all free to play in your browser with no download."
 image: https://img.gamepix.com/games/football-panda/cover/football-panda.png?w=320
 category: Bored at School
 tags:
@@ -11,7 +11,7 @@ tags:
   - free browser games
 metadata:
   title: 15 Best Games to Play When Bored at School in 2026 (Unblocked & Free) | MiniGamesHub
-  description: 15 hand-picked games to play when you're bored — all free in your browser, no download and no install, and they run on school Chromebooks or any device.
+  description: "15 unblocked games for bored school moments in 2026, from Football Panda and Galaxy Challenge to Sorting Balls. Free browser play, no install needed."
   # 质量审计 2026-10-11: 近重复 doorway 列表文, noindex 收敛, 权重归集到 canonical 篇
   robots:
     index: false

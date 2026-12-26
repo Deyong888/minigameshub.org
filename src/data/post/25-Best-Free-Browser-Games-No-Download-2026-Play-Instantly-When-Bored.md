@@ -1,7 +1,7 @@
 ---
 publishDate: 2026-03-07T00:00:00Z
 title: 25 Best Free Browser Games (No Download) — Play Instantly When Bored in 2026
-excerpt: 25 hand-picked games to play when you're bored — all free in your browser, no download and no install, and they run on school Chromebooks or any device.
+excerpt: "A broad 25-game mix for a dull moment: Planet Escape, Hue Stack, Worm Hunt and Sudoku Blocks lead a free browser list you can start instantly, no download."
 image: https://img.gamepix.com/games/planet-escape/cover/planet-escape.png?w=320
 category: Browser Games
 tags:
@@ -11,7 +11,7 @@ tags:
   - html5 games
 metadata:
   title: 25 Best Free Browser Games (No Download) — Play Instantly When Bored in 2026 | MiniGamesHub
-  description: 25 hand-picked games to play when you're bored — all free in your browser, no download and no install, and they run on school Chromebooks or any device.
+  description: "25 free browser games to play instantly when bored in 2026, including Rolling Donut, Eatable Fishes and Flappy Pumpkin. No download and no sign-up."
   # 质量审计 2026-10-11: 近重复 doorway 列表文, noindex 收敛, 权重归集到 canonical 篇
   robots:
     index: false

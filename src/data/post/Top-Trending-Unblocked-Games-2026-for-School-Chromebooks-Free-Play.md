@@ -1,7 +1,7 @@
 ---
 publishDate: 2026-07-19T00:00:00Z
 title: Top Trending Unblocked Games 2026 for School Chromebooks — Free Play
-excerpt: 10 hand-picked games to play when you're bored — all free in your browser, no download and no install, and they run on school Chromebooks or any device.
+excerpt: "TRZ Battleship, Basketball Stars and Epic Duck lead trending unblocked games for school Chromebooks in 2026, a free-play mix ready between classes online."
 image: https://img.gamepix.com/games/trz-battleship/cover/trz-battleship.png?w=320
 category: Bored at School
 tags:
@@ -11,7 +11,7 @@ tags:
   - free play
 metadata:
   title: Top Trending Unblocked Games 2026 for School Chromebooks — Free Play | MiniGamesHub
-  description: 10 hand-picked games to play when you're bored — all free in your browser, no download and no install, and they run on school Chromebooks or any device.
+  description: "Top trending unblocked games for school Chromebooks in 2026, including Shape Defense, Protect My Dog and Balloon Slicer. Free to play, no install."
   # 质量审计 2026-10-11: 近重复 doorway 列表文, noindex 收敛, 权重归集到 canonical 篇
   robots:
     index: false

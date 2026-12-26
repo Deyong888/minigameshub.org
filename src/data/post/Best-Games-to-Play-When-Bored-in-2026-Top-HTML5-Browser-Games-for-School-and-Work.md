@@ -1,7 +1,7 @@
 ---
 publishDate: 2026-04-10T00:00:00Z
 title: Best Games to Play When Bored in 2026 — Top HTML5 Browser Games for School and Work
-excerpt: 10 hand-picked games to play when you're bored — all free in your browser, no download and no install, and they run on school Chromebooks or any device.
+excerpt: "Suited to both school and work breaks, this HTML5 list pairs Merge Royal and Watermelon Merge Saga with Klondike Solitaire and Queens, free in your browser."
 image: https://img.gamepix.com/games/merge-royal/cover/merge-royal.png?w=320
 category: Browser Games
 tags:
@@ -11,7 +11,7 @@ tags:
   - browser games
 metadata:
   title: Best Games to Play When Bored in 2026 — Top HTML5 Browser Games for School and Work | MiniGamesHub
-  description: 10 hand-picked games to play when you're bored — all free in your browser, no download and no install, and they run on school Chromebooks or any device.
+  description: "HTML5 browser games for school and work in 2026: Candy Ice Cream Crush, Dodge the Bull and Tic Tac Toe Multiplayer X O. Quick, free and download-free."
   # 质量审计 2026-10-11: 近重复 doorway 列表文, noindex 收敛, 权重归集到 canonical 篇
   robots:
     index: false

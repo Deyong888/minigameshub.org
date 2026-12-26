@@ -1,7 +1,7 @@
 ---
 publishDate: 2026-04-10T00:00:00Z
 title: 50 Games to Play When Bored in 2026 — Free Mini Browser Games
-excerpt: 50 hand-picked games to play when you're bored — all free in your browser, no download and no install, and they run on school Chromebooks or any device.
+excerpt: "Fifty ways to kill a boring stretch: Laser Maze, Karate King and Stick War Saga lead 50 free mini browser games for 2026, no download and no sign-up."
 image: https://img.gamepix.com/games/laser-maze/cover/laser-maze.png?w=320
 category: Mini Games
 tags:
@@ -11,7 +11,7 @@ tags:
   - when bored
 metadata:
   title: 50 Games to Play When Bored in 2026 — Free Mini Browser Games | MiniGamesHub
-  description: "50 free mini browser games for boring moments — Laser Maze, Stick War Saga, Karate King, Santa Run and 46 more. Instant play, no download, no sign-up."
+  description: "50 free mini browser games to play when bored in 2026, from Santa Run and Knife Smash to Ninja in Cape. Start instantly, no download required."
 ---
 
 When you've got a few minutes to spare, MiniGamesHub has you covered with 7,300+ free HTML5 games that load instantly in your browser. Below are 50 real games from our catalog — every one embeds the actual playable title with its official cover art, so you can try it right here or open the full game page.

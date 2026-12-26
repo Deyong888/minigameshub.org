@@ -1,7 +1,7 @@
 ---
 publishDate: 2026-06-16T00:00:00Z
 title: Best HTML5 Games to Play Instantly Without Download in 2026
-excerpt: 10 hand-picked games to play when you're bored — all free in your browser, no download and no install, and they run on school Chromebooks or any device.
+excerpt: "Jewels Crush Match 3 Mania, Color Hoop Stack and Throw Fast lead HTML5 games for 2026 that play instantly without a download, free on any browser."
 image: https://img.gamepix.com/games/jewels-crush-match-3-mania/cover/jewels-crush-match-3-mania.png?w=320
 category: Browser Games
 tags:
@@ -11,7 +11,7 @@ tags:
   - free games
 metadata:
   title: Best HTML5 Games to Play Instantly Without Download in 2026 | MiniGamesHub
-  description: 10 hand-picked games to play when you're bored — all free in your browser, no download and no install, and they run on school Chromebooks or any device.
+  description: "Play HTML5 games instantly in 2026 with no download: 2048 Cube Run, Mini Springs, Fish Love and Ice Ball Run are all free to open and start."
   # 质量审计 2026-10-11: 近重复 doorway 列表文, noindex 收敛, 权重归集到 canonical 篇
   robots:
     index: false

@@ -1,7 +1,7 @@
 ---
 publishDate: 2026-09-25T00:00:00Z
 title: Best Unblocked Games for School Chromebooks 2026 — Play Instantly
-excerpt: 10 hand-picked games to play when you're bored — all free in your browser, no download and no install, and they run on school Chromebooks or any device.
+excerpt: "Grand Prix Hero, King Of Sumo and Cricket Hero bring a sporty edge to unblocked games for school Chromebooks in 2026, all free to play instantly in-browser."
 image: https://img.gamepix.com/games/grand-prix-hero/cover/grand-prix-hero.png?w=320
 category: Bored at School
 tags:
@@ -11,7 +11,7 @@ tags:
   - instant play
 metadata:
   title: Best Unblocked Games for School Chromebooks 2026 — Play Instantly | MiniGamesHub
-  description: 10 hand-picked games to play when you're bored — all free in your browser, no download and no install, and they run on school Chromebooks or any device.
+  description: "Unblocked Chromebook games for school in 2026, from Noob vs Hacker Zombie to Novice Fisherman and Color Hoop Stack. Free to play, nothing to install."
   # 质量审计 2026-10-11: 近重复 doorway 列表文, noindex 收敛, 权重归集到 canonical 篇
   robots:
     index: false

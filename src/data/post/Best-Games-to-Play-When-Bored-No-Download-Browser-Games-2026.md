@@ -1,7 +1,7 @@
 ---
 publishDate: 2026-03-07T00:00:00Z
 title: Best Games to Play When Bored — No Download Browser Games 2026
-excerpt: 10 hand-picked games to play when you're bored — all free in your browser, no download and no install, and they run on school Chromebooks or any device.
+excerpt: "Join Pusher 3D, Noob vs Guys and Cut the Rope 2 anchor a no-download browser selection for 2026, built for quick free sessions whenever you are bored."
 image: https://img.gamepix.com/games/puzzle-lines-and-knots-1/cover/puzzle-lines-and-knots-1.png?w=320
 category: Browser Games
 tags:
@@ -11,7 +11,7 @@ tags:
   - free games
 metadata:
   title: Best Games to Play When Bored — No Download Browser Games 2026 | MiniGamesHub
-  description: 10 hand-picked games to play when you're bored — all free in your browser, no download and no install, and they run on school Chromebooks or any device.
+  description: "The best no-download browser games for bored moments in 2026, from My Sugar Factory to Happy Fruit Game and Fish Evolution. Free instant play online."
   # 质量审计 2026-10-11: 近重复 doorway 列表文, noindex 收敛, 权重归集到 canonical 篇
   robots:
     index: false

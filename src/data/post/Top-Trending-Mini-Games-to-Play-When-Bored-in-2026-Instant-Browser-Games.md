@@ -1,7 +1,7 @@
 ---
 publishDate: 2026-06-16T00:00:00Z
 title: Top Trending Mini Games to Play When Bored in 2026 — Instant Browser Games
-excerpt: 10 hand-picked games to play when you're bored — all free in your browser, no download and no install, and they run on school Chromebooks or any device.
+excerpt: "Nuts And Bolts Screw Puzzle, Queens and Icy Purple Head 2 headline trending instant browser games for bored moments in 2026, free with no download needed."
 image: https://img.gamepix.com/games/nuts-and-bolts-screw-puzzle/cover/nuts-and-bolts-screw-puzzle.png?w=320
 category: Mini Games
 tags:
@@ -11,7 +11,7 @@ tags:
   - when bored
 metadata:
   title: Top Trending Mini Games to Play When Bored in 2026 — Instant Browser Games | MiniGamesHub
-  description: 10 hand-picked games to play when you're bored — all free in your browser, no download and no install, and they run on school Chromebooks or any device.
+  description: "Trending mini games to play instantly when bored in 2026: Test Tubes Water Sort, My Parking Lot and Art Puzzle lead a free, download-free browser list."
   # 质量审计 2026-10-11: 近重复 doorway 列表文, noindex 收敛, 权重归集到 canonical 篇
   robots:
     index: false

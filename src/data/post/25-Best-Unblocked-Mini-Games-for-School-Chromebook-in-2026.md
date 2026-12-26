@@ -1,7 +1,7 @@
 ---
 publishDate: 2026-09-25T00:00:00Z
 title: 25 Best Unblocked Mini Games for School Chromebook in 2026
-excerpt: 25 hand-picked games to play when you're bored — all free in your browser, no download and no install, and they run on school Chromebooks or any device.
+excerpt: "Zuma Boom, Screw Puzzle Master and Aqua Paradise lead 25 unblocked mini games for school Chromebooks, a quick-hit mix you can play free between classes."
 image: https://img.gamepix.com/games/zuma-boom/cover/zuma-boom.png?w=320
 category: Mini Games
 tags:
@@ -11,7 +11,7 @@ tags:
   - mini games
 metadata:
   title: 25 Best Unblocked Mini Games for School Chromebook in 2026 | MiniGamesHub
-  description: 25 hand-picked games to play when you're bored — all free in your browser, no download and no install, and they run on school Chromebooks or any device.
+  description: "25 unblocked mini games for a school Chromebook in 2026: 2048 Cube Run, Bubble Up Endless, Match 4 and more. Instant browser play, no sign-up needed."
   # 质量审计 2026-10-11: 近重复 doorway 列表文, noindex 收敛, 权重归集到 canonical 篇
   robots:
     index: false

@@ -1,7 +1,7 @@
 ---
 publishDate: 2026-02-04T00:00:00Z
 title: 30 Best Unblocked Games for School Chromebook 2026 That Actually Work
-excerpt: 30 hand-picked games to play when you're bored — all free in your browser, no download and no install, and they run on school Chromebooks or any device.
+excerpt: "Crazy Pizza, Flip Trickster and Boxing Stars are among 30 unblocked games picked to actually run on a school Chromebook in 2026, free with no download."
 image: https://img.gamepix.com/games/crazy-pizza/cover/crazy-pizza.png?w=320
 category: Bored at School
 tags:
@@ -11,7 +11,7 @@ tags:
   - that work
 metadata:
   title: 30 Best Unblocked Games for School Chromebook 2026 That Actually Work | MiniGamesHub
-  description: 30 hand-picked games to play when you're bored — all free in your browser, no download and no install, and they run on school Chromebooks or any device.
+  description: "30 unblocked Chromebook games that actually work at school in 2026, from City Driver Destroy Car to Butterfly Matching. Instant play, nothing to install."
   # 质量审计 2026-10-11: 近重复 doorway 列表文, noindex 收敛, 权重归集到 canonical 篇
   robots:
     index: false

@@ -1,7 +1,7 @@
 ---
 publishDate: 2026-03-07T00:00:00Z
 title: 50 Best Unblocked Games for School Chromebook 2026 — Play Instantly
-excerpt: 50 hand-picked games to play when you're bored — all free in your browser, no download and no install, and they run on school Chromebooks or any device.
+excerpt: "Our biggest school list: 50 unblocked Chromebook games from Cut The Rope and Flappy Pumpkin to Zombotron Re-Boot, all free to play instantly with no download."
 image: https://img.gamepix.com/games/cut-the-rope/cover/cut-the-rope.png?w=320
 category: Bored at School
 tags:
@@ -11,7 +11,7 @@ tags:
   - instant play
 metadata:
   title: 50 Best Unblocked Games for School Chromebook 2026 — Play Instantly | MiniGamesHub
-  description: "50 unblocked games for school Chromebooks, from Cut the Rope and Flappy Pumpkin to Zombotron Re-Boot and Hook. Free, no install, playable between classes."
+  description: "50 unblocked games for school Chromebooks in 2026, including Stock Car Hero, Crazy Knife and Ninja Samurai Runner. Free instant play between classes."
 ---
 
 When you've got a few minutes to spare, MiniGamesHub has you covered with 7,300+ free HTML5 games that load instantly in your browser. Below are 50 real games from our catalog — every one embeds the actual playable title with its official cover art, so you can try it right here or open the full game page.

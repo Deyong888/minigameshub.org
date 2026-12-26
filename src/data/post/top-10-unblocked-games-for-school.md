@@ -1,7 +1,7 @@
 ---
 publishDate: 2026-05-13T00:00:00Z
 title: Top 10 Unblocked Games for School
-excerpt: 10 hand-picked games to play when you're bored — all free in your browser, no download and no install, and they run on school Chromebooks or any device.
+excerpt: "Street Ball Jam, Grow a Garden Obby and Penalty Shooters headline our top 10 unblocked games for school, all free to play in the browser with no download."
 image: https://img.gamepix.com/games/street-ball-jam/cover/street-ball-jam.png?w=320
 category: Bored at School
 tags:
@@ -11,7 +11,7 @@ tags:
   - free games
 metadata:
   title: Top 10 Unblocked Games for School | MiniGamesHub
-  description: 10 hand-picked games to play when you're bored — all free in your browser, no download and no install, and they run on school Chromebooks or any device.
+  description: "Top 10 unblocked games for school, from Knifer and Daruma Matching to Street Freekick 3D and Dash Heroes. Free instant play on a Chromebook."
 ---
 
 When you've got a few minutes to spare, MiniGamesHub has you covered with 7,300+ free HTML5 games that load instantly in your browser. Below are 10 real games from our catalog — every one embeds the actual playable title with its official cover art, so you can try it right here or open the full game page.

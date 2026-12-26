@@ -1,7 +1,7 @@
 ---
 publishDate: 2026-02-04T00:00:00Z
 title: Games to Play When Bored at School 2026 — Best Unblocked Browser Games for Chromebook (No Download)
-excerpt: 25 hand-picked games to play when you're bored — all free in your browser, no download and no install, and they run on school Chromebooks or any device.
+excerpt: "Zen Farm 2022, Penalty Kick and Just Golf headline 25 unblocked browser games for bored school days in 2026, Chromebook-ready and free with no download."
 image: https://img.gamepix.com/games/mommy-stickman-vs-huggi-waggi/cover/mommy-stickman-vs-huggi-waggi.png?w=320
 category: Bored at School
 tags:
@@ -11,7 +11,7 @@ tags:
   - school games
 metadata:
   title: Games to Play When Bored at School 2026 — Best Unblocked Browser Games for Chromebook (No Download) | MiniGamesHub
-  description: 25 hand-picked games to play when you're bored — all free in your browser, no download and no install, and they run on school Chromebooks or any device.
+  description: "25 unblocked Chromebook games for school in 2026, from Bubble Hero 3D and Slime Color to 100 Doors Escape Puzzle. Play free online, no install needed."
   # 质量审计 2026-10-11: 近重复 doorway 列表文, noindex 收敛, 权重归集到 canonical 篇
   robots:
     index: false

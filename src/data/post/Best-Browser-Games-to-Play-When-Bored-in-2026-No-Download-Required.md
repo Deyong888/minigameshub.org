@@ -1,7 +1,7 @@
 ---
 publishDate: 2026-02-04T00:00:00Z
 title: Best Browser Games to Play When Bored in 2026 (No Download Required)
-excerpt: 10 hand-picked games to play when you're bored — all free in your browser, no download and no install, and they run on school Chromebooks or any device.
+excerpt: "From two-player 12 MiniBattles to Basketball Master 2 and Extreme Drift Racing, these 2026 browser games need no download and start free right away."
 image: https://img.gamepix.com/games/12-minibattles-two-players/cover/12-minibattles-two-players.png?w=320
 category: Browser Games
 tags:
@@ -11,7 +11,7 @@ tags:
   - when bored
 metadata:
   title: Best Browser Games to Play When Bored in 2026 (No Download Required) | MiniGamesHub
-  description: 10 hand-picked games to play when you're bored — all free in your browser, no download and no install, and they run on school Chromebooks or any device.
+  description: "No download required: browser games for boredom in 2026 including Injection Invasion, Bouncing Egg and Morphit. Play free online, no account needed."
   # 质量审计 2026-10-11: 近重复 doorway 列表文, noindex 收敛, 权重归集到 canonical 篇
   robots:
     index: false

@@ -1,7 +1,7 @@
 ---
 publishDate: 2026-08-22T00:00:00Z
 title: Best Unblocked Games for School Chromebook 2026 — Play Instantly
-excerpt: 10 hand-picked games to play when you're bored — all free in your browser, no download and no install, and they run on school Chromebooks or any device.
+excerpt: "Puzzle fans, start here: Puzzle Drive, Laser Maze and Chess Master 3D headline unblocked Chromebook games for school in 2026, free to play instantly online."
 image: https://img.gamepix.com/games/puzzle-drive/cover/puzzle-drive.png?w=320
 category: Bored at School
 tags:
@@ -11,7 +11,7 @@ tags:
   - instant play
 metadata:
   title: Best Unblocked Games for School Chromebook 2026 — Play Instantly | MiniGamesHub
-  description: 10 hand-picked games to play when you're bored — all free in your browser, no download and no install, and they run on school Chromebooks or any device.
+  description: "Unblocked games for school Chromebooks in 2026 with a puzzle streak: Puzzlebot, Blocks Puzzle, Tiny Boxes and more. Free instant play, no download."
   # 质量审计 2026-10-11: 近重复 doorway 列表文, noindex 收敛, 权重归集到 canonical 篇
   robots:
     index: false

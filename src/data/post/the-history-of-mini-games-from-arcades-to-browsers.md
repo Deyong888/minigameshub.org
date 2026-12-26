@@ -1,7 +1,7 @@
 ---
 publishDate: 2026-03-07T00:00:00Z
 title: The History of Mini Games — From Arcades to Browsers
-excerpt: 8 hand-picked games to play when you're bored — all free in your browser, no download and no install, and they run on school Chromebooks or any device.
+excerpt: "From arcade cabinets to browser tabs, trace how mini games evolved, then play the lineage yourself with Breakit, Alien Blocks and Brick Breaker Classic."
 image: https://img.gamepix.com/games/water-sort-color-sort-puzzle/cover/water-sort-color-sort-puzzle.png?w=320
 category: Mini Games
 tags:
@@ -11,7 +11,7 @@ tags:
   - browser games
 metadata:
   title: The History of Mini Games — From Arcades to Browsers | MiniGamesHub
-  description: "From arcade cabinets to browser tabs: how mini games evolved, plus 8 playable classics — Breakit, Brick Breaker, Alien Blocks and more. Free, no download."
+  description: "The history of mini games from arcades to browsers, plus playable classics like Cartoon Bricks, Alien Blocks and Jumper Bot. Free, with no download."
 ---
 
 When you've got a few minutes to spare, MiniGamesHub has you covered with 7,300+ free HTML5 games that load instantly in your browser. Below are 8 real games from our catalog — every one embeds the actual playable title with its official cover art, so you can try it right here or open the full game page.

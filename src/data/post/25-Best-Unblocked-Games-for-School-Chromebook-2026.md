@@ -1,7 +1,7 @@
 ---
 publishDate: 2026-08-22T00:00:00Z
 title: 25 Best Unblocked Games for School Chromebook 2026
-excerpt: 25 hand-picked games to play when you're bored — all free in your browser, no download and no install, and they run on school Chromebooks or any device.
+excerpt: "Exit Puzzle, Jewel Duel and Klondike Solitaire give this 25-game unblocked list a puzzle-and-cards slant, all free to run on a school Chromebook in 2026."
 image: https://img.gamepix.com/games/exit-puzzle/cover/exit-puzzle.png?w=320
 category: Bored at School
 tags:
@@ -11,7 +11,7 @@ tags:
   - free games
 metadata:
   title: 25 Best Unblocked Games for School Chromebook 2026 | MiniGamesHub
-  description: "25 unblocked games that actually run on a school Chromebook — Exit Puzzle, Jewel Duel, Knife Smash, Pac vs Ghosts and more. Free, instant play, no downloads."
+  description: "25 unblocked games for school Chromebook in 2026, from Knife Smash and Pac vs Ghosts 2024 to Superbike Hero. Play free in your browser, no downloads."
   # 质量审计 2026-10-11: 近重复 doorway 列表文, noindex 收敛, 权重归集到 canonical 篇
   robots:
     index: false

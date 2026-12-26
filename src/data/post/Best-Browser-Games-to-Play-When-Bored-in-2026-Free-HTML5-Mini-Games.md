@@ -1,7 +1,7 @@
 ---
 publishDate: 2026-08-22T00:00:00Z
 title: Best Browser Games to Play When Bored in 2026 — Free HTML5 Mini Games
-excerpt: 10 hand-picked games to play when you're bored — all free in your browser, no download and no install, and they run on school Chromebooks or any device.
+excerpt: "Swatch Swap, Break the Candy and Shoe Race headline a free HTML5 mini-game selection for 2026 that loads in your browser the moment boredom hits, no install."
 image: https://img.gamepix.com/games/swatch-swap-blocks-puzzle/cover/swatch-swap-blocks-puzzle.png?w=320
 category: Mini Games
 tags:
@@ -11,7 +11,7 @@ tags:
   - free games
 metadata:
   title: Best Browser Games to Play When Bored in 2026 — Free HTML5 Mini Games | MiniGamesHub
-  description: 10 hand-picked games to play when you're bored — all free in your browser, no download and no install, and they run on school Chromebooks or any device.
+  description: "Free HTML5 mini games to play when bored in 2026, including Andys Factory, Fish Love and Asteroids Survival. Instant browser play with no sign-up."
   # 质量审计 2026-10-11: 近重复 doorway 列表文, noindex 收敛, 权重归集到 canonical 篇
   robots:
     index: false

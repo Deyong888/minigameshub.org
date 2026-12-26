@@ -1,7 +1,7 @@
 ---
 publishDate: 2026-05-13T00:00:00Z
 title: Best Browser Games 2026 — Play Instantly When Bored
-excerpt: 10 hand-picked games to play when you're bored — all free in your browser, no download and no install, and they run on school Chromebooks or any device.
+excerpt: "Hue Stack, Merge Dragons and Asteroids Survival show the range of this 2026 browser roundup: quick puzzles, merging and arcade survival, all free to start."
 image: https://img.gamepix.com/games/hue-stack/cover/hue-stack.png?w=320
 category: Browser Games
 tags:
@@ -11,7 +11,7 @@ tags:
   - when bored
 metadata:
   title: Best Browser Games 2026 — Play Instantly When Bored | MiniGamesHub
-  description: "Our 10 best browser games of 2026: Hue Stack, Merge Dragons, Skeleton Knight, Asteroids Survival and more. Hand-picked, free, and playable in seconds."
+  description: "The best browser games of 2026 for bored moments, including Hook, Skeleton Knight and Fortress of the Wizard. Play instantly, free, with no download."
   # 质量审计 2026-10-11: 近重复 doorway 列表文, noindex 收敛, 权重归集到 canonical 篇
   robots:
     index: false

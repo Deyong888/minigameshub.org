@@ -1,7 +1,7 @@
 ---
 publishDate: 2026-08-22T00:00:00Z
 title: Top Unblocked Games 2026 — Play Free on School Chromebooks
-excerpt: 10 hand-picked games to play when you're bored — all free in your browser, no download and no install, and they run on school Chromebooks or any device.
+excerpt: "Spear Toss Challenge, Basketball Master and Mob Control headline top unblocked games to play free on school Chromebooks in 2026, instant in your browser."
 image: https://img.gamepix.com/games/spear-toss-challenge/cover/spear-toss-challenge.png?w=320
 category: Bored at School
 tags:
@@ -11,7 +11,7 @@ tags:
   - free games
 metadata:
   title: Top Unblocked Games 2026 — Play Free on School Chromebooks | MiniGamesHub
-  description: 10 hand-picked games to play when you're bored — all free in your browser, no download and no install, and they run on school Chromebooks or any device.
+  description: "Play top unblocked games free on a school Chromebook in 2026: Daruma Matching, Car Crash Test, Chess Master 3D and more, with no download required."
   # 质量审计 2026-10-11: 近重复 doorway 列表文, noindex 收敛, 权重归集到 canonical 篇
   robots:
     index: false

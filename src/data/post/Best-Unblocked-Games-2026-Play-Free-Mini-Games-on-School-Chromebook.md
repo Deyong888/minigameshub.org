@@ -1,7 +1,7 @@
 ---
 publishDate: 2026-07-19T00:00:00Z
 title: Best Unblocked Games 2026 — Play Free Mini Games on School Chromebook
-excerpt: 10 hand-picked games to play when you're bored — all free in your browser, no download and no install, and they run on school Chromebooks or any device.
+excerpt: "Cute Elements, Cut The Rope and Happy Fruit Game keep this unblocked mini-game list light and Chromebook-friendly for school in 2026, free with no install."
 image: https://img.gamepix.com/games/cute-elements-fun-elementals/cover/cute-elements-fun-elementals.png?w=320
 category: Mini Games
 tags:
@@ -11,7 +11,7 @@ tags:
   - free games
 metadata:
   title: Best Unblocked Games 2026 — Play Free Mini Games on School Chromebook | MiniGamesHub
-  description: 10 hand-picked games to play when you're bored — all free in your browser, no download and no install, and they run on school Chromebooks or any device.
+  description: "Free unblocked mini games for a school Chromebook in 2026, including Collect the Gift, CookieNyan and Merge and Blast 2048. Instant play, no sign-up."
   # 质量审计 2026-10-11: 近重复 doorway 列表文, noindex 收敛, 权重归集到 canonical 篇
   robots:
     index: false

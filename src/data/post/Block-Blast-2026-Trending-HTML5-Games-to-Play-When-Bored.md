@@ -1,7 +1,7 @@
 ---
 publishDate: 2026-01-01T00:00:00Z
 title: Block Blast 2026 — Trending HTML5 Games to Play When Bored
-excerpt: 10 hand-picked games to play when you're bored — all free in your browser, no download and no install, and they run on school Chromebooks or any device.
+excerpt: "If Block Blast has you hooked on block puzzles, try Boing Bang, Drop N Merge and Block 2048 next: trending HTML5 alternatives for bored moments in 2026."
 image: https://img.gamepix.com/games/boing-bang/cover/boing-bang.png?w=320
 category: Puzzle Games
 tags:
@@ -11,7 +11,7 @@ tags:
   - trending games
 metadata:
   title: Block Blast 2026 — Trending HTML5 Games to Play When Bored | MiniGamesHub
-  description: "Love Block Blast? Try these 10 trending HTML5 games instead — Boing Bang, Drop N Merge, Block 2048, Counter Craft Zombies and more. Free, no download."
+  description: "Love Block Blast? These trending HTML5 games for 2026 include Falling Blocks 2048, Super Chains and Counter Craft Zombies. Free, with no download."
   # 质量审计 2026-10-11: 近重复 doorway 列表文, noindex 收敛, 权重归集到 canonical 篇
   robots:
     index: false

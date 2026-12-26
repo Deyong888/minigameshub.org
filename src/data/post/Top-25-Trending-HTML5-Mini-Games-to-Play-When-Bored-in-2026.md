@@ -1,7 +1,7 @@
 ---
 publishDate: 2026-04-10T00:00:00Z
 title: Top 25 Trending HTML5 Mini Games to Play When Bored in 2026
-excerpt: 25 hand-picked games to play when you're bored — all free in your browser, no download and no install, and they run on school Chromebooks or any device.
+excerpt: "Ice Ball Run, Karate King and Grow a Garden Obby lead 25 trending HTML5 mini games for bored moments in 2026, each free to start in your browser instantly."
 image: https://img.gamepix.com/games/ice-ball-run/cover/ice-ball-run.png?w=320
 category: Mini Games
 tags:
@@ -11,7 +11,7 @@ tags:
   - when bored
 metadata:
   title: Top 25 Trending HTML5 Mini Games to Play When Bored in 2026 | MiniGamesHub
-  description: "The 25 HTML5 mini games players keep coming back to in 2026 — Ice Ball Run, Karate King, Grow a Garden Obby, Magic Finger 3D and more. Free in your browser."
+  description: "25 trending HTML5 mini games for 2026, from Magic Finger 3D and Car Parking Puzzle to Zen Farm 2022. Play free when bored, no download or sign-up."
   # 质量审计 2026-10-11: 近重复 doorway 列表文, noindex 收敛, 权重归集到 canonical 篇
   robots:
     index: false

@@ -1,7 +1,7 @@
 ---
 publishDate: 2026-06-16T00:00:00Z
 title: Best Browser Games 2026 — Top Mini Games to Play When Bored
-excerpt: 10 hand-picked games to play when you're bored — all free in your browser, no download and no install, and they run on school Chromebooks or any device.
+excerpt: "A gentler set of mini games for 2026: Slide Ball Puzzle, Art Puzzle and Grass Cutting Puzzle offer calm, bite-size browser play whenever boredom strikes."
 image: https://img.gamepix.com/games/your-past/cover/your-past.png?w=320
 category: Mini Games
 tags:
@@ -11,7 +11,7 @@ tags:
   - when bored
 metadata:
   title: Best Browser Games 2026 — Top Mini Games to Play When Bored | MiniGamesHub
-  description: 10 hand-picked games to play when you're bored — all free in your browser, no download and no install, and they run on school Chromebooks or any device.
+  description: "Top mini browser games to play when bored in 2026, from Car Escape Traffic Puzzle to Rope Color Sort 3D. Free, instant and no download needed."
   # 质量审计 2026-10-11: 近重复 doorway 列表文, noindex 收敛, 权重归集到 canonical 篇
   robots:
     index: false

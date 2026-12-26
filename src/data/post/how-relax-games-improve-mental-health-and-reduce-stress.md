@@ -1,7 +1,7 @@
 ---
 publishDate: 2026-02-04T00:00:00Z
 title: Best Relaxing Browser Games to Unwind in 2026
-excerpt: 8 hand-picked games to play when you're bored — all free in your browser, no download and no install, and they run on school Chromebooks or any device.
+excerpt: "Paint Sponges Puzzle, Animals Merge and Frozen Sam set the pace for relaxing browser games to unwind with in 2026: gentle, free and easy to dip into."
 image: https://img.gamepix.com/games/paint-sponges/cover/paint-sponges.png?w=320
 category: Relax Games
 tags:
@@ -11,7 +11,7 @@ tags:
   - casual games
 metadata:
   title: Best Relaxing Browser Games to Unwind in 2026 | MiniGamesHub
-  description: "8 relaxing browser games that actually calm you down — Paint Sponges, GreenBal, Animals Merge, Frozen Sam and more. Free, gentle, and playable in minutes."
+  description: "Relaxing browser games to unwind in 2026, including GreenBal, Colors Pins and Snail Clicker. Free, gentle mini games you can play in a quiet minute."
 ---
 
 When you've got a few minutes to spare, MiniGamesHub has you covered with 7,300+ free HTML5 games that load instantly in your browser. Below are 8 real games from our catalog — every one embeds the actual playable title with its official cover art, so you can try it right here or open the full game page.
