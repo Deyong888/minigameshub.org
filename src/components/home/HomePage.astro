@@ -699,14 +699,17 @@ const faqJsonLd = {
   <script is:inline type="application/ld+json" set:html={JSON.stringify(faqJsonLd)} />
 
   <script>
-    // 2.0 batch 4 — Continue Playing: render the most recently *played* games
-    // from the same history store My Games reads (localStorage `boredgames:state`,
-    // slug list, capped at 20 by the writers). The section stays hidden until
-    // at least one history game resolves, so first-time visitors never see an
-    // empty shell. View-transition safe: immediate init + astro:page-load +
-    // dataset guard. Cards reuse the GameCard markup/classes (article.game-card,
+    // Continue Playing: render the most recently *played* games from the
+    // unified history store My Games reads (localStorage `boredgames:state`,
+    // slug list, capped at 20 by the writers). Phase 2:旧键 bg_history /
+    // bg_favorites 有数据时先迁移合并再渲染——此前预渲染游戏页的游玩只进
+    // 旧键,这里看不到。The section stays hidden until at least one history
+    // game resolves, so first-time visitors never see an empty shell.
+    // View-transition safe: immediate init + astro:page-load + dataset guard.
+    // Cards reuse the GameCard markup/classes (article.game-card,
     // aspect-[4/3] thumb, Play Now hover overlay); game URLs follow the same
     // locale rule as GameCard (es/zh localized, de/pt fall back to /game/...).
+    import { hasPendingLegacyMigration, migrateLegacyGameStorage, readGameState } from '~/stores/gameState';
     interface ContinueGame {
       id: string;
       slug: string;
@@ -780,22 +783,23 @@ const faqJsonLd = {
       section.dataset.cpInit = '1';
       const grid = document.getElementById('continue-playing-grid');
       if (!grid) return;
-      let slugs: string[] = [];
-      try {
-        const state = JSON.parse(localStorage.getItem('boredgames:state') || '{}');
-        slugs = Array.isArray(state.history) ? state.history : [];
-      } catch {
-        slugs = [];
-      }
-      if (!slugs.length) return;
+      const snapshot = readGameState();
+      // 统一键无历史但旧键有数据时也要拉索引迁移,否则旧游玩永远不露面
+      if (!snapshot.history.length && !hasPendingLegacyMigration()) return;
       const lang = section.dataset.lang || 'en';
       fetch('/api/games.json')
         .then((res) => (res.ok ? res.json() : []))
         .then((all: ContinueGame[]) => {
-          const bySlug = new Map(all.map((g) => [g.slug, g]));
+          const slugs = migrateLegacyGameStorage(all, snapshot).history;
+          // slug 为主、id 兜底(迁移保留的未解析条目按 id 也能对上)
+          const byKey = new Map<string, ContinueGame>();
+          for (const g of all) {
+            byKey.set(g.slug, g);
+            byKey.set(String(g.id), g);
+          }
           const games = slugs
             .slice(0, 6)
-            .map((s) => bySlug.get(s))
+            .map((s) => byKey.get(s))
             .filter((g): g is ContinueGame => Boolean(g));
           if (!games.length) return;
           const frag = document.createDocumentFragment();

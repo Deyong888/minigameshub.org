@@ -1,0 +1,85 @@
+---
+import { categoryPageHref, categoryPageLabel, getPaginationItems } from '~/utils/categoryPagination';
+
+// 游戏分类分页导航:真实 <a href> 可爬取(深页游戏靠此发现),
+// 上一页/下一页 + 窗口化页码。纯静态渲染,无内联脚本,
+// 故不涉及 Astro view transitions 的初始化/guard 问题。
+export interface Props {
+  /** 分类根路径,如 /category/arcade 或 /es/category/arcade(无尾斜杠)。 */
+  basePath: string;
+  currentPage: number;
+  lastPage: number;
+  lang?: string;
+}
+
+const { basePath, currentPage, lastPage, lang = 'en' } = Astro.props;
+
+const NAV_LABELS: Record<string, { nav: string; prev: string; next: string }> = {
+  en: { nav: 'Category pages', prev: 'Previous', next: 'Next' },
+  es: { nav: 'Páginas de la categoría', prev: 'Anterior', next: 'Siguiente' },
+  zh: { nav: '分类分页', prev: '上一页', next: '下一页' },
+  de: { nav: 'Kategorieseiten', prev: 'Zurück', next: 'Weiter' },
+  pt: { nav: 'Páginas da categoria', prev: 'Anterior', next: 'Próxima' },
+};
+const labels = NAV_LABELS[lang] ?? NAV_LABELS.en;
+const items = getPaginationItems(currentPage, lastPage);
+
+const linkClass =
+  'inline-flex items-center justify-center min-w-10 h-10 px-3 rounded-full border border-gray-300 dark:border-slate-600 text-sm font-medium hover:bg-primary hover:text-white hover:border-primary transition-colors';
+const currentClass =
+  'inline-flex items-center justify-center min-w-10 h-10 px-3 rounded-full bg-primary text-white text-sm font-semibold';
+const disabledClass =
+  'inline-flex items-center justify-center min-w-10 h-10 px-3 rounded-full border border-gray-200 dark:border-slate-700 text-sm text-gray-400 dark:text-slate-500';
+---
+
+{
+  lastPage > 1 && (
+    <nav aria-label={labels.nav} class="mt-10">
+      <ul class="flex flex-wrap items-center justify-center gap-2">
+        <li>
+          {currentPage > 1 ? (
+            <a href={categoryPageHref(basePath, currentPage - 1)} rel="prev" class={linkClass}>
+              ← {labels.prev}
+            </a>
+          ) : (
+            <span aria-disabled="true" class={disabledClass}>
+              ← {labels.prev}
+            </span>
+          )}
+        </li>
+        {items.map((item) =>
+          item === 'ellipsis' ? (
+            <li>
+              <span aria-hidden="true" class="px-1 text-gray-400 dark:text-slate-500">
+                …
+              </span>
+            </li>
+          ) : (
+            <li>
+              {item === currentPage ? (
+                <span aria-current="page" aria-label={categoryPageLabel(lang, item)} class={currentClass}>
+                  {item}
+                </span>
+              ) : (
+                <a href={categoryPageHref(basePath, item)} aria-label={categoryPageLabel(lang, item)} class={linkClass}>
+                  {item}
+                </a>
+              )}
+            </li>
+          )
+        )}
+        <li>
+          {currentPage < lastPage ? (
+            <a href={categoryPageHref(basePath, currentPage + 1)} rel="next" class={linkClass}>
+              {labels.next} →
+            </a>
+          ) : (
+            <span aria-disabled="true" class={disabledClass}>
+              {labels.next} →
+            </span>
+          )}
+        </li>
+      </ul>
+    </nav>
+  )
+}

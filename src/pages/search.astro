@@ -23,7 +23,13 @@ const popularGames = (() => {
   return out;
 })();
 
-const popularCategories = getUniqueCategories().slice(0, 10);
+// 热门分类按真实游戏数排序(此前取 feed 出现顺序前 10,并非热门);
+// slug 变换与 category/[slug].astro 的 getStaticPaths 一致,链接必达真实分类页。
+const categoryCounts = new Map<string, number>();
+for (const g of allGames) categoryCounts.set(g.category, (categoryCounts.get(g.category) || 0) + 1);
+const popularCategories = getUniqueCategories()
+  .sort((a, b) => (categoryCounts.get(b) || 0) - (categoryCounts.get(a) || 0) || a.localeCompare(b))
+  .slice(0, 10);
 const categorySlug = (c: string) => c.toLowerCase().replace(/\s+/g, '-');
 ---
 
@@ -100,61 +106,58 @@ const categorySlug = (c: string) => c.toLowerCase().replace(/\s+/g, '-');
 </Layout>
 
 <script is:inline>
+  // Phase 2 搜索增强:标题精确/前缀 > 标题包含 > category/tags > description
+  // 相关性排序,多词查询每词都须命中某字段,结果上限 60。索引走搜索专用
+  // /api/search-index.json(tags + 截断 description),focus/输入/?q= 时才
+  // 懒加载,首屏不阻塞;/api/games.json 保持轻量给首页与 My Games。
+  // View transitions:立即初始化 + astro:page-load + dataset guard 防重复绑定;
+  // 索引 promise 缓存在 window 上,切页回来不重复下载。
   (function () {
-    var input = document.getElementById('search-input');
-    var form = document.getElementById('search-form');
-    var statusEl = document.getElementById('search-status');
-    var resultsWrap = document.getElementById('search-results-wrap');
-    var resultsEl = document.getElementById('search-results');
-    var emptyEl = document.getElementById('search-empty');
-    var emptyText = document.getElementById('search-empty-text');
-    var popularSection = document.getElementById('popular-section');
-    if (!input || !resultsEl || !resultsWrap) return;
-
-    var indexCache = null;
-    var indexPromise = null;
-    var debounceTimer = null;
+    const RESULT_LIMIT = 60;
 
     function loadIndex() {
-      if (indexCache) return Promise.resolve(indexCache);
-      if (!indexPromise) {
-        // 2.0 batch 7: search only needs id/slug/title/category/thumbnail,
-        // all present in the light index — no longer downloads the 3.57MB
-        // full index (its description/orientation fields are shell-only).
-        indexPromise = fetch('/api/games.json')
-          .then(function (res) {
-            if (!res.ok) throw new Error('Failed to load game index');
+      if (!window.__mghSearchIndexPromise) {
+        window.__mghSearchIndexPromise = fetch('/api/search-index.json')
+          .then((res) => {
+            if (!res.ok) throw new Error('Failed to load search index');
             return res.json();
           })
-          .then(function (data) {
-            indexCache = Array.isArray(data) ? data : [];
-            return indexCache;
+          .then((data) => {
+            const games = Array.isArray(data) ? data : [];
+            // 预计算小写检索字段,输入时逐字扫描 8k+ 款不重复 toLowerCase
+            for (const g of games) {
+              g._title = (g.title || '').toLowerCase();
+              g._slug = (g.slug || '').toLowerCase().replace(/-/g, ' ');
+              g._tags = [g.category || ''].concat(g.tags || []).join(' ').toLowerCase();
+              g._desc = (g.desc || '').toLowerCase();
+            }
+            return games;
           })
-          .catch(function () {
-            indexPromise = null;
+          .catch(() => {
+            window.__mghSearchIndexPromise = null;
             return [];
           });
       }
-      return indexPromise;
+      return window.__mghSearchIndexPromise;
     }
 
     function createCard(game) {
-      var article = document.createElement('article');
+      const article = document.createElement('article');
       article.className = 'game-card group';
       article.setAttribute('data-game-id', String(game.id));
       article.setAttribute('data-category', String(game.category || ''));
 
-      var link = document.createElement('a');
+      const link = document.createElement('a');
       link.href = '/game/' + game.id + '-' + game.slug;
       link.className = 'block relative overflow-hidden rounded-xl bg-gray-800 transition-transform hover:scale-105';
 
-      var thumbWrap = document.createElement('div');
+      const thumbWrap = document.createElement('div');
       thumbWrap.className = 'aspect-[4/3] relative overflow-hidden';
-      var img = document.createElement('img');
+      const img = document.createElement('img');
       img.src = game.thumbnail || '';
-      // 2.0 batch 7: GamePix ignores ?format=webp (curl-verified: always
-      // returns JPEG), so no WebP here; use the CDN's working ?w= widths
-      // for a 1x/2x srcset instead (same chain as GameCard).
+      // GamePix ignores ?format=webp (curl-verified: always returns JPEG),
+      // so no WebP here; use the CDN's working ?w= widths for a 1x/2x
+      // srcset instead (same chain as GameCard).
       if (game.thumbnail && game.thumbnail.indexOf('img.gamepix.com') !== -1) {
         try {
           const u1 = new URL(game.thumbnail);
@@ -176,15 +179,15 @@ const categorySlug = (c: string) => c.toLowerCase().replace(/\s+/g, '-');
       thumbWrap.appendChild(img);
       link.appendChild(thumbWrap);
 
-      var info = document.createElement('div');
+      const info = document.createElement('div');
       info.className = 'p-3';
-      var h3 = document.createElement('h3');
+      const h3 = document.createElement('h3');
       h3.className = 'text-white font-semibold truncate group-hover:text-green-400 transition-colors';
       h3.textContent = game.title || '';
       info.appendChild(h3);
-      var meta = document.createElement('div');
+      const meta = document.createElement('div');
       meta.className = 'flex items-center justify-between mt-2 text-sm text-gray-400';
-      var cat = document.createElement('span');
+      const cat = document.createElement('span');
       cat.className = 'capitalize';
       cat.textContent = game.category || '';
       meta.appendChild(cat);
@@ -195,80 +198,123 @@ const categorySlug = (c: string) => c.toLowerCase().replace(/\s+/g, '-');
       return article;
     }
 
-    function render(query, games) {
-      resultsEl.textContent = '';
-      if (!games.length) {
-        resultsWrap.classList.remove('hidden');
-        popularSection && popularSection.classList.add('hidden');
-        emptyEl && emptyEl.classList.remove('hidden');
-        if (emptyText) emptyText.textContent = 'No games found for \u201c' + query + '\u201d';
-        if (statusEl) statusEl.textContent = '';
-        return;
-      }
-      emptyEl && emptyEl.classList.add('hidden');
-      resultsWrap.classList.remove('hidden');
-      popularSection && popularSection.classList.add('hidden');
-      var frag = document.createDocumentFragment();
-      games.forEach(function (g) {
-        frag.appendChild(createCard(g));
-      });
-      resultsEl.appendChild(frag);
-      if (statusEl) {
-        statusEl.textContent = games.length + (games.length === 1 ? ' game found for \u201c' : ' games found for \u201c') + query + '\u201d';
-      }
+    // 单词命中档位:0 标题精确(整查) 1 标题前缀 2 标题/slug 包含
+    // 3 category/tags 4 description;-1 未命中
+    function tokenTier(game, token) {
+      if (game._title.indexOf(token) === 0) return 1;
+      if (game._title.indexOf(token) !== -1 || game._slug.indexOf(token) !== -1) return 2;
+      if (game._tags.indexOf(token) !== -1) return 3;
+      if (game._desc.indexOf(token) !== -1) return 4;
+      return -1;
     }
 
-    function runSearch(raw) {
-      var query = (raw || '').trim();
-      if (!query) {
-        resultsWrap.classList.add('hidden');
-        popularSection && popularSection.classList.remove('hidden');
-        if (statusEl) statusEl.textContent = '';
-        return;
-      }
-      if (statusEl) statusEl.textContent = 'Searching…';
-      loadIndex().then(function (all) {
-        var q = query.toLowerCase();
-        var scored = [];
-        for (var i = 0; i < all.length; i++) {
-          var g = all[i];
-          var title = (g.title || '').toLowerCase();
-          var cat = (g.category || '').toLowerCase();
-          var score = -1;
-          if (title.indexOf(q) === 0) score = 0;
-          else if (title.indexOf(q) !== -1) score = 1;
-          else if (cat.indexOf(q) !== -1) score = 2;
-          if (score >= 0) scored.push({ game: g, score: score });
+    function searchGames(all, query) {
+      const q = query.toLowerCase();
+      const tokens = q.split(/\s+/).filter(Boolean);
+      const scored = [];
+      for (const g of all) {
+        let sum = 0;
+        let max = 0;
+        let matched = true;
+        for (const token of tokens) {
+          const tier = tokenTier(g, token);
+          if (tier < 0) {
+            matched = false;
+            break;
+          }
+          sum += tier;
+          if (tier > max) max = tier;
         }
-        scored.sort(function (a, b) {
-          if (a.score !== b.score) return a.score - b.score;
-          return String(a.game.title).localeCompare(String(b.game.title));
+        if (matched) scored.push({ game: g, exact: g._title === q ? 0 : 1, sum: sum, max: max });
+      }
+      scored.sort((a, b) => {
+        if (a.exact !== b.exact) return a.exact - b.exact;
+        if (a.sum !== b.sum) return a.sum - b.sum;
+        if (a.max !== b.max) return a.max - b.max;
+        return String(a.game.title).localeCompare(String(b.game.title));
+      });
+      return scored;
+    }
+
+    function initSearch() {
+      const input = document.getElementById('search-input');
+      const form = document.getElementById('search-form');
+      const statusEl = document.getElementById('search-status');
+      const resultsWrap = document.getElementById('search-results-wrap');
+      const resultsEl = document.getElementById('search-results');
+      const emptyEl = document.getElementById('search-empty');
+      const emptyText = document.getElementById('search-empty-text');
+      const popularSection = document.getElementById('popular-section');
+      if (!input || !resultsEl || !resultsWrap || input.dataset.searchInit) return;
+      input.dataset.searchInit = '1';
+
+      let debounceTimer = null;
+      let searchSeq = 0;
+
+      function render(query, scored) {
+        const shown = scored.slice(0, RESULT_LIMIT);
+        resultsEl.textContent = '';
+        resultsWrap.classList.remove('hidden');
+        if (popularSection) popularSection.classList.add('hidden');
+        if (!shown.length) {
+          if (emptyEl) emptyEl.classList.remove('hidden');
+          if (emptyText) emptyText.textContent = 'No games found for \u201c' + query + '\u201d';
+          if (statusEl) statusEl.textContent = '';
+          return;
+        }
+        if (emptyEl) emptyEl.classList.add('hidden');
+        const frag = document.createDocumentFragment();
+        for (const s of shown) frag.appendChild(createCard(s.game));
+        resultsEl.appendChild(frag);
+        if (statusEl) {
+          const total = scored.length;
+          statusEl.textContent =
+            (total > shown.length
+              ? 'Showing top ' + shown.length + ' of ' + total + ' games for \u201c'
+              : total + (total === 1 ? ' game found for \u201c' : ' games found for \u201c')) +
+            query +
+            '\u201d';
+        }
+      }
+
+      function runSearch(raw) {
+        const query = (raw || '').trim();
+        const seq = ++searchSeq;
+        if (!query) {
+          resultsWrap.classList.add('hidden');
+          if (popularSection) popularSection.classList.remove('hidden');
+          if (statusEl) statusEl.textContent = '';
+          return;
+        }
+        if (statusEl) statusEl.textContent = 'Searching…';
+        loadIndex().then((all) => {
+          if (seq !== searchSeq) return; // 已有更新的查询,丢弃过期结果
+          render(query, searchGames(all, query));
         });
-        render(query, scored.slice(0, 60).map(function (s) { return s.game; }));
+      }
+
+      const initialQ = new URLSearchParams(window.location.search).get('q') || '';
+      if (initialQ) {
+        input.value = initialQ;
+        runSearch(initialQ);
+      }
+
+      input.addEventListener('focus', () => {
+        loadIndex();
       });
+      input.addEventListener('input', () => {
+        clearTimeout(debounceTimer);
+        debounceTimer = setTimeout(() => runSearch(input.value), 150);
+      });
+      if (form) {
+        form.addEventListener('submit', (e) => {
+          e.preventDefault();
+          runSearch(input.value);
+        });
+      }
     }
 
-    var params = new URLSearchParams(window.location.search);
-    var initialQ = params.get('q') || '';
-    if (initialQ) {
-      input.value = initialQ;
-      runSearch(initialQ);
-    }
-
-    input.addEventListener('focus', function () {
-      loadIndex();
-    });
-    input.addEventListener('input', function () {
-      clearTimeout(debounceTimer);
-      debounceTimer = setTimeout(function () {
-        runSearch(input.value);
-      }, 150);
-    });
-    if (form) {
-      form.addEventListener('submit', function (e) {
-        e.preventDefault();
-        runSearch(input.value);
-      });
-    }
+    initSearch();
+    document.addEventListener('astro:page-load', initSearch);
   })();
 </script>

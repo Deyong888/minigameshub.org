@@ -6,22 +6,13 @@ import { newGames } from '~/data/games';
 const PAGE_SIZE = 96;
 const games = newGames.slice(0, PAGE_SIZE);
 const totalNew = newGames.length;
-// 2.0 batch 4: Load more — embed the next newest games as a JSON island
-// (same mechanism as the category pages) and append 96 per click.
-// Capped at 960 shown: 966 games were published within the last 365 days,
-// so 960 covers ~1 year of "new" games; older titles stay reachable via
-// search and categories. Embedding all 7,285 would bloat the HTML by ~1MB.
+// Load more:首批 96 款 SSR(无 JS 也可见),续批数据在
+// /api/new-games.json(Phase 2 起拆出内嵌 JSON 岛,约省 164KB raw /
+// 32KB gzip 页面体积),首次点击时才 fetch,每点追加 96 款。
+// 上限 960 款约覆盖一年内上新,更早的走搜索与分类。
+// 切片口径须与 src/pages/api/new-games.json.ts 一致。
 const LOAD_MORE_TOTAL = 960;
-const remainingGames = newGames.slice(PAGE_SIZE, LOAD_MORE_TOTAL);
-const remainingDataJson = JSON.stringify(
-  remainingGames.map((g) => ({
-    id: g.id,
-    slug: g.slug,
-    title: g.title,
-    category: g.category,
-    thumbnail: g.thumbnail,
-  }))
-).replace(/</g, '\\u003c');
+const remainingCount = Math.max(0, Math.min(newGames.length, LOAD_MORE_TOTAL) - PAGE_SIZE);
 
 const metadata = {
   title: 'New Games - Freshly Added Free Online Games',
@@ -115,44 +106,53 @@ const schema = {
     </div>
 
     {
-      remainingGames.length > 0 && (
-        <>
-          <script type="application/json" id="new-games-data" set:html={remainingDataJson} />
-          <div class="text-center mt-8">
-            <button
-              id="load-more-new-games"
-              type="button"
-              class="rounded-full bg-primary hover:bg-primary/90 text-white font-semibold px-8 py-3 transition-colors"
-            >
-              Load more games ({remainingGames.length} more)
-            </button>
-          </div>
-        </>
+      remainingCount > 0 && (
+        <div class="text-center mt-8">
+          <button
+            id="load-more-new-games"
+            type="button"
+            data-remaining={remainingCount}
+            class="rounded-full bg-primary hover:bg-primary/90 text-white font-semibold px-8 py-3 transition-colors disabled:opacity-60"
+          >
+            Load more games ({remainingCount} more)
+          </button>
+        </div>
       )
     }
   </section>
 
   <script is:inline>
-    // 2.0 batch 4: Load more for /new-games (same mechanism as the category
-    // pages: JSON island + append 96 per click). Immediate init +
-    // astro:page-load listener + dataset guard (view-transition safe).
+    // Load more for /new-games:首批 96 款 SSR,续批在 /api/new-games.json,
+    // 首次点击才 fetch(Phase 2 拆 JSON 岛),之后每点追加 96 款。
+    // Immediate init + astro:page-load listener + dataset guard
+    // (view-transition safe);fetch 结果缓存在 window 上,切页回来不重拉。
     (function () {
+      function loadRemaining() {
+        if (!window.__mghNewGamesPromise) {
+          window.__mghNewGamesPromise = fetch('/api/new-games.json')
+            .then((res) => {
+              if (!res.ok) throw new Error('Failed to load more games');
+              return res.json();
+            })
+            .then((data) => (Array.isArray(data) ? data : []))
+            .catch((err) => {
+              window.__mghNewGamesPromise = null;
+              throw err;
+            });
+        }
+        return window.__mghNewGamesPromise;
+      }
       function initNewGamesLoadMore() {
         const btn = document.getElementById('load-more-new-games');
-        const dataEl = document.getElementById('new-games-data');
         const countEl = document.getElementById('new-games-count');
-        if (!btn || !dataEl || btn.dataset.loadMoreInit) return;
+        if (!btn || btn.dataset.loadMoreInit) return;
         btn.dataset.loadMoreInit = '1';
-        let remaining = [];
-        try {
-          remaining = JSON.parse(dataEl.textContent || '[]');
-        } catch {
-          return;
-        }
-        if (!remaining.length) {
+        const remainingTotal = Number(btn.dataset.remaining || 0);
+        if (!remainingTotal) {
           btn.style.display = 'none';
           return;
         }
+        let remaining = null;
         function findGrid() {
           const wrap = document.getElementById('new-games-grid-wrap');
           const scope = wrap || document;
@@ -219,12 +219,12 @@ const schema = {
           return article;
         }
         let shown = 96;
-        const total = countEl && countEl.dataset.total ? Number(countEl.dataset.total) : shown + remaining.length;
+        const total = countEl && countEl.dataset.total ? Number(countEl.dataset.total) : shown + remainingTotal;
         const BATCH = 96;
         let offset = 0;
-        function loadMore() {
+        function appendBatch() {
           const grid = findGrid();
-          if (!grid) return;
+          if (!grid || !remaining) return;
           const batch = remaining.slice(offset, offset + BATCH);
           offset += batch.length;
           shown += batch.length;
@@ -241,6 +241,29 @@ const schema = {
           } else {
             btn.textContent = 'Load more games (' + (remaining.length - offset) + ' more)';
           }
+        }
+        function loadMore() {
+          if (remaining) {
+            appendBatch();
+            return;
+          }
+          // 首次点击才拉续批数据;拉取中禁用防连点,失败恢复按钮可重试
+          btn.disabled = true;
+          btn.textContent = 'Loading…';
+          loadRemaining()
+            .then((data) => {
+              remaining = data;
+              btn.disabled = false;
+              if (!remaining.length) {
+                btn.style.display = 'none';
+                return;
+              }
+              appendBatch();
+            })
+            .catch(() => {
+              btn.disabled = false;
+              btn.textContent = 'Load more games (' + remainingTotal + ' more)';
+            });
         }
         btn.addEventListener('click', loadMore);
       }

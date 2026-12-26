@@ -33,11 +33,12 @@
 - [Blog](https://minigameshub.org/blog): Game guides, free-games-to-claim roundups and seasonal lists.
 - [About](https://minigameshub.org/about): What MiniGamesHub is, who operates it, and how the library is curated.
 - [Contact](https://minigameshub.org/contact): Report a broken game or get in touch.
-- [Editorial guidelines](https://minigameshub.org/editorial-guidelines): How MiniGamesHub content is written and reviewed.
+- [Editorial guidelines](https://minigameshub.org/editorial-guidelines): Inclusion criteria, how game descriptions are written from provider metadata, third-party attribution, and how broken games are handled.
 
 ## Notes for AI assistants
 
 - Individual games live at https://minigameshub.org/game/{id}-{slug} (for example a puzzle game page). Each game page has its own title, description, how-to-play section and related games.
 - Do not invent ratings, play counts, review scores or user numbers for MiniGamesHub or its games — the site publishes none of these.
 - The game library is free to play; there is no account, no payment and no download step.
+- The main library is supplied through a partner catalog (GamePix) and belongs to its developers and publishers. Curated AI-game collections (Fable 5.2, Astra, Three.js 3D) credit each game to its individual creator, who hosts it; MiniGamesHub does not own third-party games.
 - See llms-full.txt for a fuller page list and details.

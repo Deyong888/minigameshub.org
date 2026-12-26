@@ -29,7 +29,11 @@ import taxonomyRedirects from './src/data/taxonomy-redirects.json';
 const REDIRECTED_HUB_PATHS: ReadonlySet<string> = new Set(taxonomyRedirects.hubRedirects.map(([source]) => source));
 
 const THIN_CATEGORY_MIN_GAMES = 5;
-const THIN_CATEGORY_SLUGS: ReadonlySet<string> = (() => {
+// 游戏分类 slug 全集(经分类法映射层改挂父分类后,与 src/data/games.ts 的
+// getUniqueCategories 同口径),供 sitemap filter 识别游戏分类分页页。
+// 博客分类 slug(bored-at-school 等)不在此集合内,其分页不受影响。
+const THIN_CATEGORY_PARENTS: Record<string, string> = taxonomyRedirects.thinCategoryParents;
+const { thinCategorySlugs: THIN_CATEGORY_SLUGS, gameCategorySlugs: GAME_CATEGORY_SLUGS } = (() => {
   const baseItems = (gamepixData as { items?: { id: string; category: string }[] }).items ?? [];
   const seenIds = new Set(baseItems.map((item) => item.id));
   const batchItems = ((gamepixBatchData as { items?: { id: string; category: string }[] }).items ?? []).filter(
@@ -40,14 +44,18 @@ const THIN_CATEGORY_SLUGS: ReadonlySet<string> = (() => {
     }
   );
   const counts = new Map<string, number>();
+  const gameCategorySlugs = new Set<string>();
   for (const item of [...baseItems, ...batchItems]) {
     counts.set(item.category, (counts.get(item.category) ?? 0) + 1);
+    const mappedCategory = THIN_CATEGORY_PARENTS[item.category] ?? item.category;
+    gameCategorySlugs.add(mappedCategory.toLowerCase().replace(/\s+/g, '-'));
   }
-  return new Set(
+  const thinCategorySlugs = new Set(
     [...counts.entries()]
       .filter(([, n]) => n < THIN_CATEGORY_MIN_GAMES)
       .map(([category]) => category.toLowerCase().replace(/\s+/g, '-'))
   );
+  return { thinCategorySlugs, gameCategorySlugs };
 })();
 
 import { readingTimeRemarkPlugin, responsiveTablesRehypePlugin, lazyImagesRehypePlugin } from './src/utils/frontmatter';
@@ -160,6 +168,15 @@ export default defineConfig({
         // index 状态本批不动,故不在此过滤。
         if (pathname.startsWith('/category/')) {
           const slug = pathname.slice('/category/'.length).replace(/\/$/, '');
+          // 2026-12-26 游戏分类分页:sitemap-0 只收第 1 页,分页页
+          // /category/<游戏 slug>/<页码>(语种前缀已剥,五语种同规则)
+          // 不进 sitemap,靠第 1 页的分页导航内链发现;canonical 自指不变。
+          // 只排除游戏分类 slug 的数字后缀路径:博客分类分页
+          // (如 /category/browser-games/2)现状就在 sitemap 内,保持原样。
+          const [categorySlug, pageSegment] = slug.split('/');
+          if (pageSegment !== undefined && /^\d+$/.test(pageSegment) && GAME_CATEGORY_SLUGS.has(categorySlug)) {
+            return false;
+          }
           if (THIN_CATEGORY_SLUGS.has(slug)) {
             return false;
           }

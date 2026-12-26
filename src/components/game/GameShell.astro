@@ -465,15 +465,102 @@ const metadata = {
       return 'https://play.gamepix.com/' + game.slug + '/embed?sid=GM8A7';
     }
 
-    function shellAddToHistory(id) {
+    // 历史/收藏统一存储(Phase 2):只写 boredgames:state(slug 列表,My Games
+    // 与首页 Continue Playing 读它;口径与 src/stores/gameState.ts 一致,
+    // inline 脚本无法 import,故在此内嵌同款逻辑)。旧键 bg_history /
+    // bg_favorites(id 列表)只在迁移时读一次,合并后打标记、不再写入,
+    // 旧键保留不删(回滚旧版本仍可读)。
+    function shellReadStringList(key) {
       try {
-        let history = JSON.parse(localStorage.getItem('bg_history') || '[]');
-        history = history.filter(function (item) {
-          return item !== id;
-        });
-        history.unshift(id);
-        if (history.length > 20) history.pop();
-        localStorage.setItem('bg_history', JSON.stringify(history));
+        const parsed = JSON.parse(localStorage.getItem(key) || '[]');
+        return Array.isArray(parsed)
+          ? parsed.filter(function (v) {
+              return typeof v === 'string';
+            })
+          : [];
+      } catch {
+        return [];
+      }
+    }
+    function shellReadState() {
+      try {
+        const parsed = JSON.parse(localStorage.getItem('boredgames:state') || '{}');
+        const state = parsed && typeof parsed === 'object' ? parsed : {};
+        return {
+          favorites: Array.isArray(state.favorites) ? state.favorites : [],
+          history: Array.isArray(state.history) ? state.history : [],
+        };
+      } catch {
+        return { favorites: [], history: [] };
+      }
+    }
+    function shellHasPendingLegacyMigration() {
+      try {
+        if (localStorage.getItem('boredgames:legacy-merged')) return false;
+      } catch {
+        return false;
+      }
+      return shellReadStringList('bg_history').length > 0 || shellReadStringList('bg_favorites').length > 0;
+    }
+    function shellEnsureLegacyMigration() {
+      if (!shellHasPendingLegacyMigration()) return Promise.resolve(shellReadState());
+      if (!window.__mghLegacyMigrationPromise) {
+        const snapshot = shellReadState();
+        window.__mghLegacyMigrationPromise = fetch('/api/games.json')
+          .then(function (res) {
+            return res.ok ? res.json() : [];
+          })
+          .then(function (games) {
+            const current = shellReadState();
+            if (!Array.isArray(games) || !games.length || !shellHasPendingLegacyMigration()) return current;
+            const idToSlug = {};
+            games.forEach(function (g) {
+              idToSlug[String(g.id)] = g.slug;
+            });
+            const resolve = function (entry) {
+              return idToSlug[entry] || entry;
+            };
+            const dedupe = function (list) {
+              return list.filter(function (v, i) {
+                return list.indexOf(v) === i;
+              });
+            };
+            // 索引拉取期间新玩的游戏放最前,避免被旧键历史挤掉
+            const freshHistory = current.history.filter(function (s) {
+              return snapshot.history.indexOf(s) === -1;
+            });
+            const merged = {
+              favorites: dedupe(current.favorites.concat(shellReadStringList('bg_favorites').map(resolve))),
+              history: dedupe(
+                freshHistory.concat(shellReadStringList('bg_history').map(resolve), current.history)
+              ).slice(0, 20),
+            };
+            try {
+              localStorage.setItem('boredgames:state', JSON.stringify(merged));
+              localStorage.setItem('boredgames:legacy-merged', '1');
+            } catch {
+              return current;
+            }
+            return merged;
+          })
+          .catch(function () {
+            window.__mghLegacyMigrationPromise = null;
+            return shellReadState();
+          });
+      }
+      return window.__mghLegacyMigrationPromise;
+    }
+    function shellAddToHistory(slug) {
+      try {
+        const state = shellReadState();
+        state.history = [slug]
+          .concat(
+            state.history.filter(function (s) {
+              return s !== slug;
+            })
+          )
+          .slice(0, 20);
+        localStorage.setItem('boredgames:state', JSON.stringify(state));
       } catch {
         /* private mode */
       }
@@ -532,28 +619,12 @@ const metadata = {
       function startGame(force) {
         if (started && !force) return;
         started = true;
-        // 2.0 batch 4: history records a *played* game, not a viewed page —
-        // only record when the user presses Play (poster / retry / reload),
-        // never when the shell merely renders. bg_history keeps its existing
-        // id-based store; boredgames:state is the store My Games and the
-        // homepage Continue Playing row actually read (slug-based), and the
-        // shell has no page-level script to write it, so it is written here.
-        shellAddToHistory(game.id);
-        try {
-          const state = JSON.parse(localStorage.getItem('boredgames:state') || '{}');
-          const hist = Array.isArray(state.history) ? state.history : [];
-          const next = [game.slug]
-            .concat(
-              hist.filter(function (s) {
-                return s !== game.slug;
-              })
-            )
-            .slice(0, 20);
-          state.history = next;
-          localStorage.setItem('boredgames:state', JSON.stringify(state));
-        } catch {
-          /* private mode */
-        }
+        // History records a *played* game, not a viewed page — only record
+        // when the user presses Play (poster / retry / reload), never when
+        // the shell merely renders. Phase 2:只写统一键 boredgames:state
+        // (slug),旧键 bg_history 不再写入(有旧数据时迁移合并,见上)。
+        void shellEnsureLegacyMigration();
+        shellAddToHistory(game.slug);
         if (error) showShellOverlay(error, false);
         if (loading) loading.classList.remove('hidden');
         if (frame && frame.dataset.src) setFrameSrc(frame.dataset.src);
@@ -668,40 +739,44 @@ const metadata = {
     function shellWireFavoriteShare(game) {
       const favBtn = document.getElementById('shell-favoriteBtn');
       if (favBtn) {
-        const readFavs = function () {
-          try {
-            return JSON.parse(localStorage.getItem('bg_favorites') || '[]');
-          } catch {
-            return [];
-          }
-        };
-        // 2.0 batch 9: bg_favorites 统一用游戏 id 做键;旧 slug 键读时兼容
-        // (id 与 slug 都认),写时只存 id 并清掉同游戏的旧 slug 键。
-        const isFavGame = function (favs) {
-          return favs.indexOf(game.id) > -1 || favs.indexOf(game.slug) > -1;
+        // Phase 2:收藏只读写统一键 boredgames:state(slug);迁移完成前
+        // 旧键 bg_favorites 里的 id/slug 也认作已收藏(显示正确),
+        // 点击切换先等迁移完成再落统一键,避免取消后被迁移复活。
+        const isFavGame = function () {
+          if (shellReadState().favorites.indexOf(game.slug) > -1) return true;
+          if (!shellHasPendingLegacyMigration()) return false;
+          const legacy = shellReadStringList('bg_favorites');
+          return legacy.indexOf(game.id) > -1 || legacy.indexOf(game.slug) > -1;
         };
         const updateFav = function () {
-          const isFav = isFavGame(readFavs());
+          const isFav = isFavGame();
           favBtn.textContent = isFav ? '❤️ Saved' : '🤍 Favorite';
           favBtn.classList.toggle('text-pink-600', isFav);
           favBtn.classList.toggle('border-pink-200', isFav);
           favBtn.classList.toggle('bg-pink-50', isFav);
         };
         favBtn.onclick = function () {
-          const favs = readFavs();
-          const had = isFavGame(favs);
-          const next = favs.filter(function (v) {
-            return v !== game.id && v !== game.slug;
+          const had = isFavGame();
+          void shellEnsureLegacyMigration().then(function () {
+            const state = shellReadState();
+            const has = state.favorites.indexOf(game.slug) > -1;
+            if (has === had) {
+              state.favorites = has
+                ? state.favorites.filter(function (s) {
+                    return s !== game.slug;
+                  })
+                : state.favorites.concat([game.slug]);
+              try {
+                localStorage.setItem('boredgames:state', JSON.stringify(state));
+              } catch {
+                /* private mode */
+              }
+            }
+            updateFav();
           });
-          if (!had) next.push(game.id);
-          try {
-            localStorage.setItem('bg_favorites', JSON.stringify(next));
-          } catch {
-            /* private mode */
-          }
-          updateFav();
         };
         updateFav();
+        void shellEnsureLegacyMigration().then(updateFav);
       }
       const shareBtn = document.getElementById('shell-shareBtn');
       if (shareBtn) {

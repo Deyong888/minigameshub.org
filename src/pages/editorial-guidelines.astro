@@ -6,7 +6,7 @@ import Steps2 from '~/components/widgets/Steps2.astro';
 const metadata = {
   title: 'Editorial Guidelines & How We Review Games',
   description:
-    'How MiniGamesHub discovers, screens, tests, and reviews every free online game. Our editorial standards, transparency about AI-assisted process, and commitment to player safety.',
+    'How MiniGamesHub sources and screens its free browser games, how game descriptions are written, how third-party creators are credited, and how broken games are handled.',
 };
 
 const faq = [
@@ -24,11 +24,27 @@ const faq = [
   },
   {
     q: 'Why do some articles mention AI-assisted writing?',
-    a: 'To keep the library fresh and free, parts of our game descriptions and blog content are generated with AI and then reviewed by our editorial team for accuracy. We are transparent about this and prioritize correct, helpful information over volume.',
+    a: 'To keep the library fresh and free, game-page descriptions are written from the game metadata supplied by our providers (genre, controls, and mechanics), with AI assistance. Guide-style articles are reviewed by a human editor before publishing. We do not invent ratings, reviews, or play counts — the site publishes none of these.',
   },
   {
     q: 'How can I report a broken or unsafe game?',
-    a: 'Email us at contact@minigameshub.org with the game name and the issue. Reported games are reviewed promptly and removed if they fail our standards.',
+    a: 'Use the contact page at minigameshub.org/contact (or email contact@minigameshub.org) with the game name, the page URL, and what went wrong. Reported games are checked, and games that no longer load or fail our standards are removed from the library and from any lists that feature them.',
+  },
+  {
+    q: 'Is MiniGamesHub free to play?',
+    a: 'Yes. Every game on MiniGamesHub is free to play in your browser. There are no paywalls and no subscriptions; the site is supported by advertising.',
+  },
+  {
+    q: 'Do I need to download anything or create an account?',
+    a: 'No. Games are HTML5 browser games — open a game page, press Play, and the game loads in place. No downloads, no installations, and no sign-up. Your recently played games and favorites are saved locally in your own browser.',
+  },
+  {
+    q: 'Can I play on my phone?',
+    a: 'Yes. MiniGamesHub works on phones, tablets, Chromebooks, and desktop computers. Many games support touch controls; a few are designed for keyboard and mouse and play best on a computer.',
+  },
+  {
+    q: 'Who makes the games on MiniGamesHub?',
+    a: 'The main library is supplied through our partner catalog (GamePix) and belongs to the individual developers and publishers who made those games. Our curated AI-game collections (Fable 5.2, Astra, and Three.js 3D games) credit each game to its individual creator, and those games remain hosted by their creators. MiniGamesHub does not claim ownership of third-party games.',
   },
 ];
 
@@ -38,7 +54,7 @@ const jsonLd = {
   name: 'MiniGamesHub Editorial Guidelines',
   url: 'https://minigameshub.org/editorial-guidelines',
   description:
-    'How MiniGamesHub discovers, screens, tests, and reviews every free online game, and the editorial standards we hold ourselves to.',
+    'How MiniGamesHub sources and screens its free browser games, how game descriptions are written, how third-party creators are credited, and the editorial standards we hold ourselves to.',
   publisher: {
     '@type': 'Organization',
     name: 'MiniGamesHub',
@@ -57,7 +73,7 @@ const jsonLd = {
   <section class="px-4 py-16 sm:px-6 mx-auto lg:px-8 lg:py-20 max-w-4xl text-center">
     <p class="text-primary font-bold mb-2 uppercase tracking-wide text-sm">Editorial Standards</p>
     <h1 class="font-bold font-heading text-4xl md:text-5xl leading-tighter tracking-tighter mb-4">
-      How We Review &amp; Test Games
+      How We Review Games
     </h1>
     <p class="text-xl text-muted">
       We believe trust is earned through transparency. Here is exactly how a game goes from
@@ -113,8 +129,9 @@ const jsonLd = {
           and age-appropriate content only. What you click is what you get.
         </li>
         <li>
-          <strong>Transparency about AI.</strong> Some descriptions and blog posts are AI-assisted,
-          but every published item is reviewed by a person on our team before it goes live.
+          <strong>Transparency about AI.</strong> Game-page descriptions are written from provider
+          metadata with AI assistance; guide-style articles are reviewed by a human editor before
+          they go live. We do not fabricate ratings, reviews, or play counts.
         </li>
         <li>
           <strong>Freshness.</strong> New games are added continuously and broken ones are removed
@@ -126,11 +143,75 @@ const jsonLd = {
         </li>
       </ul>
 
+      <h3>What gets listed: our inclusion criteria</h3>
+      <p>
+        A game is listed on MiniGamesHub only if it meets all of the following:
+      </p>
+      <ul>
+        <li>
+          <strong>It comes through an accountable channel</strong> — our partner game catalog (GamePix)
+          via its official feed, or a curated collection whose creator is identified. We do not list
+          anonymous uploads.
+        </li>
+        <li>
+          <strong>It runs in the browser.</strong> Games must be HTML5 titles that load and play in a
+          modern browser with nothing to download or install.
+        </li>
+        <li>
+          <strong>It passes the automated screen</strong> for loadability, responsive layout, and
+          content appropriateness. Titles that fail are held back before publication.
+        </li>
+        <li>
+          <strong>It is age-appropriate and honest.</strong> No adult or gambling content, and no
+          deceptive download buttons or misleading pop-ups inside the game frame.
+        </li>
+      </ul>
+      <p>
+        Featured placements and guide-style lists are chosen editorially. Because the library holds
+        7,300+ games, screening is automated at library scale; human editors define the quality bar,
+        review flagged and featured titles, and review guide articles before they are published.
+      </p>
+
+      <h3>How game descriptions are written</h3>
+      <p>
+        Each game page carries a description, how-to-play notes, and related games. That text is
+        written from the metadata our providers supply for the game — its genre, controls, and
+        mechanics — with AI assistance, rather than copied from other game sites. Where the metadata
+        does not support a claim, we do not make the claim: MiniGamesHub publishes no star ratings,
+        review scores, or play counts for its games, and descriptions never invent them. If you spot
+        a description that does not match the game, report it and we will correct or remove it.
+      </p>
+
+      <h3>Third-party games and attribution</h3>
+      <p>
+        MiniGamesHub is a platform, not the author of the games in its library. Main-library games
+        are supplied through our partner catalog (GamePix), streamed into the page when you press
+        Play, and remain the property of their developers and publishers. Our curated AI-game
+        collections — <a href="/fable-5-2-games">Fable 5.2 games</a>,
+        <a href="/astra-games">Astra games</a>, and
+        <a href="/three-js-3d-games">Three.js 3D games</a> — credit every game to its individual
+        creator on its card, and those games stay hosted by their creators; where a creator's site
+        blocks embedding, the game opens on the creator's own site instead. If you are a rights
+        holder and want a game corrected, credited differently, or removed, contact us and we will
+        act on verified requests.
+      </p>
+
+      <h3>Broken games: what happens next</h3>
+      <p>
+        Games can break when a provider or creator changes or removes them. Our library syncs with
+        its sources on a regular cycle, so titles that disappear upstream are dropped from the site.
+        Player reports are the other half of the system: when a game is reported as broken, unsafe,
+        or miscategorized, we check it, and games that no longer load or fail our standards are
+        removed from the library and from any guide or list that features them, rather than left in
+        place. Articles that can no longer be verified are unpublished.
+      </p>
+
       <h3>Corrections &amp; Takedowns</h3>
       <p>
-        If a game is broken, unsafe, or miscategorized, email
-        <a href="mailto:contact@minigameshub.org">contact@minigameshub.org</a>. We review reports and
-        act quickly. Our goal is a library you can trust.
+        If a game is broken, unsafe, or miscategorized, tell us via our
+        <a href="/contact">contact page</a> or email
+        <a href="mailto:contact@minigameshub.org">contact@minigameshub.org</a> with the game name and
+        page URL. We review reports and act quickly. Our goal is a library you can trust.
       </p>
     </div>
   </section>

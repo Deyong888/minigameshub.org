@@ -1,0 +1,151 @@
+---
+import type { GetStaticPaths } from 'astro';
+import Layout from '~/layouts/PageLayout.astro';
+import GameGrid from '~/components/widgets/GameGrid.astro';
+import FaqSection from '~/components/common/FaqSection.astro';
+import CategoryPagination from '~/components/common/CategoryPagination.astro';
+import { getUniqueCategories, getGamesByCategory, isThinCategory } from '~/data/games';
+import { getCategoryFaq } from '~/utils/gameContent';
+import { categoryPageLabel, getCategoryStaticPaths, type CategoryPageProps } from '~/utils/categoryPagination';
+
+// 静态分页:第 1 页 /category/<slug>,后续 /category/<slug>/2…每页 72 款
+// (见 ~/utils/categoryPagination)。取代原首屏 48 + Load more 客户端追加,
+// 深页游戏自此有可爬取的真实 URL。
+export const getStaticPaths = (({ paginate }) => getCategoryStaticPaths(paginate)) satisfies GetStaticPaths;
+
+const { category, totalGames, page } = Astro.props as CategoryPageProps;
+const games = page.data;
+const currentPage = page.currentPage;
+const lastPage = page.lastPage;
+const isFirstPage = currentPage === 1;
+const pageSuffix = isFirstPage ? '' : ` – ${categoryPageLabel('en', currentPage)}`;
+const slug = category.toLowerCase().replace(/\s+/g, '-');
+// A–Z 全列表只在第 1 页渲染(内链发现路径保留一份即可,分页页不重复整表)。
+const sortedGames = isFirstPage
+  ? [...getGamesByCategory(category)].sort((a, b) => a.title.localeCompare(b.title))
+  : [];
+const otherCategories = getUniqueCategories().filter((c) => c !== category).sort();
+const faq = getCategoryFaq(category);
+
+// 显示用首字母大写（slug 本身小写，如 racing → Racing）
+const categoryName = category.charAt(0).toUpperCase() + category.slice(1);
+
+const title = `Best ${categoryName} Games - Play Free Online (No Download)${pageSuffix}`;
+// 质量审计 2026-10-11:用分类真实游戏数替代写死的 "hundreds of"(totalGames 为分类总数)
+const countNoun = totalGames === 1 ? 'game' : 'games';
+const description = `Play the best free ${category} games instantly in your browser on MiniGamesHub.org. No download, no sign-up — play all ${totalGames} ${category} ${countNoun} on PC, Chromebook, and mobile.${isFirstPage ? '' : ` (${categoryPageLabel('en', currentPage)} of ${lastPage})`}`;
+
+const metadata = {
+  title: title,
+  description: description,
+  // 2.0 第 8 批:薄分类(<5 款)noindex,follow;≥5 款 index,follow,分页页同口径。
+  // canonical 自指(Metadata 按 pathname 生成):分页页指向自身 /category/<slug>/<页码>,
+  // 不收敛到第 1 页——否则深页游戏失去被索引/发现的路径,分页形同虚设。
+  robots: { index: !isThinCategory(totalGames), follow: true },
+};
+
+const jsonLd = [
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [{
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://minigameshub.org/"
+    },{
+      "@type": "ListItem",
+      "position": 2,
+      "name": "All Categories",
+      "item": "https://minigameshub.org/mini-games" 
+    },{
+      "@type": "ListItem",
+      "position": 3,
+      "name": category,
+      "item": Astro.url.href
+    }]
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "CollectionPage",
+    "name": title,
+    "description": description,
+    "url": Astro.url.href,
+    "mainEntity": {
+      "@type": "ItemList",
+      // 分页后 ItemList 只列本页游戏(numberOfItems = 本页数量,position 本页内 1..n)。
+      "numberOfItems": games.length,
+      "itemListElement": games.map((game, index) => ({
+        "@type": "ListItem",
+        "position": index + 1,
+        "url": `https://minigameshub.org/game/${game.id}-${game.slug}`,
+        "name": game.title
+      }))
+    }
+  }
+];
+---
+
+<Layout metadata={metadata}>
+  {jsonLd.map((schema) => (
+      <script is:inline type="application/ld+json" set:html={JSON.stringify(schema)} />
+  ))}
+  
+  <section class="px-4 py-16 sm:px-6 mx-auto lg:px-8 lg:py-20 max-w-4xl">
+    <div class="text-center mb-12">
+      <h1 class="font-bold font-heading text-4xl md:text-5xl leading-tighter tracking-tighter mb-4 capitalize">
+        {categoryName} Games{pageSuffix}
+      </h1>
+      <p class="text-xl text-muted">
+        Play the best free online <strong>{category} games</strong> — browser-based, no download, instant fun.
+        <br/>
+        Every title below embeds the real playable game with its official cover, so you can start playing in one click.
+      </p>
+    </div>
+    
+    <div class="mb-8">
+        <a href="/mini-games" class="text-primary hover:underline">← Back to All Games</a>
+    </div>
+
+    <GameGrid games={games} />
+
+    <CategoryPagination basePath={`/category/${slug}`} currentPage={currentPage} lastPage={lastPage} lang="en" />
+
+    {
+      isFirstPage && (
+        <>
+          <details class="mt-12">
+            <summary class="cursor-pointer font-semibold text-lg">All {categoryName} games (A–Z)</summary>
+            <p class="mt-4 text-xs leading-6 text-gray-500 dark:text-slate-400">
+              {sortedGames.map((g, i) => (
+                <>
+                  <a href={`/game/${g.id}-${g.slug}`} class="hover:underline hover:text-primary">
+                    {g.title}
+                  </a>
+                  {i < sortedGames.length - 1 ? ', ' : ''}
+                </>
+              ))}
+            </p>
+          </details>
+
+          <FaqSection items={faq} heading="Frequently Asked Questions" />
+        </>
+      )
+    }
+
+    <div class="mt-16">
+      <h2 class="text-2xl font-bold mb-4">More Game Categories</h2>
+      <div class="flex flex-wrap gap-2">
+        {otherCategories.map((c) => (
+          <a
+            href={`/category/${c.toLowerCase().replace(/\s+/g, '-')}`}
+            class="px-3 py-1.5 rounded-full bg-gray-100 dark:bg-slate-800 text-sm hover:bg-primary hover:text-white transition-colors"
+          >{c}</a>
+        ))}
+      </div>
+    </div>
+
+    <CategoryPagination basePath={`/category/${slug}`} currentPage={currentPage} lastPage={lastPage} lang="en" />
+  </section>
+
+</Layout>

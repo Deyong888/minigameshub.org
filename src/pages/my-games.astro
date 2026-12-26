@@ -55,28 +55,16 @@ const metadata = {
 </Layout>
 
 <script>
-  const STATE_KEY = 'boredgames:state';
-  
+  // 历史/收藏统一读路径(Phase 2):只读 boredgames:state(slug 列表);
+  // 旧键 bg_history/bg_favorites 有数据时用已拉到的索引一次性迁移合并。
+  import { migrateLegacyGameStorage } from '~/stores/gameState';
+
   interface Game {
-    id: number;
+    id: string;
     slug: string;
     title: string;
     thumbnail: string;
     category: string;
-    rating: number;
-  }
-
-  // Helper to get state
-  function getGameState() {
-    try {
-      const stored = localStorage.getItem(STATE_KEY);
-      if (stored) {
-        return JSON.parse(stored);
-      }
-    } catch (e) {
-      console.error('Error reading game state', e);
-    }
-    return { favorites: [], history: [] };
   }
 
   async function init() {
@@ -88,6 +76,10 @@ const metadata = {
     const countHistory = document.getElementById('count-history');
 
     if (!tabFavorites || !tabHistory || !contentFavorites || !contentHistory) return;
+    // DOMContentLoaded 与 astro:page-load 都会触发,guard 防重复拉取/绑事件;
+    // 视图过渡切回本页是新 DOM,guard 不存在,正常重新初始化
+    if (tabFavorites.dataset.myGamesInit) return;
+    tabFavorites.dataset.myGamesInit = '1';
 
     // Fetch games data
     let allGames: Game[] = [];
@@ -108,13 +100,14 @@ const metadata = {
       return;
     }
 
-    // Map games by slug for easy lookup
+    // slug 为主、id 兜底(迁移保留的未解析条目按 id 也能对上)
     const gamesMap = new Map<string, Game>();
     allGames.forEach(g => {
         gamesMap.set(g.slug, g);
+        gamesMap.set(String(g.id), g);
     });
 
-    const state = getGameState();
+    const state = migrateLegacyGameStorage(allGames);
     const favoriteGames = state.favorites.map((slug: string) => gamesMap.get(slug)).filter(Boolean) as Game[];
     const historyGames = state.history.map((slug: string) => gamesMap.get(slug)).filter(Boolean) as Game[];
 

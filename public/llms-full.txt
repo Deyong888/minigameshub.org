@@ -40,7 +40,7 @@
 - [Blog](https://minigameshub.org/blog): Game guides, free-games-to-claim roundups and seasonal lists.
 - [About](https://minigameshub.org/about): What MiniGamesHub is, who operates it, and how the library is curated.
 - [Contact](https://minigameshub.org/contact): Report a broken game or get in touch.
-- [Editorial guidelines](https://minigameshub.org/editorial-guidelines): How MiniGamesHub content is written and reviewed.
+- [Editorial guidelines](https://minigameshub.org/editorial-guidelines): Inclusion criteria, how game descriptions are written from provider metadata, third-party attribution, and how broken games are handled.
 - [Privacy policy](https://minigameshub.org/privacy): Privacy policy.
 - [Terms of service](https://minigameshub.org/terms): Terms of service.
 - [Glossary](https://minigameshub.org/glossary): Gaming terms explained.
@@ -90,3 +90,9 @@
   download step.
 - Games are hosted and streamed through their embed provider; MiniGamesHub
   does not claim to own the games in its library.
+- The main library is supplied through a partner catalog (GamePix) and belongs
+  to its developers and publishers. Curated AI-game collections (Fable 5.2,
+  Astra, Three.js 3D) credit each game to its individual creator, who hosts it.
+- Game-page descriptions are written from provider metadata (genre, controls,
+  mechanics) with AI assistance; guide-style articles are reviewed by a human
+  editor before publishing.

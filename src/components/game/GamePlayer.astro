@@ -446,58 +446,60 @@ const isPortrait =
 </script>
 
 <script>
-  // 简单的本地存储管理
-  const playerEl = document.querySelector('.game-player') as HTMLElement;
-  const GAME_ID = playerEl?.dataset?.gameId;
+  // 历史/收藏统一存储(Phase 2):只写 boredgames:state(slug 列表,见
+  // src/stores/gameState.ts),旧键 bg_history/bg_favorites 不再写入,
+  // 有旧数据时一次性迁移合并。立即初始化 + astro:page-load + guard,
+  // 视图过渡切到另一款游戏页时按新 DOM 重新绑定。
+  import {
+    addToHistory,
+    ensureLegacyMigration,
+    isFavorite,
+    toggleFavorite,
+  } from '~/stores/gameState';
 
-  // 添加到历史记录
-  function addToHistory(id: string) {
-    let history = JSON.parse(localStorage.getItem('bg_history') || '[]');
-    history = history.filter((item: string) => item !== id); // 移除旧的
-    history.unshift(id); // 添加到开头
-    if (history.length > 20) history.pop(); // 保留最近20个
-    localStorage.setItem('bg_history', JSON.stringify(history));
+  function initGamePlayerStorage() {
+    const playerEl = document.querySelector('.game-player') as HTMLElement | null;
+    if (!playerEl || playerEl.dataset.storageInit) return;
+    playerEl.dataset.storageInit = '1';
+    const gameId = playerEl.dataset.gameId;
+    const gameSlug = playerEl.dataset.gameSlug || '';
+
+    // 有旧键数据才拉索引迁移(一次性);无旧数据零请求
+    void ensureLegacyMigration();
+
+    // 历史记录"玩过"而非"看过":只在用户实际点 Play(海报/重试/重载,
+    // 即 GamePlayer 开始加载 embed)时才记,打开详情页浏览不记。
+    // historyWired guard 与游戏页脚本共用:两边现在都写统一键 slug,
+    // 谁先绑定都正确,不再像旧版那样一份写旧键、一份被 guard 跳过。
+    const recordPlay = () => {
+      if (gameSlug) addToHistory(gameSlug);
+    };
+    const posterBtn = gameId ? document.getElementById(`poster-${gameId}`) : null;
+    const retryBtn = gameId ? document.getElementById(`retry-${gameId}`) : null;
+    const reloadBtn = document.getElementById('reload-btn');
+    [posterBtn, retryBtn, reloadBtn].forEach((el) => {
+      if (el && !(el as HTMLElement).dataset.historyWired) {
+        (el as HTMLElement).dataset.historyWired = '1';
+        el.addEventListener('click', recordPlay);
+      }
+    });
+
+    // 收藏切换(配合 UI 按钮的旧入口,签名不变):统一键按 slug 切换。
+    // 先等迁移完成再切换,避免旧键里的收藏在取消后被迁移复活;
+    // 同步返回值按迁移前状态给出(现无调用方依赖它)。
+    // @ts-expect-error toggleFavorite is attached to window for inline onclick handlers
+    window.toggleFavorite = function (_id: string) {
+      if (!gameSlug) return false;
+      const had = isFavorite(gameSlug);
+      void ensureLegacyMigration().then(() => {
+        if (isFavorite(gameSlug) === had) toggleFavorite(gameSlug);
+      });
+      return !had; // true = 已收藏,false = 已取消
+    };
   }
 
-  // 2.0 batch 4:历史记录"玩过"而非"看过"——只在用户实际点 Play(海报/
-  // 重试/重载按钮,即 GamePlayer 开始加载 embed)时才记,打开详情页浏览不记。
-  // 注意:本段只改触发时机,不动第一段 is:inline 脚本的播放逻辑。
-  const recordPlay = () => {
-    if (GAME_ID) addToHistory(GAME_ID);
-  };
-  const posterBtn = GAME_ID ? document.getElementById(`poster-${GAME_ID}`) : null;
-  const retryBtn = GAME_ID ? document.getElementById(`retry-${GAME_ID}`) : null;
-  const reloadBtn = document.getElementById('reload-btn');
-  [posterBtn, retryBtn, reloadBtn].forEach((el) => {
-    if (el && !(el as HTMLElement).dataset.historyWired) {
-      (el as HTMLElement).dataset.historyWired = '1';
-      el.addEventListener('click', recordPlay);
-    }
-  });
-
-  // 收藏功能逻辑（配合UI按钮）
-  // 2.0 batch 9: bg_favorites 统一用游戏 id 做键。旧数据里可能存着 slug 键
-  // (GameShell 之前写 slug),读时 id 与 slug 都认,写时只存 id 并顺手清掉
-  // 同游戏的旧 slug 键——已存收藏不丢,同一游戏不再重复收藏。
-  // @ts-expect-error toggleFavorite is attached to window for inline onclick handlers
-  window.toggleFavorite = function (id: string) {
-    const slug = playerEl?.dataset?.gameSlug || '';
-    let favs: string[] = [];
-    try {
-      favs = JSON.parse(localStorage.getItem('bg_favorites') || '[]');
-    } catch {
-      favs = [];
-    }
-    const had = favs.indexOf(id) > -1 || (slug !== '' && favs.indexOf(slug) > -1);
-    const next = favs.filter((v: string) => v !== id && v !== slug);
-    if (!had) next.push(id);
-    try {
-      localStorage.setItem('bg_favorites', JSON.stringify(next));
-    } catch {
-      /* private mode */
-    }
-    return !had; // true = 已收藏,false = 已取消
-  };
+  initGamePlayerStorage();
+  document.addEventListener('astro:page-load', initGamePlayerStorage);
 </script>
 
 <style>
