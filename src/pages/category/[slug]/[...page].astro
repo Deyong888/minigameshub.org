@@ -125,6 +125,26 @@ const jsonLd = [
         <a href="/mini-games" class="text-primary hover:underline">← Back to All Games</a>
     </div>
 
+
+    <div id="category-seasonal" class="mb-8 rounded-xl border border-indigo-200 dark:border-indigo-900/60 bg-indigo-50/60 dark:bg-indigo-950/30 px-4 py-3 text-center text-sm">
+      🎆 Counting down to 2027? See our
+      <a href="/best-new-year-browser-games-2027-fireworks-party/" class="font-semibold text-indigo-700 dark:text-indigo-300 hover:underline">Best New Year Browser Games 2027</a>
+      — fireworks &amp; party picks, free with no download. More cozy picks:
+      <a href="/best-winter-break-browser-games-2026-free/" class="font-semibold text-sky-700 dark:text-sky-300 hover:underline">Winter Break Games</a>.
+    </div>
+    <script is:inline>
+      (function () {
+        function gate() {
+          var el = document.getElementById('category-seasonal');
+          if (el && new Date() >= new Date(2027, 0, 2)) {
+            el.innerHTML = '\u2744\uFE0F School is out \u2014 browse our <a href="/best-winter-break-browser-games-2026-free/" class="font-semibold text-sky-700 dark:text-sky-300 hover:underline">Best Winter Break Browser Games</a>, free with no download.';
+          }
+        }
+        gate();
+        document.addEventListener('astro:page-load', gate);
+      })();
+    </script>
+
     <GameGrid games={games} />
 
     <CategoryPagination basePath={`/category/${slug}`} currentPage={currentPage} lastPage={lastPage} lang="en" />

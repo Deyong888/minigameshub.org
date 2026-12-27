@@ -15,6 +15,8 @@ metadata:
   description: "The best free New Year browser games for 2027 — fireworks simulators, four-player party games, and countdown-night picks. Play instantly, no download, no sign-up."
 ---
 
+**Countdown update (Dec 30–31):** the final two days before 2027 are peak party-game time — bookmark this page, open a fireworks tab before midnight, and keep a same-screen party game ready for guests. After January 2, our [Winter Break picks](/best-winter-break-browser-games-2026-free/) take over for the rest of the school break.
+
 New Year's Eve has a lot of waiting built into it: waiting for dinner, waiting for guests, waiting for midnight. Browser games fill those gaps perfectly because they start in seconds and stop just as fast. Below are six free picks for December 31 and the first days of 2027 — three fireworks games for the countdown mood and three party games for playing with whoever is in the room. Every game is free, needs no download or sign-up, and works on a Chromebook, laptop, tablet, or phone.
 
 ## Fireworks games for countdown night

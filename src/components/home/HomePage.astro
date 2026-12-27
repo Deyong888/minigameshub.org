@@ -126,9 +126,10 @@ const faqJsonLd = {
       class="rounded-2xl border-2 border-indigo-200 dark:border-indigo-900/60 bg-gradient-to-br from-indigo-50 via-white to-sky-50 dark:from-indigo-950/30 dark:via-slate-900 dark:to-sky-950/30 p-5 md:p-6 shadow-sm"
     >
       <div class="text-center mb-4">
-        <p class="text-sm font-semibold tracking-wide text-indigo-600 dark:text-indigo-400 uppercase">
+        <p id="seasonal-heading" class="text-sm font-semibold tracking-wide text-indigo-600 dark:text-indigo-400 uppercase">
           ❄️ Winter Break &amp; New Year Games
         </p>
+        <p id="seasonal-countdown" class="mt-1 text-indigo-700 dark:text-indigo-300 text-sm font-semibold" hidden></p>
         <p class="mt-1 text-gray-600 dark:text-slate-400 text-sm">
           School is out and 2027 is almost here — cozy snow-day picks and fireworks party games, free to play, no
           download.
@@ -142,7 +143,7 @@ const faqJsonLd = {
           ▶ Best Winter Break Browser Games 2026
         </a>
         <a
-          href="/best-new-year-browser-games-2027-fireworks-party/"
+          id="seasonal-newyear-cta" href="/best-new-year-browser-games-2027-fireworks-party/"
           class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-indigo-600 hover:bg-indigo-700 text-white font-semibold text-sm transition-colors"
         >
           🎆 Best New Year Browser Games 2027
@@ -150,6 +151,38 @@ const faqJsonLd = {
       </div>
     </div>
   </section>
+
+  <script is:inline>
+    (function () {
+      function applySeasonal() {
+        var now = new Date();
+        var heading = document.getElementById('seasonal-heading');
+        var countdown = document.getElementById('seasonal-countdown');
+        var cta = document.getElementById('seasonal-newyear-cta');
+        if (!heading || !countdown || !cta) return;
+        var jan2 = new Date(2027, 0, 2);
+        var dec30 = new Date(2026, 11, 30);
+        var jan1 = new Date(2027, 0, 1);
+        if (now >= jan2) {
+          heading.textContent = '\u2744\uFE0F Winter Break Games';
+          cta.style.display = 'none';
+          countdown.hidden = true;
+        } else if (now >= dec30) {
+          var ms = jan1 - now;
+          var h = Math.floor(ms / 3600000);
+          var m = Math.floor((ms % 3600000) / 60000);
+          countdown.textContent = '\uD83C\uDF86 Countdown to 2027: ' + h + 'h ' + m + 'm to midnight \u2014 fireworks & party picks inside';
+          countdown.hidden = false;
+        } else {
+          var days = Math.ceil((jan1 - now) / 86400000);
+          countdown.textContent = '\uD83C\uDF86 ' + days + ' days to 2027 \u2014 get your countdown-night games ready';
+          countdown.hidden = false;
+        }
+      }
+      applySeasonal();
+      document.addEventListener('astro:page-load', applySeasonal);
+    })();
+  </script>
   <!-- HERO SECTION -->
   <div
     class="py-8 md:py-12 bg-gradient-to-b from-white via-blue-50/30 to-white dark:from-slate-950 dark:via-slate-900/50 dark:to-slate-950"
