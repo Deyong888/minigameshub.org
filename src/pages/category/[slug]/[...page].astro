@@ -6,6 +6,7 @@ import FaqSection from '~/components/common/FaqSection.astro';
 import CategoryPagination from '~/components/common/CategoryPagination.astro';
 import { getUniqueCategories, getGamesByCategory, isThinCategory } from '~/data/games';
 import { getCategoryFaq } from '~/utils/gameContent';
+import { getCategoryContent } from '~/data/category-content';
 import { categoryPageLabel, getCategoryStaticPaths, type CategoryPageProps } from '~/utils/categoryPagination';
 
 // 静态分页:第 1 页 /category/<slug>,后续 /category/<slug>/2…每页 72 款
@@ -25,7 +26,11 @@ const sortedGames = isFirstPage
   ? [...getGamesByCategory(category)].sort((a, b) => a.title.localeCompare(b.title))
   : [];
 const otherCategories = getUniqueCategories().filter((c) => c !== category).sort();
-const faq = getCategoryFaq(category);
+// Phase 3:头部 20 分类独有内容映射,只在英文第 1 页渲染(分页页不重复长介绍);
+// 无映射分类 faq/intro 走原通用文案 fallback。{{count}} 以 feed 实算总数替换。
+const mappedContent = isFirstPage ? getCategoryContent(slug) : undefined;
+const introParagraphs = mappedContent?.intro.map((p) => p.replaceAll('{{count}}', String(totalGames)));
+const faq = mappedContent?.faq ?? getCategoryFaq(category);
 
 // 显示用首字母大写（slug 本身小写，如 racing → Racing）
 const categoryName = category.charAt(0).toUpperCase() + category.slice(1);
@@ -98,11 +103,22 @@ const jsonLd = [
       <h1 class="font-bold font-heading text-4xl md:text-5xl leading-tighter tracking-tighter mb-4 capitalize">
         {categoryName} Games{pageSuffix}
       </h1>
-      <p class="text-xl text-muted">
-        Play the best free online <strong>{category} games</strong> — browser-based, no download, instant fun.
-        <br/>
-        Every title below embeds the real playable game with its official cover, so you can start playing in one click.
-      </p>
+      {
+        introParagraphs ? (
+          <div class="text-left space-y-4 text-lg text-muted">
+            {introParagraphs.map((paragraph) => (
+              <p>{paragraph}</p>
+            ))}
+          </div>
+        ) : (
+          <p class="text-xl text-muted">
+            Play the best free online <strong>{category} games</strong> — browser-based, no download, instant fun.
+            <br />
+            Every title below embeds the real playable game with its official cover, so you can start playing in one
+            click.
+          </p>
+        )
+      }
     </div>
     
     <div class="mb-8">
@@ -129,6 +145,43 @@ const jsonLd = [
               ))}
             </p>
           </details>
+
+          {
+            mappedContent && mappedContent.collections.length > 0 && (
+              <div class="mt-12">
+                <h2 class="text-2xl font-bold mb-4">Curated Collections</h2>
+                <div class="grid gap-4 sm:grid-cols-2">
+                  {mappedContent.collections.map((collection) => (
+                    <a
+                      href={collection.href}
+                      class="block rounded-lg bg-gray-100 dark:bg-slate-800 p-5 hover:ring-2 hover:ring-primary transition-shadow"
+                    >
+                      <span class="font-semibold text-lg">{collection.label}</span>
+                      <span class="block mt-1 text-muted">{collection.blurb}</span>
+                    </a>
+                  ))}
+                </div>
+              </div>
+            )
+          }
+
+          {
+            mappedContent && mappedContent.related.length > 0 && (
+              <div class="mt-12">
+                <h2 class="text-2xl font-bold mb-4">Related Categories</h2>
+                <div class="flex flex-wrap gap-2">
+                  {mappedContent.related.map((related) => (
+                    <a
+                      href={`/category/${related.slug}`}
+                      class="px-3 py-1.5 rounded-full bg-gray-100 dark:bg-slate-800 text-sm hover:bg-primary hover:text-white transition-colors"
+                    >
+                      {related.label}
+                    </a>
+                  ))}
+                </div>
+              </div>
+            )
+          }
 
           <FaqSection items={faq} heading="Frequently Asked Questions" />
         </>

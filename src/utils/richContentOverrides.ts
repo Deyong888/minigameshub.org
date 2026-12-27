@@ -7,8 +7,8 @@
  * 独立文件 + 三处合并才能在 refetch 后存活。
  *
  * 分片规则(Top500 分批放行,2026-10-21 起):基础文件保持不动,后续批次
- * 依次写入 `src/data/rich-content-overrides-b1.json`、`-b2.json` ……`-b17.json`,
- * 并在下方登记导入合并。合并顺序:基础 < b1 < … < b16 < b17(同 key 时后者
+ * 依次写入 `src/data/rich-content-overrides-b1.json`、`-b2.json` ……`-b18.json`,
+ * 并在下方登记导入合并。合并顺序:基础 < b1 < … < b17 < b18(同 key 时后者
  * 覆盖前者;正常情况下各批次选品不重复,不会发生覆盖)。新增批次时只需
  * 加一个分片文件 + 一行导入。
  *
@@ -36,6 +36,7 @@ import batch14Overrides from '../data/rich-content-overrides-b14.json';
 import batch15Overrides from '../data/rich-content-overrides-b15.json';
 import batch16Overrides from '../data/rich-content-overrides-b16.json';
 import batch17Overrides from '../data/rich-content-overrides-b17.json';
+import batch18Overrides from '../data/rich-content-overrides-b18.json';
 
 const table: Record<string, string> = {
   ...(baseOverrides as Record<string, string>),
@@ -56,6 +57,7 @@ const table: Record<string, string> = {
   ...(batch15Overrides as Record<string, string>),
   ...(batch16Overrides as Record<string, string>),
   ...(batch17Overrides as Record<string, string>),
+  ...(batch18Overrides as Record<string, string>),
 };
 
 /** 返回某游戏的人工回填 rich_content(去空白后),没有则返回 undefined。 */
