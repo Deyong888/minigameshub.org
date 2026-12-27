@@ -64,6 +64,8 @@ export const getFooterData = (lang = 'en') => {
           { text: t('nav.browserGames'), href: getLink('/browser-games', lang) },
           { text: t('nav.html5Games'), href: getLink('/html5-games', lang) },
           { text: t('nav.noDownloadGames'), href: getLink('/browser-games', lang) },
+          // Unblocked hub(2026-12-27):英文单页,页脚直链不加语种前缀
+          { text: t('nav.unblockedGames'), href: '/unblocked-games' },
           { text: t('nav.newGames'), href: getLink('/new-games', lang) },
           // 2.0 batch 4: My Games 页脚入口(页面本身 noindex,入口只加链接,不改 robots)
           { text: t('nav.myGames'), href: getLink('/my-games', lang) },

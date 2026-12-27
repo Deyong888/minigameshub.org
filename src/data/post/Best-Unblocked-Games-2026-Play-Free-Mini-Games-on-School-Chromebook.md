@@ -126,3 +126,5 @@ Embark on a vibrant journey in Happy Fruit Game, where you strategically merge i
 That's our pick of 10 games you can enjoy without downloading a thing. Every title above is a real game from MiniGamesHub's catalog — bookmark this page and come back whenever you need a quick break.
 
 👉 [Browse more Mini Games →](/mini-games)
+
+For a bigger shortlist, head to our [unblocked games collection](/unblocked-games) — free browser games with no downloads or installs.

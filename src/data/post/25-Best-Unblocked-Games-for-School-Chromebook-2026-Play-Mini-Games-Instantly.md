@@ -276,3 +276,5 @@ Get hooked on Marble Smash, where strategy meets speed! Tackle 400 puzzles in ca
 That's our pick of 25 games you can enjoy without downloading a thing. Every title above is a real game from MiniGamesHub's catalog — bookmark this page and come back whenever you need a quick break.
 
 👉 [Browse more Mini Games →](/mini-games)
+
+Want even more picks in one place? Our [unblocked games](/unblocked-games) hub collects featured, Chromebook and at-school selections you can play instantly.

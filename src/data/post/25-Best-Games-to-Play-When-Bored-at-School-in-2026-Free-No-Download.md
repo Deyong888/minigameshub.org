@@ -276,3 +276,5 @@ In Among at Easter, step into the shoes of a cunning impostor in a vibrant, fest
 That's our pick of 25 games you can enjoy without downloading a thing. Every title above is a real game from MiniGamesHub's catalog — bookmark this page and come back whenever you need a quick break.
 
 👉 [Browse more Bored at School Games →](/category/arcade)
+
+You can also explore our full [collection of unblocked browser games](/unblocked-games), organized for Chromebook and school breaks.

@@ -154,3 +154,5 @@ Finding the best unblocked games for school isn't about tricking a filter — it
 Start with 2048 or Tetris if you want something instantly familiar, go for Sudoku or Minesweeper when you want quiet focus, and try Slope when you need a jolt of adrenaline between periods. And if you want all of them in one place — plus thousands more free browser titles across puzzle, arcade, card, and .io categories — head to <a href="https://minigameshub.org" rel="nofollow" target="_blank">MiniGamesHub</a> and start playing. No installs, no sign-ups, no nonsense — just a tab and a game.
 
 *Tip: can't find a specific game mentioned above? Use the search box on the MiniGamesHub homepage to look up the game name directly — the full library is indexed and searchable.*
+
+Still browsing? The [MiniGamesHub unblocked games hub](/unblocked-games) rounds up quick arcade, puzzle and .io picks for short breaks.

@@ -1,0 +1,300 @@
+---
+import Layout from '~/layouts/PageLayout.astro';
+import GameGrid from '~/components/widgets/GameGrid.astro';
+import { allGames } from '~/data/games';
+import { isGameIndexable } from '~/utils/gameSeo';
+import type { Game } from '~/types/game';
+
+// Unblocked hub(2026-12-27 老板批准,关键词地图 N1 触发条件已满足:
+// Keyword Planner 实测 unblocked games 簇 100万–1000万/月,GSC 已有
+// mini games unblocked 等查询展示)。承接 unblocked games 主词 +
+// chromebook/school 长尾,收拢博客 A 簇 20 篇内链。
+// 选品:适合短时/学校场景的品类轮转取样,优先已有富内容覆盖的可索引
+// 游戏页;三区(精选/Chromebook/学校)去重,共 36 款。
+const used = new Set<string>();
+const pick = (categories: string[], perCategory: number): Game[] => {
+  const picked: Game[] = [];
+  for (let round = 0; round < perCategory; round++) {
+    for (const category of categories) {
+      const pool = allGames.filter((g) => g.category === category && !used.has(g.id));
+      const game = pool.find((g) => isGameIndexable(g)) ?? pool[0];
+      if (game) {
+        used.add(game.id);
+        picked.push(game);
+      }
+    }
+  }
+  return picked;
+};
+
+const featuredGames = pick(
+  ['arcade', 'puzzle', 'casual', 'io', 'sports', 'racing', '2048', 'match-3', 'clicker', 'runner', 'stickman', 'action'],
+  2
+);
+const chromebookGames = pick(['driving', 'adventure', 'strategy', 'ball', 'fun', 'multiplayer'], 1);
+const schoolGames = pick(['board', 'solitaire', 'card', 'mahjong', 'idle', 'simulation'], 1);
+const allHubGames = [...featuredGames, ...chromebookGames, ...schoolGames];
+
+const metadata = {
+  title: 'Unblocked Games – Play Free Online Games for School & Chromebook',
+  description:
+    'Play free unblocked games online instantly — no downloads, no installs, no sign-ups. Browser games that run on school Chromebooks, laptops and phones, from puzzle and arcade to .io and racing.',
+  // No locale versions of this page exist; skip hreflang so we don't point at 404s.
+  skipHreflang: true,
+};
+
+const faqs = [
+  {
+    question: 'Are these unblocked games really free?',
+    answer:
+      'Yes. Every game on MiniGamesHub is free to play in your browser. There is no account to create, no payment step and no download — open a game page and press play.',
+  },
+  {
+    question: 'Do I need to download or install anything?',
+    answer:
+      'No. All of the games here are HTML5 browser games, so they load and run inside a normal browser tab. That is what makes them practical on locked-down devices where installing software is not an option.',
+  },
+  {
+    question: 'Can I play on a school Chromebook?',
+    answer:
+      'Yes — Chromebooks are one of the best fits for browser games, because everything runs in Chrome with nothing to install. Lighter puzzle, arcade and .io titles load fastest on school hardware. Whether a specific site is reachable still depends on your school network settings, which we cannot control or promise to bypass.',
+  },
+  {
+    question: 'Do the games work on phones and tablets?',
+    answer:
+      'Most do. Casual, puzzle, match-3 and clicker games are built for touch screens, while some racing and action titles play better with a keyboard. Each game page shows the controls before you start.',
+  },
+  {
+    question: 'What if a game does not load?',
+    answer:
+      'Give it a few seconds, then use the retry button on the game page. If it still fails, try another game from the same category — with 7,300+ titles in the library there is always a similar pick, and you can report a broken game from our contact page.',
+  },
+];
+
+const blogPicks = [
+  {
+    href: '/50-best-unblocked-games-for-school-chromebook-2026-play-instantly',
+    title: '50 Best Unblocked Games for School Chromebook 2026 — Play Instantly',
+  },
+  {
+    href: '/30-best-games-to-play-when-bored-at-school-unblocked-in-2026-no-download-needed',
+    title: '30 Best Games to Play When Bored at School (Unblocked, No Download Needed) in 2026',
+  },
+  {
+    href: '/25-best-unblocked-games-for-school-chromebook-2026',
+    title: '25 Best Unblocked Games for School Chromebook 2026',
+  },
+  { href: '/best-unblocked-games-for-school-to-play-in-2026', title: 'Best Unblocked Games for School to Play in 2026' },
+  {
+    href: '/50-games-to-play-when-bored-2026-free-mini-browser-games',
+    title: '50 Games to Play When Bored in 2026 — Free Mini Browser Games',
+  },
+  {
+    href: '/top-25-trending-html5-mini-games-to-play-when-bored-in-2026',
+    title: 'Top 25 Trending HTML5 Mini Games to Play When Bored in 2026',
+  },
+  { href: '/best-mini-games-of-2026-reviewed-and-rated', title: 'Best Mini Games of 2026 — Reviewed & Hand-Picked' },
+  {
+    href: '/block-blast-2026-trending-html5-games-to-play-when-bored',
+    title: 'Block Blast 2026 — Trending HTML5 Games to Play When Bored',
+  },
+];
+
+const categoryLinks = [
+  { href: '/category/puzzle', label: 'Puzzle Games' },
+  { href: '/category/arcade', label: 'Arcade Games' },
+  { href: '/category/casual', label: 'Casual Games' },
+  { href: '/category/io', label: '.io Games' },
+  { href: '/category/2048', label: '2048 Games' },
+  { href: '/category/match-3', label: 'Match 3 Games' },
+  { href: '/category/clicker', label: 'Clicker Games' },
+  { href: '/category/racing', label: 'Racing Games' },
+  { href: '/category/sports', label: 'Sports Games' },
+  { href: '/category/board', label: 'Board Games' },
+];
+
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'CollectionPage',
+  name: 'Unblocked Games',
+  description: metadata.description,
+  url: 'https://minigameshub.org/unblocked-games',
+  mainEntity: {
+    '@type': 'ItemList',
+    itemListElement: allHubGames.map((game, index) => ({
+      '@type': 'ListItem',
+      position: index + 1,
+      item: {
+        '@type': 'VideoGame',
+        name: game.title,
+        url: `https://minigameshub.org/game/${game.id}-${game.slug}`,
+        image: game.thumbnail,
+        description: game.description,
+        genre: game.category,
+        playMode: 'SinglePlayer',
+        applicationCategory: 'Game',
+      },
+    })),
+  },
+};
+
+const faqSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faqs.map((faq) => ({
+    '@type': 'Question',
+    name: faq.question,
+    acceptedAnswer: { '@type': 'Answer', text: faq.answer },
+  })),
+};
+---
+
+<Layout metadata={metadata}>
+  <script is:inline type="application/ld+json" set:html={JSON.stringify(schema)} />
+  <script is:inline type="application/ld+json" set:html={JSON.stringify(faqSchema)} />
+  <section class="px-4 py-16 sm:px-6 mx-auto lg:px-8 lg:py-20 max-w-4xl">
+    <nav class="flex mb-8" aria-label="Breadcrumb">
+      <ol class="inline-flex items-center space-x-1 md:space-x-3">
+        <li class="inline-flex items-center">
+          <a
+            href="/"
+            class="inline-flex items-center text-sm font-medium text-gray-700 hover:text-primary dark:text-gray-400 dark:hover:text-white"
+          >
+            <svg
+              class="w-3 h-3 mr-2.5"
+              aria-hidden="true"
+              xmlns="http://www.w3.org/2000/svg"
+              fill="currentColor"
+              viewBox="0 0 20 20"
+            >
+              <path
+                d="m19.707 9.293-2-2-7-7a1 1 0 0 0-1.414 0l-7 7-2 2a1 1 0 0 0 1.414 1.414L2 10.414V18a2 2 0 0 0 2 2h3a1 1 0 0 0 1-1v-4a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1v4a1 1 0 0 0 1 1h3a2 2 0 0 0 2-2v-7.586l.293.293a1 1 0 0 0 1.414-1.414Z"
+              ></path>
+            </svg>
+            Home
+          </a>
+        </li>
+        <li aria-current="page">
+          <div class="flex items-center">
+            <svg
+              class="w-3 h-3 text-gray-400 mx-1"
+              aria-hidden="true"
+              xmlns="http://www.w3.org/2000/svg"
+              fill="none"
+              viewBox="0 0 6 10"
+            >
+              <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m1 9 4-4-4-4"
+              ></path>
+            </svg>
+            <span class="ml-1 text-sm font-medium text-gray-500 md:ml-2 dark:text-gray-400">Unblocked Games</span>
+          </div>
+        </li>
+      </ol>
+    </nav>
+    <h1
+      class="font-bold font-heading text-4xl md:text-5xl leading-tighter tracking-tighter mb-4 font-heading text-center"
+    >
+      Unblocked Games
+    </h1>
+    <p class="text-xl text-muted mb-8 text-center">
+      Free browser games that play instantly — no downloads, no installs, no sign-ups.
+    </p>
+
+    <div class="prose prose-lg dark:prose-invert max-w-none mb-12 text-gray-700 dark:text-gray-300">
+      <p>
+        "Unblocked games" is what people search for when they want to play something fun on a device where installing
+        software is not an option — a school Chromebook, a library computer, or a work laptop between tasks. The answer
+        is browser games: titles built in HTML5 that load inside a normal browser tab, with nothing to download and no
+        account to create. That is exactly what MiniGamesHub is. Our library holds 7,300+ free games across arcade,
+        puzzle, racing, sports, strategy and more, and every one of them starts with a single click.
+      </p>
+      <p>
+        This page collects the picks that fit short breaks best: quick arcade runs, calm puzzle and board games you can
+        pause mid-thought, .io games for a fast multiplayer round, and clickers that reward a spare minute. Because
+        everything runs in the browser, the same games work on Chromebooks, Windows and Mac laptops, tablets and
+        phones. One honest note: whether any given site is reachable on a school or office network is decided by that
+        network's own settings, and no games site can promise to change that. What we can promise is zero friction on
+        our side — no installs, no plug-ins, no sign-up wall between you and the game.
+      </p>
+      <p>
+        Start with the featured selection below, jump into the Chromebook and school sections for situation-specific
+        picks, or browse the full categories to find your own favorites.
+      </p>
+    </div>
+
+    <div class="flex flex-wrap justify-center gap-2 mb-12">
+      {
+        categoryLinks.map((link) => (
+          <a
+            href={link.href}
+            class="px-3 py-1 bg-gray-100 dark:bg-slate-700 rounded-full text-sm hover:bg-primary hover:text-white transition"
+          >
+            {link.label}
+          </a>
+        ))
+      }
+    </div>
+
+    <h2 class="text-3xl font-bold font-heading mb-8 text-center">Featured Unblocked Games</h2>
+    <GameGrid games={featuredGames} />
+
+    <div class="prose prose-lg dark:prose-invert max-w-none mt-16 mb-8 text-gray-700 dark:text-gray-300">
+      <h2 class="text-2xl font-bold mt-8 mb-4">Unblocked Games for Chromebook</h2>
+      <p>
+        Chromebooks run everything in Chrome, which makes them a natural home for HTML5 games — there is no app store
+        step and no installer to be blocked in the first place. Keyboard-friendly genres shine here: driving and
+        adventure games that use the arrow keys or WASD, strategy titles that reward a trackpad, and ball and .io
+        games built for quick rounds. The picks below lean into those strengths and load comfortably on typical school
+        hardware. For a bigger list, our guide to the
+        <a href="/50-best-unblocked-games-for-school-chromebook-2026-play-instantly">
+          50 best unblocked games for school Chromebooks</a
+        > walks through fifty titles one by one.
+      </p>
+    </div>
+    <GameGrid games={chromebookGames} />
+
+    <div class="prose prose-lg dark:prose-invert max-w-none mt-16 mb-8 text-gray-700 dark:text-gray-300">
+      <h2 class="text-2xl font-bold mt-8 mb-4">Unblocked Games at School</h2>
+      <p>
+        Between classes you usually have minutes, not hours, so the best school picks start fast and pause cleanly.
+        Board, card and solitaire games are quiet and turn-based — easy to drop the moment the bell rings — while idle
+        and simulation games keep progressing in the background of a tab. Everything here is free and runs in the
+        browser; just remember that your school's network rules still apply, and playing during a break beats playing
+        during a lesson. More ideas live in our
+        <a href="/best-unblocked-games-for-school-to-play-in-2026">best unblocked games for school</a> and the wider
+        <a href="/bored-games">bored games collection</a>.
+      </p>
+    </div>
+    <GameGrid games={schoolGames} />
+
+    <div class="mt-16">
+      <h2 class="text-3xl font-bold font-heading mb-8 text-center">Unblocked Game Guides</h2>
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+        {
+          blogPicks.map((post) => (
+            <a
+              href={post.href}
+              class="group relative overflow-hidden rounded-lg p-6 bg-white dark:bg-slate-800 shadow-md hover:shadow-lg transition"
+            >
+              <h3 class="text-lg font-bold group-hover:text-primary transition">{post.title}</h3>
+            </a>
+          ))
+        }
+      </div>
+    </div>
+
+    <div class="mt-16">
+      <h2 class="text-3xl font-bold font-heading mb-8 text-center">Frequently Asked Questions</h2>
+      <div class="space-y-6">
+        {
+          faqs.map((faq) => (
+            <div>
+              <h3 class="text-xl font-bold mb-2">{faq.question}</h3>
+              <p class="text-gray-600 dark:text-gray-400">{faq.answer}</p>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+</Layout>
