@@ -30,6 +30,8 @@ const metadata = merge(
   {
     title: post.title,
     description: post.excerpt,
+    // 2026-12-30: posts exist in English only; localized alternates 404'd.
+    hreflangLocales: ['en'],
     robots: {
       index: blogPostRobots?.index,
       follow: blogPostRobots?.follow,

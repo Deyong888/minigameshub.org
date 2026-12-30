@@ -1,5 +1,6 @@
 ---
 title: 'Terms and Conditions'
+description: 'The terms and conditions for using MiniGamesHub, covering acceptable use, intellectual property, third-party games and links, and liability.'
 layout: '~/layouts/MarkdownLayout.astro'
 ---
 

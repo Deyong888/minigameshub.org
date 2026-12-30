@@ -29,6 +29,9 @@ const t = useTranslations(lang);
 
 const metadata = {
   title: `${t('blog.title')}${currentPage > 1 ? ` — ${t('blog.page')} ${currentPage}` : ''}`,
+  description: t('blog.subtitle'),
+  // 2026-12-30: only en + es blog lists exist; zh/de/pt declared alternates 404'd.
+  hreflangLocales: ['en', 'es'],
   robots: {
     index: blogListRobots?.index && currentPage === 1,
     follow: blogListRobots?.follow,

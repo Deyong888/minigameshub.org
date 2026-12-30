@@ -1,5 +1,6 @@
 ---
 title: 'Privacy Policy'
+description: 'How MiniGamesHub collects, uses, and protects your information, including cookies, advertising partners, and your privacy rights under GDPR and CCPA.'
 layout: '~/layouts/MarkdownLayout.astro'
 ---
 
