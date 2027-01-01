@@ -211,9 +211,18 @@ const initialIsPortrait = isPortraitGame(initialGame);
 </WidgetWrapper>
 
 <style>
+  /* First-viewport fit (2027-01-01): cap frame width by viewport height so
+     the whole game screen (poster + controls bar) is visible without
+     scrolling on desktop; on phones the frame is full-width and short. */
+  .hero-frame {
+    width: min(100%, calc((100svh - 260px) * 16 / 9));
+    margin-inline: auto;
+  }
+
   /* Portrait frame: 3/4 instead of 16/9 (double class wins over .aspect-video) */
   .hero-frame.hero-frame--portrait {
     aspect-ratio: 3 / 4;
+    width: min(540px, 100%, calc((100svh - 260px) * 3 / 4));
     max-width: 540px;
     margin-inline: auto;
   }
