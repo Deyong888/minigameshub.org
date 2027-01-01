@@ -1,6 +1,7 @@
 ---
 import WidgetWrapper from '~/components/ui/WidgetWrapper.astro';
 import { featuredGames } from '~/data/games';
+import { getGame as getAstraGame } from '~/data/astra-games';
 import type { Game } from '~/types/game';
 import { useTranslations, resolveLang } from '~/utils/i18n';
 
@@ -23,8 +24,61 @@ const {
   initialGame = featuredGames[0], // Default to first featured game
 } = Astro.props;
 
-const games = featuredGames.slice(0, 8);
 const gameLinkPrefix = lang === 'es' ? '/es/game/' : '/game/';
+
+// 2027-01-01 hero switcher: the first six thumbs are the curated switcher
+// set (4 hot catalog games + 2 embeddable GPT-6.3 Astra games picked for
+// fast loads — Slopwater shell ~2.5KB, Starglade ~4.9KB, measured
+// 2027-01-01; Bellmore/Port Solana are ~5MB single files, skipped).
+// The remaining thumbs complete the Trending Now row. Switching only swaps
+// the poster; the iframe loads on Play.
+interface HeroThumb {
+  id: string;
+  slug: string;
+  title: string;
+  url: string;
+  thumbnail?: string;
+  orientation?: string;
+  width?: number;
+  height?: number;
+  detailsHref: string;
+  badge?: string;
+  credit?: string;
+  gradient?: string;
+}
+const catalogThumb = (game: Game): HeroThumb => ({
+  id: game.id,
+  slug: game.slug,
+  title: game.title,
+  url: game.url,
+  thumbnail: game.thumbnail,
+  orientation: game.orientation,
+  width: game.width,
+  height: game.height,
+  detailsHref: `${gameLinkPrefix}${game.id}-${game.slug}`,
+});
+const astraThumb = (slug: string, gradient: string): HeroThumb | undefined => {
+  const game = getAstraGame(slug);
+  if (!game || !game.embeddable) return undefined;
+  return {
+    id: `astra-${game.slug}`,
+    slug: game.slug,
+    title: game.name,
+    url: game.url,
+    detailsHref: `/astra-games/${game.slug}/`,
+    badge: 'GPT-6.3 Astra',
+    credit: `Made with GPT-6.3 Astra by ${game.author}`,
+    gradient,
+  };
+};
+const trending = featuredGames.slice(0, 8).map(catalogThumb);
+const games: HeroThumb[] = [
+  ...trending.slice(0, 4),
+  astraThumb('slopwater', 'linear-gradient(135deg,#06b6d4,#0284c7)'),
+  astraThumb('starglade', 'linear-gradient(135deg,#4f46e5,#1d4ed8)'),
+  ...trending.slice(4),
+].filter((g): g is HeroThumb => Boolean(g));
+const SWITCHER_COUNT = 6;
 
 // 2.0 batch 3: portrait games get a portrait frame (feed orientation, 2,302 portrait).
 // Fall back to width/height when orientation is missing.
@@ -69,7 +123,7 @@ const initialIsPortrait = isPortraitGame(initialGame);
           title={initialGame?.title || 'Game'}
           class="absolute inset-0 w-full h-full border-none opacity-0 transition-opacity duration-200"
           allowfullscreen
-          sandbox="allow-scripts allow-same-origin allow-popups"></iframe>
+          sandbox="allow-scripts allow-same-origin allow-popups allow-pointer-lock"></iframe>
 
         <!-- Poster + click-to-play (defers the heavy GamePix iframe) -->
         <button
@@ -99,7 +153,26 @@ const initialIsPortrait = isPortraitGame(initialGame);
               {t('hero.play')}
               {initialGame?.title || ''}
             </span>
+            <span id="heroPosterCredit" class="hidden text-white/85 text-xs sm:text-sm drop-shadow-md"></span>
           </span>
+        </button>
+
+        <!-- Switcher arrows: cycle the curated first-screen set (poster only) -->
+        <button
+          type="button"
+          id="heroPrevBtn"
+          aria-label="Previous game"
+          class="absolute left-2 top-1/2 -translate-y-1/2 z-20 flex items-center justify-center w-11 h-11 rounded-full bg-black/45 hover:bg-black/65 text-white text-xl leading-none transition-colors"
+        >
+          ‹
+        </button>
+        <button
+          type="button"
+          id="heroNextBtn"
+          aria-label="Next game"
+          class="absolute right-2 top-1/2 -translate-y-1/2 z-20 flex items-center justify-center w-11 h-11 rounded-full bg-black/45 hover:bg-black/65 text-white text-xl leading-none transition-colors"
+        >
+          ›
         </button>
 
         <!-- Loading state (shown only after the user starts the game) -->
@@ -177,7 +250,7 @@ const initialIsPortrait = isPortraitGame(initialGame);
     <h3 class="text-white text-sm mb-2 font-bold">{t('hero.trending')}</h3>
     <div id="heroQuickPlay" class="hero-quick-play flex gap-3 overflow-x-auto pb-2 snap-x snap-mandatory">
       {
-        games.map((game) => (
+        games.map((game, index) => (
           <div
             class={`game-thumb group w-[128px] min-w-[128px] sm:w-[144px] sm:min-w-[144px] snap-start shrink-0 rounded-lg cursor-pointer overflow-hidden transition hover:opacity-90 ${game.id === initialGame?.id ? 'is-selected' : ''}`}
             style="background: var(--aw-color-immersive-surface-2);"
@@ -188,12 +261,30 @@ const initialIsPortrait = isPortraitGame(initialGame);
             data-orientation={game.orientation ?? ''}
             data-width={game.width ?? ''}
             data-height={game.height ?? ''}
+            data-details={game.detailsHref}
+            data-credit={game.credit ?? ''}
+            data-gradient={game.gradient ?? ''}
+            data-switcher={index < SWITCHER_COUNT ? '1' : ''}
             role="button"
             tabindex="0"
             aria-label={`${t('hero.play')} ${game.title}`}
           >
             <div class="relative h-20 overflow-hidden">
-              <img src={game.thumbnail} alt={game.title} class="w-full h-full object-cover" loading="lazy" />
+              {game.thumbnail ? (
+                <img src={game.thumbnail} alt={game.title} class="w-full h-full object-cover" loading="lazy" />
+              ) : (
+                <div
+                  class="w-full h-full flex items-center justify-center text-white font-bold text-sm px-2 text-center"
+                  style={`background: ${game.gradient ?? 'var(--aw-color-immersive-surface-2)'};`}
+                >
+                  {game.title}
+                </div>
+              )}
+              {game.badge && (
+                <span class="absolute top-1 left-1 px-1.5 py-0.5 rounded bg-black/60 text-white text-[10px] font-semibold">
+                  ✨ {game.badge}
+                </span>
+              )}
               <span class="absolute inset-0 hidden sm:flex items-center justify-center bg-black bg-opacity-0 group-hover:bg-opacity-30 transition">
                 <span class="text-white opacity-0 group-hover:opacity-100 font-bold text-xs px-1 text-center drop-shadow-md">
                   ▶
@@ -267,6 +358,9 @@ const initialIsPortrait = isPortraitGame(initialGame);
     const heroPoster = document.getElementById('heroPoster');
     const heroPosterImg = document.getElementById('heroPosterImg') as HTMLImageElement | null;
     const heroPosterLabel = document.getElementById('heroPosterLabel');
+    const heroPosterCredit = document.getElementById('heroPosterCredit');
+    const heroPrevBtn = document.getElementById('heroPrevBtn');
+    const heroNextBtn = document.getElementById('heroNextBtn');
     const heroLoading = document.getElementById('heroLoading');
     const heroLoadingText = document.getElementById('heroLoadingText');
     const heroError = document.getElementById('heroError');
@@ -312,6 +406,8 @@ const initialIsPortrait = isPortraitGame(initialGame);
       showOverlay(heroError, false);
       showOverlay(heroPoster, true);
       heroFrame.classList.add('opacity-0');
+      heroPrevBtn?.classList.remove('hidden');
+      heroNextBtn?.classList.remove('hidden');
     };
 
     // Set the iframe src, forcing a real reload even for the same URL
@@ -334,6 +430,8 @@ const initialIsPortrait = isPortraitGame(initialGame);
       // the quick-play thumbnail (that only changes the poster).
       addToHistory(currentSlug);
       clearLoadTimer();
+      heroPrevBtn?.classList.add('hidden');
+      heroNextBtn?.classList.add('hidden');
       showOverlay(heroPoster, false);
       showOverlay(heroError, false);
       showOverlay(heroLoading, true);
@@ -462,11 +560,26 @@ const initialIsPortrait = isPortraitGame(initialGame);
       currentTitle = title;
       heroFrame.dataset.src = url;
       if (gameTitle) gameTitle.textContent = `${nowPlayingText} ${title}`;
-      if (detailsLink) detailsLink.href = `${gameLinkPrefix}${id}-${slug}`;
+      if (detailsLink) detailsLink.href = thumb.getAttribute('data-details') || `${gameLinkPrefix}${id}-${slug}`;
       if (heroPosterImg) {
         const img = thumb.querySelector('img');
-        if (img) heroPosterImg.src = img.src;
+        if (img) {
+          heroPosterImg.src = img.src;
+          heroPosterImg.classList.remove('hidden');
+        } else {
+          // Astra games have no cover art: gradient poster instead.
+          heroPosterImg.classList.add('hidden');
+        }
         heroPosterImg.alt = `${title} — game cover`;
+      }
+      if (heroPoster) {
+        const gradient = thumb.getAttribute('data-gradient');
+        heroPoster.style.background = gradient || '';
+      }
+      if (heroPosterCredit) {
+        const credit = thumb.getAttribute('data-credit');
+        heroPosterCredit.textContent = credit || '';
+        heroPosterCredit.classList.toggle('hidden', !credit);
       }
       if (heroPosterLabel) heroPosterLabel.textContent = `${playLabel} ${title}`;
       if (heroPoster) heroPoster.setAttribute('aria-label', `${playLabel} ${title}`);
@@ -488,6 +601,18 @@ const initialIsPortrait = isPortraitGame(initialGame);
         }
       });
     });
+
+    // Switcher arrows cycle the curated first-screen set (data-switcher).
+    const switcherThumbs = Array.from(gameThumbs).filter((thumb) => thumb.getAttribute('data-switcher'));
+    const cycleSwitcher = (step: number) => {
+      if (!switcherThumbs.length) return;
+      const current = switcherThumbs.findIndex((thumb) => thumb.classList.contains('is-selected'));
+      const next = switcherThumbs[(current + step + switcherThumbs.length) % switcherThumbs.length];
+      selectThumb(next);
+      next.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'nearest' });
+    };
+    if (heroPrevBtn) heroPrevBtn.onclick = () => cycleSwitcher(-1);
+    if (heroNextBtn) heroNextBtn.onclick = () => cycleSwitcher(1);
 
     // Initial Check
     updateFavoriteBtn();

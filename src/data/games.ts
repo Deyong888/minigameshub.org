@@ -73,16 +73,21 @@ export const newGames: Game[] = [...allGamePixGames]
   .filter((g) => g.datePublished)
   .sort((a, b) => new Date(b.datePublished!).getTime() - new Date(a.datePublished!).getTime());
 
-// Curated list of popular game slugs for the hero/trending section
+// Curated list of popular game slugs for the hero/trending section.
+// 2027-01-01 refresh: dropped three slugs no longer in the feed
+// (block-craft-3d-2, penalty-kick-wiz, red-stickman-vs-craftmans-2 — they
+// silently fell back to feed order), replaced with hot-category titles that
+// have rich-content coverage. No play-count data exists, so this stays a
+// curated list, not a measured chart.
 const popularSlugs = [
   'ancient-armies-vs-modern-weapons',
   'basketball-stars',
   'moto-x3m-spooky-land',
-  'block-craft-3d-2',
-  'penalty-kick-wiz',
-  'red-stickman-vs-craftmans-2',
-  'funny-shooter-2',
   'worm-hunt-snake-game-io-zone',
+  'funny-shooter-2',
+  'among-us',
+  'slope-racing-3d',
+  'football-masters',
 ];
 
 // Categorization Logic
